@@ -130,6 +130,14 @@ def write(path, content):
         PAGE_COUNT += 1
 
 
+def css_version():
+    """A short fingerprint of assets/site.css. It changes whenever the file changes,
+    so browsers fetch the new stylesheet instead of using an old copy from memory."""
+    import hashlib
+    with open(os.path.join(ROOT, "assets", "site.css"), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+
+
 def shell(title, desc, body, path, active="", wide=False, app=False,
           head_extra="", ads_script=False, index=True):
     """Return a full page wrapped in the shared header and footer."""
@@ -151,7 +159,7 @@ def shell(title, desc, body, path, active="", wide=False, app=False,
         head += '<meta name="robots" content="noindex">\n'
     head += '<meta name="google-adsense-account" content="%s">\n' % ADSENSE
     head += '<link rel="canonical" href="%s">\n' % e(SITE + path)
-    head += '<link rel="stylesheet" href="/site.css">\n'
+    head += '<link rel="stylesheet" href="/site.css?v=%s">\n' % css_version()
     if ads_script:
         head += ADS_SCRIPT + "\n"
     if head_extra:
@@ -553,7 +561,7 @@ def note_page(n, sem_path, subj_path, siblings, idx, urls):
     meta = "By %s" % e(author)
     if n.get("updated"):
         meta += " %s Updated %s" % (MIDDOT, e(n["updated"]))
-    parts.append('<p class="meta">%s</p>' % meta)
+    parts.append('<p class="meta" data-nosnippet>%s</p>' % meta)
 
     if n.get("summary"):
         lines = [e(x.strip()) for x in n["summary"].splitlines() if x.strip()]
