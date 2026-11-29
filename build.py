@@ -723,14 +723,6 @@ def build_home(notes):
     body += '<a class="card" href="/current-affairs/"><strong>Current affairs</strong><span>Daily brief for exam preparation</span></a>'
     body += '<a class="card" href="/search/"><strong>Search</strong><span>Ask a question, get an AI answer</span></a>'
     body += "</div>"
-    recent = sorted(notes, key=lambda n: n.get("updated", ""), reverse=True)[:6]
-    if recent:
-        body += "<h2>Recently updated notes</h2>"
-        rows = ""
-        for n in recent:
-            rows += ('<li><a href="%s"><span>%s</span><span class="small">%s</span></a></li>'
-                     % (e(n["path"]), e(n["title"]), e(updated_label(n))))
-        body += '<ul class="list">%s</ul>' % rows
     write("/", shell("Wisrut %s Free notes and current affairs for students" % MIDDOT,
                      "Free teacher-written notes that follow your syllabus, and daily current affairs, for college students in India.",
                      body, "/"))
