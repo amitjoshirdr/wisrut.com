@@ -731,15 +731,15 @@ def build_notes(notes, tree, urls):
 # Home and info pages
 # ---------------------------------------------------------------------------
 def build_home(notes):
-    body = "<h1>Free notes and current affairs for students</h1>"
-    body += '<p class="lead">Teacher-written notes that follow your syllabus. Today%ss news in one place.</p>' % RSQUO
+    body = "<h1>Free exam notes and guides for students</h1>"
+    body += '<p class="lead">Teacher-written notes that follow your syllabus, AI answers for your doubts, and daily current affairs for your exams.</p>'
     body += '<div class="cards">'
     body += '<a class="card" href="/notes/"><strong>Student notes</strong><span>Find your syllabus</span></a>'
     body += '<a class="card" href="/current-affairs/"><strong>Current affairs</strong><span>Daily brief for exam preparation</span></a>'
     body += '<a class="card" href="/search/"><strong>Search</strong><span>Ask a question, get an AI answer</span></a>'
     body += "</div>"
-    write("/", shell("Wisrut %s Free notes and current affairs for students" % MIDDOT,
-                     "Free teacher-written notes that follow your syllabus, and daily current affairs, for college students in India.",
+    write("/", shell("Wisrut %s Free exam notes and guides for students" % MIDDOT,
+                     "Free exam notes and guides that follow your syllabus, AI answers for your doubts, and daily current affairs, for college students in India.",
                      body, "/"))
 
 
