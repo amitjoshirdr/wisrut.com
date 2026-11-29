@@ -34,6 +34,11 @@ TEACHER = "Mr Amit Joshi"
 TEACHER_ROLE = "Assistant Professor"
 ADSENSE = "ca-pub-8690358052933130"
 POLICY_DATE = "24 November 2026"
+PRIVACY_DATE = "29 November 2026"  # the Privacy page changed when Cloudflare Web Analytics was added
+ANALYTICS = (
+    '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
+    'data-cf-beacon=\'{"token": "9ff454d4ff22429093404d0fa637e52c"}\'></script>\n'
+)
 RAZORPAY_ID = "pl_T1cW8snj5ecBYS"
 
 NAV = [
@@ -177,6 +182,8 @@ def shell(title, desc, body, path, active="", wide=False, app=False,
     out += "<main%s>\n%s\n</main>\n" % (main_class, body)
     out += '<footer class="site">%s</footer>\n' % foot
     out += OPEN_DEV_SCRIPT
+    if index:
+        out += ANALYTICS  # visitor counts; not on the private Developers page
     out += "</body>\n</html>\n"
     return out
 
@@ -268,7 +275,15 @@ def convert_app(name, title, desc, path, active, ads):
                       app=True, head_extra=head_extra, ads_script=ads))
 
 
-def convert_policy(name, title, desc, path):
+PRIVACY_EXTRA = (
+    "<h2>Visitor counts</h2>"
+    "<p>We use Cloudflare Web Analytics to count visits and see which pages are read. "
+    "It does not use cookies and does not track individual people across websites. "
+    "It records page views, the country, the type of device and the page that sent the visitor.</p>"
+)
+
+
+def convert_policy(name, title, desc, path, extra="", date=None):
     src = read_legacy(name)
     m = re.search(r'<div class="page">(.*)</div>\s*</body>', src, re.S)
     if not m:
@@ -278,13 +293,13 @@ def convert_policy(name, title, desc, path):
     mail = '<a href="mailto:%s">%s</a>' % (CONTACT, CONTACT)
     inner, n_mail = re.subn(r"\[your.email@example\.com\]", lambda mm: mail, inner)
     inner, n_date = re.subn(r"Last updated:[^<]*",
-                            lambda mm: "Last updated: " + POLICY_DATE,
+                            lambda mm: "Last updated: " + (date or POLICY_DATE),
                             inner, count=1)
     if n_mail != 1 or n_date != 1:
         print("WARNING: legacy/%s: email replaced %d time(s), date replaced %d time(s)"
               % (name, n_mail, n_date))
 
-    body = '<article class="doc">' + inner.strip() + "</article>"
+    body = '<article class="doc">' + inner.strip() + extra + "</article>"
     write(path, shell(title, desc, body, path))
 
 
@@ -886,7 +901,8 @@ def main():
                 "Ask a question and get an article-style AI answer.",
                 "/search/", "/search/", False)
     convert_policy("privacy.html", "Privacy policy %s Wisrut" % MIDDOT,
-                   "How Wisrut collects, uses and protects information.", "/privacy/")
+                   "How Wisrut collects, uses and protects information.", "/privacy/",
+                   extra=PRIVACY_EXTRA, date=PRIVACY_DATE)
     convert_policy("terms.html", "Terms of use %s Wisrut" % MIDDOT,
                    "The terms for using Wisrut and Margo.", "/terms/")
     build_notes(notes, tree, urls)
