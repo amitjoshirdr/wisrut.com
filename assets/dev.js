@@ -17,37 +17,153 @@
     }, function (err) { clearTimeout(timer); throw err; });
   }
 
-  /* ---------- the password dialog ---------- */
+  var CODE = "", OWNER = false;
+  var SAVE = "wisrutdevbuild";
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  /* ---------- sign-in ---------- */
   function home() { window.location.href = "/"; }
-  function showApp(password) { PW = password; $("dev-app").hidden = false; }
+  function showApp(who) {
+    PW = who.password; CODE = who.code; OWNER = !!who.owner;
+    SAVE = "wisrutdevbuild-" + CODE;
+    $("dev-app").hidden = false;
+    $("dev-who").textContent = "Signed in as " + CODE + (OWNER ? " (owner)." : ".");
+    bpLoadFor();
+    showHome();
+  }
   function ask(message) {
     PW = ""; $("dev-app").hidden = true;
-    gate.open({ onSuccess: showApp, onCancel: home, message: message });
+    gate.open({ onSuccess: showApp, onCancel: home, message: message, code: CODE });
   }
 
   if (!gate) {
-    $("dev-msg").textContent = "The password dialog did not load. Reload the page.";
-  } else if (gate.saved()) {
-    gate.verify(gate.saved()).then(function (x) {
-      if (x.ok) showApp(gate.saved()); else { gate.store(null); ask(""); }
-    }).catch(function () { ask("Could not reach the server. Enter the password to try again."); });
+    $("dev-msg").textContent = "The sign-in dialog did not load. Reload the page.";
   } else {
-    ask("");
-  }
-
-  /* ---------- the tools ---------- */
-  function say(t, bad) { var m = $("dev-msg"); m.textContent = t; m.className = bad ? "dev-bad" : "meta"; }
-
-  var names = ["note", "search", "free", "parts"];
-  function showTool(name) {
-    $("dev-app").classList.toggle("parts-mode", name === "parts");
-    for (var i = 0; i < names.length; i++) {
-      $("dev-panel-" + names[i]).hidden = names[i] !== name;
-      $("dev-tab-" + names[i]).setAttribute("aria-pressed", names[i] === name ? "true" : "false");
+    var sv = gate.saved();
+    if (sv) {
+      gate.verify(sv.code, sv.password).then(function (x) {
+        if (x.ok) showApp({ code: sv.code, password: sv.password, owner: !!(x.data && x.data.owner) });
+        else { gate.store(null); ask(""); }
+      }).catch(function () { ask("Could not reach the server. Sign in to try again."); });
+    } else {
+      ask("");
     }
   }
-  names.forEach(function (n) { $("dev-tab-" + n).addEventListener("click", function () { showTool(n); }); });
-  showTool("note");
+  $("dev-signout").addEventListener("click", function () { gate.store(null); PW = ""; CODE = ""; home(); });
+
+  /* ---------- tiles ---------- */
+  var TOOLS = [
+    { id: "note", title: "Draft a note", text: "A study guide from your syllabus.", color: "green" },
+    { id: "search", title: "Free search", text: "A web answer with sources.", color: "blue" },
+    { id: "free", title: "Build anything", text: "A page, code or a handout.", color: "amber" },
+    { id: "parts", title: "Build in parts", text: "A big page, one part at a time.", color: "violet" },
+    { id: "stats", title: "Visitors", text: "Visits and page views.", color: "rose", owner: true }
+  ];
+  var COLORS = { green: "Green", blue: "Blue", amber: "Amber", rose: "Rose", violet: "Violet", grey: "Grey" };
+
+  function myTools() { return TOOLS.filter(function (t) { return !t.owner || OWNER; }); }
+  function prefKey() { return "wisrutdevtiles-" + CODE; }
+  function loadPrefs() {
+    try {
+      var o = JSON.parse(localStorage.getItem(prefKey()) || "null");
+      if (o && typeof o === "object") return { hidden: Array.isArray(o.hidden) ? o.hidden : [], colors: o.colors && typeof o.colors === "object" ? o.colors : {}, order: Array.isArray(o.order) ? o.order : [] };
+    } catch (e) {}
+    return { hidden: [], colors: {}, order: [] };
+  }
+  function savePrefs(p) { try { localStorage.setItem(prefKey(), JSON.stringify(p)); } catch (e) {} }
+  function orderedTools(p) {
+    var mine = myTools(), out = [];
+    p.order.forEach(function (id) {
+      var t = mine.filter(function (x) { return x.id === id; })[0];
+      if (t && out.indexOf(t) < 0) out.push(t);
+    });
+    mine.forEach(function (t) { if (out.indexOf(t) < 0) out.push(t); });
+    return out;
+  }
+  function colorOf(p, t) { var c = p.colors[t.id]; return COLORS[c] ? c : t.color; }
+
+  function renderTiles() {
+    var p = loadPrefs(), box = $("dev-tiles"), shown = 0;
+    clear(box);
+    orderedTools(p).forEach(function (t) {
+      if (p.hidden.indexOf(t.id) >= 0) return;
+      var b = el("button", "dev-tile tc-" + colorOf(p, t));
+      b.type = "button";
+      b.appendChild(el("span", "dev-tile-title", t.title));
+      b.appendChild(el("span", "dev-tile-text", t.text));
+      b.addEventListener("click", function () { showTool(t.id); });
+      box.appendChild(b); shown++;
+    });
+    if (!shown) box.appendChild(el("p", "meta", "All your tiles are hidden. Press Customise tiles to show them."));
+  }
+
+  function renderCustom() {
+    var p = loadPrefs(), list = $("dev-custom-list"), tools = orderedTools(p);
+    clear(list);
+    tools.forEach(function (t, i) {
+      var row = el("div", "dev-crow");
+      var lab = el("label", "dev-cshow");
+      var cb = el("input"); cb.type = "checkbox"; cb.checked = p.hidden.indexOf(t.id) < 0;
+      cb.addEventListener("change", function () {
+        var q = loadPrefs(), at = q.hidden.indexOf(t.id);
+        if (cb.checked && at >= 0) q.hidden.splice(at, 1);
+        if (!cb.checked && at < 0) q.hidden.push(t.id);
+        savePrefs(q); renderTiles();
+      });
+      lab.appendChild(cb); lab.appendChild(el("span", "", " " + t.title));
+      row.appendChild(lab);
+      var sel = el("select"); sel.setAttribute("aria-label", "Colour for " + t.title);
+      Object.keys(COLORS).forEach(function (k) {
+        var o = el("option", "", COLORS[k]); o.value = k; if (k === colorOf(p, t)) o.selected = true; sel.appendChild(o);
+      });
+      sel.addEventListener("change", function () { var q = loadPrefs(); q.colors[t.id] = sel.value; savePrefs(q); renderTiles(); renderCustom(); });
+      row.appendChild(sel);
+      row.appendChild(el("span", "dev-swatch tc-" + colorOf(p, t)));
+      function move(d) {
+        var q = loadPrefs(), ids = orderedTools(q).map(function (x) { return x.id; }), j = i + d;
+        if (j < 0 || j >= ids.length) return;
+        var tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
+        q.order = ids; savePrefs(q); renderTiles(); renderCustom();
+      }
+      var up = el("button", "btn", "Earlier"); up.type = "button"; up.disabled = i === 0; up.addEventListener("click", function () { move(-1); });
+      var dn = el("button", "btn", "Later"); dn.type = "button"; dn.disabled = i === tools.length - 1; dn.addEventListener("click", function () { move(1); });
+      row.appendChild(up); row.appendChild(dn);
+      list.appendChild(row);
+    });
+  }
+
+  $("dev-customise").addEventListener("click", function () {
+    var open = $("dev-custom").hidden;
+    $("dev-custom").hidden = !open;
+    if (open) renderCustom();
+  });
+  $("dev-custom-done").addEventListener("click", function () { $("dev-custom").hidden = true; });
+  $("dev-custom-reset").addEventListener("click", function () { try { localStorage.removeItem(prefKey()); } catch (e) {} renderTiles(); renderCustom(); });
+
+  function say(t, bad) { var m = $("dev-msg"); m.textContent = t; m.className = bad ? "dev-bad" : "meta"; }
+
+  var names = ["note", "search", "free", "parts", "stats"];
+  function showHome() {
+    $("dev-tool").hidden = true; $("dev-home").hidden = false;
+    $("dev-app").classList.remove("parts-mode");
+    say("", false); renderTiles();
+    if (!$("dev-custom").hidden) renderCustom();
+  }
+  function showTool(name) {
+    $("dev-home").hidden = true; $("dev-tool").hidden = false;
+    $("dev-app").classList.toggle("parts-mode", name === "parts" || name === "stats");
+    for (var i = 0; i < names.length; i++) $("dev-panel-" + names[i]).hidden = names[i] !== name;
+    say("", false);
+    if (name === "stats") loadStats();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  $("dev-back").addEventListener("click", showHome);
 
   function val(id) { return ($(id).value || "").trim(); }
 
@@ -102,9 +218,9 @@
     if (!prompt) { say(mode === "note" ? "Paste the syllabus text first. The guide must follow your syllabus." : "Write your request first.", true); return; }
     say("Working. A long guide can take a minute or two.", false);
     setBusy(true);
-    post("dev", { password: PW, mode: mode, prompt: prompt, max_tokens: maxTokens }, 170000).then(function (x) {
+    post("dev", { code: CODE, password: PW, mode: mode, prompt: prompt, max_tokens: maxTokens }, 170000).then(function (x) {
       setBusy(false);
-      if (x.status === 401) { say("", false); gate.store(null); ask("The password was not accepted. Enter it again."); return; }
+      if (x.status === 401) { say("", false); gate.store(null); ask("The code or password was not accepted. Sign in again."); return; }
       if (!x.ok) { say((x.data && x.data.error) ? x.data.error + (x.data.details ? " (" + String(x.data.details).slice(0, 160) + ")" : "") : "Something went wrong (" + x.status + ").", true); return; }
       say("Done.", false);
       showResult(String(x.data.response || ""), x.data.sources || [], !!x.data.grounded);
@@ -115,7 +231,6 @@
   }
 
   /* ---------- Build in parts ---------- */
-  var SAVE = "wisrutdevbuild";
   var bp = { done: 0, lastStart: -1, lastText: "" };
   function bpSave() {
     try { localStorage.setItem(SAVE, JSON.stringify({ idea: $("p-idea").value, code: $("p-code").value, done: bp.done, lastStart: bp.lastStart, lastText: bp.lastText })); } catch (e) {}
@@ -123,6 +238,10 @@
   function bpLoad() {
     try {
       var o = JSON.parse(localStorage.getItem(SAVE) || "null");
+      if (!o && OWNER) {   // work saved before developer codes existed: move it to this developer's key
+        o = JSON.parse(localStorage.getItem("wisrutdevbuild") || "null");
+        if (o) { localStorage.setItem(SAVE, JSON.stringify(o)); localStorage.removeItem("wisrutdevbuild"); }
+      }
       if (!o) return;
       $("p-idea").value = o.idea || ""; $("p-code").value = o.code || "";
       bp.done = o.done || 0; bp.lastStart = typeof o.lastStart === "number" ? o.lastStart : -1; bp.lastText = o.lastText || "";
@@ -175,9 +294,9 @@
 
   function callWorker(mode, prompt, maxTokens, onOk) {
     bpBusy(true);
-    post("dev", { password: PW, mode: mode, prompt: prompt, max_tokens: maxTokens }, 170000).then(function (x) {
+    post("dev", { code: CODE, password: PW, mode: mode, prompt: prompt, max_tokens: maxTokens }, 170000).then(function (x) {
       bpBusy(false);
-      if (x.status === 401) { gate.store(null); ask("The password was not accepted. Enter it again."); return; }
+      if (x.status === 401) { gate.store(null); ask("The code or password was not accepted. Sign in again."); return; }
       if (!x.ok) { bpSay((x.data && x.data.error) ? x.data.error + (x.data.details ? " (" + String(x.data.details).slice(0, 160) + ")" : "") : "Something went wrong (" + x.status + ").", true); return; }
       onOk(String(x.data.response || ""));
     }).catch(function () {
@@ -270,7 +389,109 @@
   function later() { clearTimeout(saveTimer); saveTimer = setTimeout(function () { bpSave(); bpProgress(); }, 600); }
   $("p-idea").addEventListener("input", later);
   $("p-code").addEventListener("input", later);
-  bpLoad(); bpProgress();
+  function bpLoadFor() {
+    $("p-idea").value = ""; $("p-code").value = ""; bp.done = 0; bp.lastStart = -1; bp.lastText = "";
+    bpLoad(); bpProgress();
+  }
+
+  /* ---------- Visitors (owner only) ---------- */
+  var stDays = 7;
+  function num(n) { try { return Number(n || 0).toLocaleString("en-IN"); } catch (e) { return String(n || 0); } }
+  function setRange(days) {
+    stDays = days;
+    $("st-7").setAttribute("aria-pressed", days === 7 ? "true" : "false");
+    $("st-30").setAttribute("aria-pressed", days === 30 ? "true" : "false");
+    loadStats();
+  }
+  $("st-7").addEventListener("click", function () { setRange(7); });
+  $("st-30").addEventListener("click", function () { setRange(30); });
+  $("st-refresh").addEventListener("click", function () { loadStats(); });
+
+  function statList(title, rows) {
+    var box = el("div", "st-list");
+    box.appendChild(el("h3", "", title));
+    if (!rows || !rows.length) { box.appendChild(el("p", "meta", "No data yet.")); return box; }
+    var ol = el("ol");
+    rows.forEach(function (r) {
+      var li = el("li");
+      li.appendChild(el("span", "st-name", r.name));
+      li.appendChild(el("span", "st-count", num(r.count)));
+      ol.appendChild(li);
+    });
+    box.appendChild(ol);
+    return box;
+  }
+
+  function renderStats(d) {
+    var body = $("st-body"); clear(body);
+    var cards = el("div", "st-cards");
+    function card(label, value, note) {
+      var c = el("div", "st-card");
+      c.appendChild(el("div", "st-big", value));
+      c.appendChild(el("div", "st-label", label));
+      if (note) c.appendChild(el("div", "meta", note));
+      cards.appendChild(c);
+    }
+    card("Visits", d.totals ? num(d.totals.visits) : "-", "People arriving on the site");
+    card("Page views", d.totals ? num(d.totals.pageViews) : "-", "Pages opened");
+    card("Margo and Search calls", d.worker ? num(d.worker.requests) : "-", d.worker ? num(d.worker.errors) + (Number(d.worker.errors) === 1 ? " error" : " errors") : "");
+    body.appendChild(cards);
+
+    var errKeys = Object.keys(d.errors || {});
+    if (d.totals && !d.totals.pageViews && !errKeys.length) {
+      body.appendChild(el("p", "meta", "No page views have been counted in this period. Open wisrut.com once and check again in a few minutes."));
+    }
+
+    if (d.byDay && d.byDay.length) {
+      var max = 1;
+      d.byDay.forEach(function (r) { if (r.pageViews > max) max = r.pageViews; });
+      var days = el("div", "st-days");
+      days.appendChild(el("h3", "", "By day"));
+      d.byDay.forEach(function (r) {
+        var row = el("div", "st-day");
+        var label = r.date || "";
+        try { label = new Date(r.date + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" }); } catch (e) {}
+        row.appendChild(el("span", "st-date", label));
+        var bar = el("span", "st-bar"), fill = el("i");
+        fill.style.width = Math.max(2, Math.round(r.pageViews / max * 100)) + "%";
+        bar.appendChild(fill); row.appendChild(bar);
+        row.appendChild(el("span", "st-count", num(r.pageViews) + " views, " + num(r.visits) + " visits"));
+        days.appendChild(row);
+      });
+      body.appendChild(days);
+    }
+
+    var lists = el("div", "st-lists");
+    lists.appendChild(statList("Top pages", d.pages));
+    lists.appendChild(statList("Countries", d.countries));
+    lists.appendChild(statList("Devices", d.devices));
+    lists.appendChild(statList("Where visitors came from", d.referrers));
+    body.appendChild(lists);
+
+    if (errKeys.length) {
+      var bad = el("div", "dev-panel");
+      bad.appendChild(el("h3", "", "Cloudflare reported problems"));
+      bad.appendChild(el("p", "meta", "These parts could not be read. Copy this text if you need help fixing it."));
+      var ul = el("ul");
+      errKeys.forEach(function (k) { ul.appendChild(el("li", "", k + ": " + d.errors[k])); });
+      bad.appendChild(ul); body.appendChild(bad);
+    }
+  }
+
+  function loadStats() {
+    var st = $("st-status");
+    st.className = "meta"; st.textContent = "Loading...";
+    clear($("st-body")); setBusy(true);
+    post("dev-stats", { code: CODE, password: PW, days: stDays }, 45000).then(function (x) {
+      setBusy(false);
+      if (x.status === 401) { st.textContent = ""; gate.store(null); ask("The code or password was not accepted. Sign in again."); return; }
+      if (!x.ok) { st.className = "dev-bad"; st.textContent = (x.data && x.data.error) || "Something went wrong (" + x.status + ")."; return; }
+      st.textContent = "Last " + x.data.days + " days. Updated " + new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) + ".";
+      renderStats(x.data);
+    }).catch(function () {
+      setBusy(false); st.className = "dev-bad"; st.textContent = "Could not reach the server. Try again.";
+    });
+  }
 
   $("dev-run-note").addEventListener("click", function () { run("note", buildNotePrompt(), 8000); });
   $("dev-run-search").addEventListener("click", function () { run("search", val("s-query"), 3000); });

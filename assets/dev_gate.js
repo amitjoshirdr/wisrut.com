@@ -3,17 +3,29 @@
 (function () {
   var BASE = "__WORKER__/api/";
   var KEY = "wisrutdevpassword";
-  var overlay = null, input, msg, btn, current = {};
+  var CODE_KEY = "wisrutdevcode";
+  var overlay = null, codeInput, input, msg, btn, current = {};
 
-  function store(v) { try { if (v === null) sessionStorage.removeItem(KEY); else sessionStorage.setItem(KEY, v); } catch (e) {} }
-  function saved() { try { return sessionStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
+  // store(code, password) keeps both for this browser tab; store(null) forgets them.
+  function store(code, password) {
+    try {
+      if (code === null) { sessionStorage.removeItem(KEY); sessionStorage.removeItem(CODE_KEY); }
+      else { sessionStorage.setItem(CODE_KEY, code); sessionStorage.setItem(KEY, password); }
+    } catch (e) {}
+  }
+  function saved() {
+    try {
+      var c = sessionStorage.getItem(CODE_KEY) || "", p = sessionStorage.getItem(KEY) || "";
+      return c && p ? { code: c, password: p } : null;
+    } catch (e) { return null; }
+  }
 
-  function verify(password) {
+  function verify(code, password) {
     var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
     return fetch(BASE + "dev-login", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password: password }), signal: ctl ? ctl.signal : undefined
+      body: JSON.stringify({ code: code, password: password }), signal: ctl ? ctl.signal : undefined
     }).then(function (res) {
       clearTimeout(timer);
       return res.json().catch(function () { return {}; }).then(function (data) { return { status: res.status, ok: res.ok, data: data }; });
@@ -36,31 +48,37 @@
     overlay.setAttribute("aria-labelledby", "dev-gate-title");
     overlay.hidden = true;
     var card = el("div", "dev-gate-card");
-    var h = el("h2", "", "Developer password"); h.id = "dev-gate-title";
+    var h = el("h2", "", "Developer sign-in"); h.id = "dev-gate-title";
     card.appendChild(h);
-    card.appendChild(el("p", "meta", "Enter the password to open the Developers tools."));
+    card.appendChild(el("p", "meta", "Enter your developer code and password."));
     var form = document.createElement("form");
+    var codeLabel = el("label", "", "Developer code"); codeLabel.setAttribute("for", "dev-code");
+    codeInput = el("input"); codeInput.type = "text"; codeInput.id = "dev-code"; codeInput.autocomplete = "username";
+    codeInput.setAttribute("autocapitalize", "characters"); codeInput.setAttribute("autocorrect", "off");
+    codeInput.spellcheck = false; codeInput.maxLength = 20; codeInput.placeholder = "DEV0000000000";
     var label = el("label", "", "Password"); label.setAttribute("for", "dev-password");
     input = el("input"); input.type = "password"; input.id = "dev-password"; input.autocomplete = "current-password";
     msg = el("p", "meta"); msg.setAttribute("role", "status");
     btn = el("button", "btn", "Unlock"); btn.type = "submit";
     var cancel = el("a", "dev-cancel", "Cancel"); cancel.href = "#";
-    form.appendChild(label); form.appendChild(input); form.appendChild(msg); form.appendChild(btn); form.appendChild(cancel);
+    form.appendChild(codeLabel); form.appendChild(codeInput); form.appendChild(label); form.appendChild(input); form.appendChild(msg); form.appendChild(btn); form.appendChild(cancel);
     card.appendChild(form); overlay.appendChild(card); document.body.appendChild(overlay);
 
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      if (!input.value) { say("Enter the password.", true); return; }
-      var typed = input.value;
+      var typedCode = codeInput.value.trim().toUpperCase(), typed = input.value;
+      if (!typedCode) { say("Enter your developer code.", true); codeInput.focus(); return; }
+      if (!typed) { say("Enter the password.", true); input.focus(); return; }
       btn.disabled = true; say("Checking...", false);
-      verify(typed).then(function (x) {
+      verify(typedCode, typed).then(function (x) {
         btn.disabled = false;
         if (x.ok) {
-          store(typed); close();
-          if (current.onSuccess) current.onSuccess(typed); else window.location.href = "/developers/";
+          store(typedCode, typed); close();
+          var who = { code: typedCode, password: typed, owner: !!(x.data && x.data.owner) };
+          if (current.onSuccess) current.onSuccess(who); else window.location.href = "/developers/";
           return;
         }
-        if (x.status === 401) { store(null); say("Wrong password.", true); input.value = ""; input.focus(); return; }
+        if (x.status === 401) { store(null); say("The code or the password is wrong.", true); input.value = ""; input.focus(); return; }
         say((x.data && x.data.error) || "Something went wrong (" + x.status + ").", true);
       }).catch(function () {
         btn.disabled = false;
@@ -71,8 +89,8 @@
     overlay.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape") { cancelled(); return; }
       if (ev.key !== "Tab") return;
-      var items = [input, btn, cancel], idx = items.indexOf(document.activeElement);
-      if (btn.disabled) items = [input, cancel];
+      var items = [codeInput, input, btn, cancel], idx = items.indexOf(document.activeElement);
+      if (btn.disabled) items = [codeInput, input, cancel];
       if (ev.shiftKey && idx <= 0) { ev.preventDefault(); items[items.length - 1].focus(); }
       else if (!ev.shiftKey && idx === items.length - 1) { ev.preventDefault(); items[0].focus(); }
     });
@@ -88,10 +106,11 @@
     current = opts || {};
     if (!overlay) build();
     input.value = ""; btn.disabled = false;
+    if (current.code) codeInput.value = current.code;
     say(current.message || "", !!current.message);
     document.body.classList.add("dev-open");
     overlay.hidden = false;
-    try { input.focus(); } catch (e) {}
+    try { (codeInput.value ? input : codeInput).focus(); } catch (e) {}
   }
 
   window.wisrutGate = { open: open, close: close, verify: verify, store: store, saved: saved };

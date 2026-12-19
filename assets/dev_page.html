@@ -3,16 +3,31 @@
 <noscript><p class="dev-bad">This page needs JavaScript.</p></noscript>
 
 <div id="dev-app" hidden>
-<p class="lead">Private tools for the site owner.</p>
+<p id="dev-who" class="meta"></p>
 <p id="dev-msg" class="meta" role="status"></p>
 
-<div class="dev-tabs" role="group" aria-label="Tool">
-<button type="button" class="btn" id="dev-tab-note" aria-pressed="true">Draft a note</button>
-<button type="button" class="btn" id="dev-tab-search" aria-pressed="false">Free search</button>
-<button type="button" class="btn" id="dev-tab-free" aria-pressed="false">Build anything</button>
-<button type="button" class="btn" id="dev-tab-parts" aria-pressed="false">Build in parts</button>
+<section id="dev-home">
+<div class="dev-homebar">
+<h2>Your tools</h2>
+<div class="dev-actions">
+<button type="button" class="btn" id="dev-customise">Customise tiles</button>
+<button type="button" class="btn" id="dev-signout">Sign out</button>
 </div>
+</div>
+<div id="dev-custom" class="dev-panel" hidden>
+<h3>Customise your tiles</h3>
+<p class="meta">Choose which tiles to show, their colour and their order. This is saved in this browser for your developer code only.</p>
+<div id="dev-custom-list"></div>
+<div class="dev-actions">
+<button type="button" class="btn" id="dev-custom-reset">Reset to the default</button>
+<button type="button" class="btn" id="dev-custom-done">Done</button>
+</div>
+</div>
+<div id="dev-tiles" class="dev-tiles"></div>
+</section>
 
+<div id="dev-tool" hidden>
+<p><button type="button" class="btn" id="dev-back">&larr; All tools</button></p>
 <div class="dev-layout">
 <div class="dev-forms">
 <section id="dev-panel-note" class="dev-panel">
@@ -82,6 +97,18 @@
 <iframe id="p-frame" class="preview" sandbox="allow-scripts allow-modals" title="Preview of the file so far" hidden></iframe>
 </section>
 
+<section id="dev-panel-stats" class="dev-panel" hidden>
+<h2>Visitors</h2>
+<p class="meta">Visits and page views from Cloudflare Web Analytics, and how many times Margo and Search were used. Counting started when the analytics script went live. Only the owner sees this tile.</p>
+<div class="dev-actions">
+<button type="button" class="btn" id="st-7" aria-pressed="true">Last 7 days</button>
+<button type="button" class="btn" id="st-30" aria-pressed="false">Last 30 days</button>
+<button type="button" class="btn dev-run" id="st-refresh">Refresh</button>
+</div>
+<p id="st-status" class="meta" role="status"></p>
+<div id="st-body"></div>
+</section>
+
 </div>
 <section id="dev-out" hidden>
 <h2>Result</h2>
@@ -96,6 +123,7 @@
 </div>
 <iframe id="dev-preview" class="preview" sandbox="allow-scripts allow-modals" title="Preview" hidden></iframe>
 </section>
+</div>
 </div>
 </div>
 </article>
