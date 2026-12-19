@@ -27,35 +27,56 @@
   }
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
 
-  /* ---------- sign-in ---------- */
-  function home() { window.location.href = "/"; }
+  /* ---------- the list of developers, then the password ---------- */
+  var DEVELOPERS = [
+    { n: 1, code: "DEV2403140001" },
+    { n: 2, code: "DEV2409270002" },
+    { n: 3, code: "DEV2502060003" },
+    { n: 4, code: "DEV2508220004" },
+    { n: 5, code: "DEV2512190005" }
+  ];
   function showApp(who) {
     PW = who.password; CODE = who.code; OWNER = !!who.owner;
     SAVE = "wisrutdevbuild-" + CODE;
+    $("dev-pick").hidden = true;
     $("dev-app").hidden = false;
     $("dev-who").textContent = "Signed in as " + CODE + (OWNER ? " (owner)." : ".");
     bpLoadFor();
     showHome();
   }
-  function ask(message) {
-    PW = ""; $("dev-app").hidden = true;
-    gate.open({ onSuccess: showApp, onCancel: home, message: message, code: CODE });
+  function openFor(code, message) {
+    PW = ""; $("dev-app").hidden = true; $("dev-pick").hidden = false;
+    gate.open({ code: code, onSuccess: showApp, onCancel: function () {}, message: message || "" });
+  }
+  function ask(message) { openFor(CODE, message); }
+  function showPicker() {
+    $("dev-app").hidden = true; $("dev-pick").hidden = false;
+    var box = $("dev-pick-list");
+    clear(box);
+    DEVELOPERS.forEach(function (d) {
+      var b = el("button", "dev-tile tc-grey");
+      b.type = "button";
+      b.appendChild(el("span", "dev-tile-title", "Developer " + d.n));
+      b.appendChild(el("span", "dev-tile-text dev-code", d.code));
+      b.addEventListener("click", function () { CODE = d.code; openFor(d.code, ""); });
+      box.appendChild(b);
+    });
   }
 
   if (!gate) {
-    $("dev-msg").textContent = "The sign-in dialog did not load. Reload the page.";
+    $("dev-msg").textContent = "The password dialog did not load. Reload the page.";
   } else {
     var sv = gate.saved();
     if (sv) {
       gate.verify(sv.code, sv.password).then(function (x) {
         if (x.ok) showApp({ code: sv.code, password: sv.password, owner: !!(x.data && x.data.owner) });
-        else { gate.store(null); ask(""); }
-      }).catch(function () { ask("Could not reach the server. Sign in to try again."); });
+        else { gate.store(null); showPicker(); }
+      }).catch(function () { showPicker(); $("dev-pick-msg").textContent = "Could not reach the server. Pick your developer to try again."; });
     } else {
-      ask("");
+      showPicker();
     }
   }
-  $("dev-signout").addEventListener("click", function () { gate.store(null); PW = ""; CODE = ""; home(); });
+  $("dev-signout").addEventListener("click", function () { gate.store(null); PW = ""; CODE = ""; window.location.href = "/developers/"; });
 
   /* ---------- tiles ---------- */
   var TOOLS = [

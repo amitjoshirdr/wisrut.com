@@ -364,3 +364,6 @@ input:focus-visible, textarea:focus-visible {
 }
 
 .dev-actions .btn[aria-pressed="true"] { color: #ffffff; background: var(--accent); }
+
+.dev-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.02em; word-break: break-all; }
+.dev-who-line { margin: 0.25rem 0 0.5rem; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }

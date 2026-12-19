@@ -74,16 +74,6 @@ PAGE_COUNT = 0
 # Opens the password dialog when the footer link "Developers" is clicked.
 # The dialog code (/dev-gate.js) is loaded only at that moment, so ordinary
 # visitors never download it. Without JavaScript the link opens /developers/.
-OPEN_DEV_SCRIPT = (
-    '<script>(function(){var a=document.querySelector(\'footer.site a[href="/developers/"]\');'
-    'if(!a||location.pathname==="/developers/")return;'
-    'a.addEventListener("click",function(e){e.preventDefault();'
-    'if(window.wisrutGate){window.wisrutGate.open();return}'
-    'var s=document.createElement("script");s.src="/dev-gate.js";'
-    's.onload=function(){window.wisrutGate.open()};'
-    's.onerror=function(){location.href="/developers/"};'
-    'document.head.appendChild(s)})})();</script>\n'
-)
 
 
 # ---------------------------------------------------------------------------
@@ -181,7 +171,6 @@ def shell(title, desc, body, path, active="", wide=False, app=False,
     out += "</header>\n"
     out += "<main%s>\n%s\n</main>\n" % (main_class, body)
     out += '<footer class="site">%s</footer>\n' % foot
-    out += OPEN_DEV_SCRIPT
     if index:
         out += ANALYTICS  # visitor counts; not on the private Developers page
     out += "</body>\n</html>\n"

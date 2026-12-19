@@ -4,7 +4,7 @@
   var BASE = "__WORKER__/api/";
   var KEY = "wisrutdevpassword";
   var CODE_KEY = "wisrutdevcode";
-  var overlay = null, codeInput, input, msg, btn, current = {};
+  var overlay = null, codeInput, codeLabel, whoLine, input, msg, btn, current = {};
 
   // store(code, password) keeps both for this browser tab; store(null) forgets them.
   function store(code, password) {
@@ -48,11 +48,14 @@
     overlay.setAttribute("aria-labelledby", "dev-gate-title");
     overlay.hidden = true;
     var card = el("div", "dev-gate-card");
-    var h = el("h2", "", "Developer sign-in"); h.id = "dev-gate-title";
+    var h = el("h2", "", "Developer password"); h.id = "dev-gate-title";
     card.appendChild(h);
-    card.appendChild(el("p", "meta", "Enter your developer code and password."));
+    whoLine = el("p", "dev-who-line");
+    card.appendChild(whoLine);
+    var hint = el("p", "meta dev-gate-hint", "Enter your developer code and password.");
+    card.appendChild(hint);
     var form = document.createElement("form");
-    var codeLabel = el("label", "", "Developer code"); codeLabel.setAttribute("for", "dev-code");
+    codeLabel = el("label", "", "Developer code"); codeLabel.setAttribute("for", "dev-code");
     codeInput = el("input"); codeInput.type = "text"; codeInput.id = "dev-code"; codeInput.autocomplete = "username";
     codeInput.setAttribute("autocapitalize", "characters"); codeInput.setAttribute("autocorrect", "off");
     codeInput.spellcheck = false; codeInput.maxLength = 20; codeInput.placeholder = "DEV0000000000";
@@ -66,7 +69,7 @@
 
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var typedCode = codeInput.value.trim().toUpperCase(), typed = input.value;
+      var typedCode = (current.code || codeInput.value).trim().toUpperCase(), typed = input.value;
       if (!typedCode) { say("Enter your developer code.", true); codeInput.focus(); return; }
       if (!typed) { say("Enter the password.", true); input.focus(); return; }
       btn.disabled = true; say("Checking...", false);
@@ -89,8 +92,10 @@
     overlay.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape") { cancelled(); return; }
       if (ev.key !== "Tab") return;
-      var items = [codeInput, input, btn, cancel], idx = items.indexOf(document.activeElement);
-      if (btn.disabled) items = [codeInput, input, cancel];
+      var items = [input, btn, cancel];
+      if (!codeInput.hidden) items.unshift(codeInput);
+      if (btn.disabled) items = items.filter(function (x) { return x !== btn; });
+      var idx = items.indexOf(document.activeElement);
       if (ev.shiftKey && idx <= 0) { ev.preventDefault(); items[items.length - 1].focus(); }
       else if (!ev.shiftKey && idx === items.length - 1) { ev.preventDefault(); items[0].focus(); }
     });
@@ -106,11 +111,17 @@
     current = opts || {};
     if (!overlay) build();
     input.value = ""; btn.disabled = false;
-    if (current.code) codeInput.value = current.code;
+    var fixed = !!current.code;
+    codeInput.value = fixed ? current.code : "";
+    codeInput.hidden = fixed; codeLabel.hidden = fixed;
+    whoLine.hidden = !fixed;
+    whoLine.textContent = fixed ? "Developer " + current.code : "";
+    var sub = overlay.querySelector(".dev-gate-hint");
+    if (sub) sub.hidden = fixed;
     say(current.message || "", !!current.message);
     document.body.classList.add("dev-open");
     overlay.hidden = false;
-    try { (codeInput.value ? input : codeInput).focus(); } catch (e) {}
+    try { (fixed ? input : codeInput).focus(); } catch (e) {}
   }
 
   window.wisrutGate = { open: open, close: close, verify: verify, store: store, saved: saved };
