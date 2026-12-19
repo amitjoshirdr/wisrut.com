@@ -84,7 +84,7 @@
     { id: "search", title: "Free search", text: "A web answer with sources.", color: "blue" },
     { id: "free", title: "Build anything", text: "A page, code or a handout.", color: "amber" },
     { id: "parts", title: "Build in parts", text: "A big page, one part at a time.", color: "violet" },
-    { id: "stats", title: "Visitors", text: "Visits and page views.", color: "rose", owner: true }
+    { id: "stats", title: "Web Analytics", text: "Traffic, engagement and reliability.", color: "rose", owner: true }
   ];
   var COLORS = { green: "Green", blue: "Blue", amber: "Amber", rose: "Rose", violet: "Violet", grey: "Grey" };
 
@@ -415,7 +415,7 @@
     bpLoad(); bpProgress();
   }
 
-  /* ---------- Visitors (owner only) ---------- */
+  /* ---------- Web Analytics (owner only) ---------- */
   var stDays = 7;
   function num(n) { try { return Number(n || 0).toLocaleString("en-IN"); } catch (e) { return String(n || 0); } }
   function setRange(days) {
@@ -455,7 +455,15 @@
     }
     card("Visits", d.totals ? num(d.totals.visits) : "-", "People arriving on the site");
     card("Page views", d.totals ? num(d.totals.pageViews) : "-", "Pages opened");
-    card("Margo and Search calls", d.worker ? num(d.worker.requests) : "-", d.worker ? num(d.worker.errors) + (Number(d.worker.errors) === 1 ? " error" : " errors") : "");
+    var visits = Number(d.totals && d.totals.visits);
+    var pageViews = Number(d.totals && d.totals.pageViews);
+    var viewsPerVisit = d.totals && visits > 0 && isFinite(pageViews) ? (pageViews / visits).toFixed(2) : "-";
+    card("Page views per visit", viewsPerVisit, "Page views divided by visits");
+    var requests = Number(d.worker && d.worker.requests);
+    var errors = Number(d.worker && d.worker.errors);
+    card("Margo/Search requests", d.worker ? num(d.worker.requests) : "-", d.worker ? num(d.worker.errors) + " errors" : "No request data");
+    var errorRate = d.worker && requests > 0 && isFinite(errors) ? (errors / requests * 100).toFixed(1) + "%" : "-";
+    card("Margo/Search error rate", errorRate, "Errors divided by requests");
     body.appendChild(cards);
 
     var errKeys = Object.keys(d.errors || {});
@@ -491,7 +499,7 @@
 
     if (errKeys.length) {
       var bad = el("div", "dev-panel");
-      bad.appendChild(el("h3", "", "Cloudflare reported problems"));
+      bad.appendChild(el("h3", "", "Analytics data issues"));
       bad.appendChild(el("p", "meta", "These parts could not be read. Copy this text if you need help fixing it."));
       var ul = el("ul");
       errKeys.forEach(function (k) { ul.appendChild(el("li", "", k + ": " + d.errors[k])); });

@@ -94,5 +94,5 @@ Open it from the footer link Developers. Sign in with a developer code and a pas
 - The owner's older secret `DEV_PASSWORD` still works until `DEV_PW_DEV2512190005` is set.
 - The list of codes is in `worker_dev.js` (`DEVELOPER_CODES`, `OWNER_CODE`).
 - Each developer chooses their tiles, colours and order. This is saved in their own browser.
-- The Visitors tile is for the owner only. It needs two more Worker secrets: `CF_API_TOKEN` (permission Account, Account Analytics, Read) and `CF_ACCOUNT_ID`.
+- The Web Analytics tile is for the owner only. It shows Cloudflare visits, page views, daily trends, top pages, countries, devices and referrers, plus page views per visit and Margo/Search request volume and error rate. It needs two Worker secrets: `CF_API_TOKEN` (permission Account, Account Analytics, Read) and `CF_ACCOUNT_ID`.
 - Never paste passwords or tokens into a chat or a file in the repository.
