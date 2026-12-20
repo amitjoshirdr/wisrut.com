@@ -1,0 +1,46 @@
+﻿id,paper,unit_code,topic,question,a,b,c,d,answer,explanation,difficulty,status
+UPSC-GS-001,P1,U2,Modern India,The first session of the Indian National Congress (1885) was presided over by,Dadabhai Naoroji,W. C. Bonnerjee,Surendranath Banerjee,Gopal Krishna Gokhale,B,"W. C. Bonnerjee presided over the first session, held at Bombay in December 1885.",easy,draft
+UPSC-GS-002,P1,U2,Freedom struggle,The Quit India Movement was launched in,1930,1940,1942,1946,C,Gandhiji gave the 'Do or Die' call in August 1942.,easy,draft
+UPSC-GS-003,P1,U2,Modern India,"In the Battle of Plassey (1757), the Nawab of Bengal who was defeated was",Mir Jafar,Siraj-ud-Daulah,Mir Qasim,Shuja-ud-Daulah,B,Siraj-ud-Daulah lost to the East India Company led by Robert Clive. Mir Jafar was then made Nawab.,easy,draft
+UPSC-GS-004,P1,U2,Ancient India,The Harappan site of Lothal is known for its,Great Bath,Dockyard,Granary,Citadel mound only,B,Lothal had a dockyard. The Great Bath is at Mohenjo-daro.,medium,draft
+UPSC-GS-005,P1,U2,Ancient India,The Kalinga war is associated with the Mauryan emperor,Chandragupta Maurya,Bindusara,Ashoka,Brihadratha,C,The Kalinga war (about 261 BCE) changed Ashoka and led him towards Buddhism.,easy,draft
+UPSC-GS-006,P1,U3,Physical geography of India,The Tropic of Cancer passes through which of these States?,Gujarat,Odisha,Kerala,Maharashtra,A,"It passes through Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram.",medium,draft
+UPSC-GS-007,P1,U3,Soils,Black (regur) soil is best suited for,Tea,Cotton,Jute,Coffee,B,Black soil holds moisture and is known as the cotton soil of the Deccan.,easy,draft
+UPSC-GS-008,P1,U3,Rivers,The Brahmaputra is known in Tibet as,Yarlung Tsangpo,Padma,Meghna,Sutlej,A,It rises in Tibet as the Yarlung Tsangpo.,medium,draft
+UPSC-GS-009,P1,U3,Climate,"During the summer monsoon, the winds over India blow mainly from the",North-east,South-west,North-west,South-east,B,The south-west monsoon brings most of India's rain from June to September.,easy,draft
+UPSC-GS-010,P1,U4,Fundamental Rights,Which Article of the Constitution abolishes untouchability?,Article 15,Article 16,Article 17,Article 18,C,Article 17 abolishes untouchability and forbids its practice in any form.,easy,draft
+UPSC-GS-011,P1,U4,Constitution,The Constitution of India came into force on,15 August 1947,26 November 1949,26 January 1950,2 October 1950,C,It was adopted on 26 November 1949 and came into force on 26 January 1950.,easy,draft
+UPSC-GS-012,P1,U4,Union and States,The Governor of a State is appointed by the,Chief Minister,President,Prime Minister,Chief Justice of the High Court,B,"The President appoints the Governor, who holds office during the President's pleasure.",easy,draft
+UPSC-GS-013,P1,U4,Parliament,The minimum age to be a member of the Lok Sabha is,21 years,25 years,30 years,35 years,B,The minimum age is 25 for the Lok Sabha and 30 for the Rajya Sabha.,easy,draft
+UPSC-GS-014,P1,U4,Fundamental Rights,The right to education for children aged 6 to 14 is provided in,Article 19,Article 21,Article 21A,Article 24,C,Article 21A was added by the 86th Amendment (2002).,medium,draft
+UPSC-GS-015,P1,U4,Parliament,A Money Bill can be introduced only in the,Rajya Sabha,Lok Sabha,Either House,A joint sitting,B,Money Bills originate only in the Lok Sabha. The Rajya Sabha can only make recommendations.,medium,draft
+UPSC-GS-016,P1,U4,Fundamental Rights,"Consider the statements:
+1. Fundamental Rights can be enforced by courts.
+2. Directive Principles of State Policy can be enforced by courts.
+Which of the statements is/are correct?",1 only,2 only,Both 1 and 2,Neither 1 nor 2,A,Fundamental Rights are justiciable. Directive Principles are not enforceable by courts.,medium,draft
+UPSC-GS-017,P1,U5,Banking and money,The repo rate is the rate at which,Commercial banks lend to the public,The RBI lends short-term to commercial banks against securities,Banks borrow from each other,The government borrows from the RBI,B,"When the RBI raises the repo rate, borrowing from the RBI becomes costlier for banks.",medium,draft
+UPSC-GS-018,P1,U5,Taxes,The Goods and Services Tax (GST) came into force in India on,1 April 2016,1 July 2017,1 April 2018,1 January 2019,B,GST was introduced on 1 July 2017.,easy,draft
+UPSC-GS-019,P1,U5,Inflation,The Consumer Price Index (CPI) for India is published by,The Reserve Bank of India,NITI Aayog,The Ministry of Statistics and Programme Implementation,The Ministry of Finance,C,The National Statistics Office under the Ministry of Statistics and Programme Implementation compiles the CPI.,medium,draft
+UPSC-GS-020,P1,U5,Budget,Fiscal deficit is equal to,Total receipts minus total expenditure,Total expenditure minus total receipts excluding borrowings,Revenue expenditure minus revenue receipts,Capital expenditure minus capital receipts,B,Fiscal deficit shows how much the government must borrow in a year.,medium,draft
+UPSC-GS-021,P1,U6,Conservation,The Ramsar Convention is concerned with the conservation of,Wetlands,Forests,Deserts,Glaciers,A,The Ramsar Convention (1971) protects wetlands of international importance.,easy,draft
+UPSC-GS-022,P1,U6,Climate change,The ozone layer is found in the,Troposphere,Stratosphere,Mesosphere,Exosphere,B,Most of the ozone is in the stratosphere. The Montreal Protocol controls ozone-depleting substances.,easy,draft
+UPSC-GS-023,P1,U6,Conservation,Project Tiger was launched in,1952,1973,1986,2001,B,Project Tiger began in 1973.,easy,draft
+UPSC-GS-024,P1,U7,Biology,Deficiency of which vitamin causes scurvy?,Vitamin A,Vitamin B,Vitamin C,Vitamin D,C,Scurvy is caused by a lack of vitamin C.,easy,draft
+UPSC-GS-025,P1,U7,Physics,The SI unit of force is,Joule,Newton,Watt,Pascal,B,One newton is the force that gives a mass of 1 kg an acceleration of 1 metre per second squared.,easy,draft
+UPSC-GS-026,P1,U7,Earth science,The most abundant gas in the Earth's atmosphere is,Oxygen,Carbon dioxide,Nitrogen,Argon,C,Nitrogen makes up about 78% of dry air.,easy,draft
+UPSC-CS-001,P2,U3,Number series,"Find the next number: 3, 6, 11, 18, 27, ?",36,38,40,42,B,"The differences are 3, 5, 7, 9, so the next difference is 11. 27 + 11 = 38.",medium,draft
+UPSC-CS-002,P2,U5,Ratio,"If A : B = 2 : 3 and B : C = 4 : 5, then A : C is",8 : 15,2 : 5,6 : 5,4 : 15,A,Make B equal: A : B = 8 : 12 and B : C = 12 : 15. So A : C = 8 : 15.,medium,draft
+UPSC-CS-003,P2,U5,Percentage,A price is increased by 20% and then decreased by 20%. The net change is,No change,4% decrease,4% increase,2% decrease,B,"1.2 x 0.8 = 0.96, so the price falls by 4%.",medium,draft
+UPSC-CS-004,P2,U5,Average,"The average of 5 numbers is 24. If one number, 20, is removed, the average of the remaining numbers is",24,25,26,28,B,"The total is 120. Without 20 the total is 100 for 4 numbers, so the average is 25.",medium,draft
+UPSC-CS-005,P2,U5,Time and work,A can do a job in 12 days and B in 24 days. Working together they finish it in,6 days,8 days,10 days,18 days,B,"Together they do 1/12 + 1/24 = 3/24 = 1/8 of the job a day, so 8 days.",medium,draft
+UPSC-CS-006,P2,U5,Speed,A train 120 m long passes a pole in 6 seconds. Its speed in km/h is,60,72,80,90,B,Speed = 120 / 6 = 20 m/s. Multiply by 18/5 to get 72 km/h.,medium,draft
+UPSC-CS-007,P2,U5,Interest,"The simple interest on Rs 5,000 at 8% a year for 3 years is","Rs 1,000","Rs 1,200","Rs 1,400","Rs 1,600",B,"Simple interest = 5000 x 8 x 3 / 100 = Rs 1,200.",easy,draft
+UPSC-CS-008,P2,U5,Profit and loss,An article bought for Rs 250 is sold for Rs 300. The profit percentage is,15%,20%,25%,50%,B,Profit = 50. Profit % = 50 / 250 x 100 = 20%.,easy,draft
+UPSC-CS-009,P2,U3,Syllogism,"Statements: All pens are books. No book is a table.
+Which conclusion definitely follows?",Some pens are tables,No pen is a table,All books are pens,Some tables are pens,B,"Every pen is a book and no book is a table, so no pen is a table.",medium,draft
+UPSC-CS-010,P2,U3,Directions,"Ravi walks 5 km north, then 3 km east, then 5 km south. How far and in which direction is he from the starting point?",3 km east,3 km west,8 km east,5 km north,A,The north and south legs cancel. He is 3 km east of the start.,medium,draft
+UPSC-CS-011,P2,U3,Blood relations,"Pointing to a man, Asha says, ""He is the son of my mother's only brother."" The man is Asha's",Brother,Cousin,Uncle,Nephew,B,"Her mother's brother is her maternal uncle, and his son is her cousin.",medium,draft
+UPSC-CS-012,P2,U3,Coding,"If the letters of a word are coded as the sum of their positions in the alphabet, CAT = 24 and DOG = 26. What is BAD?",6,7,8,9,B,"B = 2, A = 1, D = 4. The sum is 7.",easy,draft
+UPSC-CS-013,P2,U6,Tables,"A student's marks out of 100 are: Maths 60, Science 75, English 65, History 80. The average mark is",65,70,72,75,B,The total is 280 and 280 / 4 = 70.,easy,draft
+UPSC-CS-014,P2,U6,Bar charts,"Monthly sales were: January 100, February 150, March 50. February's share of the three months' total sales is",33%,40%,50%,60%,C,The total is 300 and 150 / 300 = 50%.,easy,draft
+UPSC-CS-015,P2,U6,Pie charts,"In a pie chart of a family's expenditure, rent is 25% of the total. If the total expenditure is Rs 40,000, the rent is","Rs 8,000","Rs 10,000","Rs 12,000","Rs 15,000",B,"25% of 40,000 = Rs 10,000.",easy,draft

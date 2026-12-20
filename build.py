@@ -112,7 +112,7 @@ def write(path, content):
     global PAGE_COUNT
     rel = path.strip("/")
     parts = [p for p in rel.split("/") if p]
-    if path.endswith((".html", ".txt", ".xml", ".js", "_redirects", "CNAME", ".nojekyll")):
+    if path.endswith((".html", ".txt", ".xml", ".js", ".json", "_redirects", "CNAME", ".nojekyll")):
         target = os.path.join(OUT, *parts)
     else:
         target = os.path.join(OUT, *(parts + ["index.html"]))
@@ -726,6 +726,8 @@ def build_home(notes):
     body += '<a class="card" href="/notes/"><strong>Student notes</strong><span>Find your syllabus</span></a>'
     body += '<a class="card" href="/current-affairs/"><strong>Current affairs</strong><span>Daily brief for exam preparation</span></a>'
     body += '<a class="card" href="/search/"><strong>Search</strong><span>Ask a question, get an AI answer</span></a>'
+    body += '<a class="card" href="/exam-notes/"><strong>Exam notes</strong><span>UGC NET, UPSC and more</span></a>'
+    body += '<a class="card" href="/tests/"><strong>Test yourself</strong><span>Timed practice tests with explanations</span></a>'
     body += "</div>"
     write("/", shell("Wisrut %s Free exam notes and guides for students" % MIDDOT,
                      "Free exam notes and guides that follow your syllabus, AI answers for your doubts, and daily current affairs, for college students in India.",
@@ -847,7 +849,8 @@ def write_support_files(urls):
     write("/robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE)
 
     fixed = ["/", "/notes/", "/current-affairs/", "/search/", "/support/", "/about/",
-             "/contact/", "/report/", "/privacy/", "/terms/", "/for-business/"]
+             "/contact/", "/report/", "/privacy/", "/terms/", "/for-business/",
+             "/exam-notes/", "/tests/"]
     seen = set()
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
     xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -874,6 +877,20 @@ _real_print = print
 print = _print_counting
 
 
+DRAFTS = ("--drafts" in sys.argv) or os.environ.get("WISRUT_DRAFTS") == "1"
+
+
+def build_exam_pages():
+    """Exam notes and practice tests. The code is in build_exams.py."""
+    import types
+    import build_exams
+    build_exams.print = print  # so its warnings appear in the final list
+    helpers = types.SimpleNamespace(
+        e=e, write=write, shell=shell, crumbs=crumbs, slug=slug, MIDDOT=MIDDOT,
+        mailto=mailto, ROOT=ROOT, SITE=SITE)
+    return build_exams.build(helpers, DRAFTS)
+
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT)
@@ -897,6 +914,7 @@ def main():
     build_notes(notes, tree, urls)
     build_info()
     build_developers()
+    urls.extend(build_exam_pages())
     write_support_files(urls)
 
     print("Built %d notes and %d pages into docs." % (len(notes), PAGE_COUNT))

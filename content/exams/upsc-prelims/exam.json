@@ -1,0 +1,49 @@
+{
+  "name": "UPSC Civil Services Prelims",
+  "category": "Competitive exams",
+  "order": 2,
+  "about": "The first stage of the UPSC Civil Services Examination: General Studies Paper I and the CSAT (Paper II).",
+  "pattern_note": "General Studies Paper I decides who goes to the Mains. The CSAT only needs to be qualified, at 33%. Each wrong answer loses one third of that question's marks. Check the UPSC notice for the year's exact pattern.",
+  "syllabus_note": "Wisrut's summary of the official syllabus headings. The official notice is the final word.",
+  "official_links": [
+    {
+      "label": "UPSC website",
+      "url": "https://upsc.gov.in/"
+    }
+  ],
+  "papers": {
+    "P1": "General Studies Paper I",
+    "P2": "CSAT (General Studies Paper II)"
+  },
+  "tests": [
+    {
+      "id": "gs-paper-1",
+      "name": "General Studies Paper I",
+      "official": true,
+      "minutes": 120,
+      "negative": "1/3",
+      "sections": [
+        {
+          "paper": "P1",
+          "questions": 100,
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "id": "csat",
+      "name": "CSAT (General Studies Paper II)",
+      "official": true,
+      "minutes": 120,
+      "negative": "1/3",
+      "qualifying": 33,
+      "sections": [
+        {
+          "paper": "P2",
+          "questions": 80,
+          "marks": 2.5
+        }
+      ]
+    }
+  ]
+}

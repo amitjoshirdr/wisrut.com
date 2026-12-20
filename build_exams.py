@@ -1,0 +1,437 @@
+# -*- coding: utf-8 -*-
+"""Exam notes and practice tests for Wisrut. Called from build.py (stdlib only, Python 3.8+).
+
+Everything an editor changes lives in content/exams/<exam-id>/:
+  exam.json       name, tests (timing, marking), official links
+  syllabus.csv    paper, unit_code, unit, topic, note, note_status
+  questions.csv   the question bank (a status of draft or reviewed on every row)
+  notes/*.html    short notes, one file per topic (named in syllabus.csv)
+
+Only questions with status "reviewed" reach the public site. Run
+`python3 build.py --drafts` to preview a build that also includes the drafts.
+"""
+import csv
+import hashlib
+import json
+import os
+import re
+import shutil
+
+STATUS_OK = ("draft", "reviewed")
+ANSWER_LETTERS = "ABCD"
+
+
+def _read_csv(path):
+    rows = []
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            r = {}
+            for k, v in row.items():
+                if k is None:
+                    continue
+                r[k.strip()] = (v or "").strip()
+            if any(r.values()):
+                rows.append(r)
+    return rows
+
+
+def _fraction(text, where):
+    """'0', '1/3', '0.25' to a float between 0 and 1."""
+    t = str(text or "0").strip()
+    try:
+        if "/" in t:
+            a, b = t.split("/")
+            val = float(a) / float(b)
+        else:
+            val = float(t)
+    except (ValueError, ZeroDivisionError):
+        print("WARNING: %s: negative marking %r is not a number or a fraction; using none" % (where, text))
+        return 0.0
+    if val < 0 or val > 1:
+        print("WARNING: %s: negative marking %r should be between 0 and 1; using none" % (where, text))
+        return 0.0
+    return val
+
+
+def _num(v):
+    """Whole numbers without a decimal point."""
+    f = float(v)
+    return str(int(f)) if f == int(f) else ("%.2f" % f).rstrip("0").rstrip(".")
+
+
+def _minutes_text(m):
+    m = int(m)
+    h, r = divmod(m, 60)
+    if h and r:
+        return "%d hr %d min" % (h, r)
+    if h:
+        return "%d hour%s" % (h, "" if h == 1 else "s")
+    return "%d min" % m
+
+
+def load_exams(root, drafts):
+    base = os.path.join(root, "content", "exams")
+    exams = []
+    if not os.path.isdir(base):
+        return exams
+    for folder in sorted(os.listdir(base)):
+        fdir = os.path.join(base, folder)
+        jpath = os.path.join(fdir, "exam.json")
+        if not os.path.isfile(jpath):
+            continue
+        where = "content/exams/%s" % folder
+        try:
+            with open(jpath, encoding="utf-8-sig") as f:
+                ex = json.load(f)
+        except ValueError as err:
+            print("WARNING: %s/exam.json is not valid JSON (%s); the exam was skipped" % (where, err))
+            continue
+        ex["id"] = folder
+        ex.setdefault("name", folder)
+        ex.setdefault("category", "Exams")
+        ex.setdefault("papers", {})
+        ex.setdefault("tests", [])
+        ex.setdefault("official_links", [])
+        ex["_dir"] = fdir
+
+        # Syllabus
+        syl = []
+        spath = os.path.join(fdir, "syllabus.csv")
+        if os.path.isfile(spath):
+            for r in _read_csv(spath):
+                if r.get("paper") and r.get("unit_code") and r.get("topic"):
+                    syl.append(r)
+        else:
+            print("WARNING: %s has no syllabus.csv" % where)
+        ex["syllabus"] = syl
+        units = {}
+        for r in syl:
+            units.setdefault((r["paper"], r["unit_code"]), r.get("unit") or r["unit_code"])
+        ex["_units"] = units
+        for r in syl:
+            if r["paper"] not in ex["papers"]:
+                print("WARNING: %s: syllabus paper %r is not listed under papers in exam.json" % (where, r["paper"]))
+                ex["papers"][r["paper"]] = r["paper"]
+
+        # Question bank
+        bank, seen_ids = [], set()
+        qpath = os.path.join(fdir, "questions.csv")
+        counts = {"draft": 0, "reviewed": 0}
+        if os.path.isfile(qpath):
+            for r in _read_csv(qpath):
+                qid = r.get("id", "")
+                tag = "%s question %s" % (where, qid or "(no id)")
+                if not qid:
+                    print("WARNING: %s: a row has no id and was skipped" % where)
+                    continue
+                if qid in seen_ids:
+                    print("WARNING: %s is listed twice; the second one was skipped" % tag)
+                    continue
+                seen_ids.add(qid)
+                status = r.get("status", "").lower()
+                if status not in STATUS_OK:
+                    print("WARNING: %s has status %r (use draft or reviewed); treated as draft" % (tag, r.get("status", "")))
+                    status = "draft"
+                opts = [r.get(k, "") for k in ("a", "b", "c", "d")]
+                ans = r.get("answer", "").upper()
+                problem = None
+                if r.get("paper") not in ex["papers"]:
+                    problem = "paper %r is not in exam.json" % r.get("paper")
+                elif (r.get("paper"), r.get("unit_code")) not in units:
+                    problem = "unit_code %r is not in syllabus.csv for that paper" % r.get("unit_code")
+                elif not r.get("question"):
+                    problem = "the question text is empty"
+                elif len([o for o in opts if o]) < 2 or not opts[0] or not opts[1]:
+                    problem = "options A and B are required"
+                elif ans not in list(ANSWER_LETTERS) or not opts[ANSWER_LETTERS.index(ans)]:
+                    problem = "answer %r must be A, B, C or D and match a filled option" % r.get("answer", "")
+                if problem:
+                    print("WARNING: %s was skipped: %s" % (tag, problem))
+                    continue
+                counts[status] += 1
+                if status == "reviewed" or drafts:
+                    bank.append({
+                        "i": qid, "p": r["paper"], "u": units[(r["paper"], r["unit_code"])],
+                        "t": r.get("topic", ""), "q": r["question"],
+                        "o": [o for o in opts if o],
+                        "a": ANSWER_LETTERS.index(ans), "e": r.get("explanation", ""),
+                        "s": status,
+                    })
+        ex["bank"] = bank
+        ex["_counts"] = counts
+
+        # Tests
+        tests, used = [], set()
+        for t in ex["tests"]:
+            tid = t.get("id")
+            if not tid or tid in used or not t.get("sections"):
+                print("WARNING: %s: a test in exam.json has no id, a repeated id or no sections; it was skipped" % where)
+                continue
+            used.add(tid)
+            t["neg"] = _fraction(t.get("negative", "0"), "%s test %s" % (where, tid))
+            t.setdefault("name", tid)
+            t.setdefault("official", True)
+            ok = True
+            for s in t["sections"]:
+                if s.get("paper") not in ex["papers"]:
+                    print("WARNING: %s test %s: section paper %r is not in exam.json" % (where, tid, s.get("paper")))
+                    ok = False
+            if not ok:
+                continue
+            t["official_questions"] = sum(int(s["questions"]) for s in t["sections"])
+            t["max_marks"] = sum(int(s["questions"]) * float(s["marks"]) for s in t["sections"])
+            avail = 0
+            for s in t["sections"]:
+                pool = len([q for q in bank if q["p"] == s["paper"]])
+                s["pool"] = pool
+                avail += min(pool, int(s["questions"]))
+            t["available"] = avail
+            tests.append(t)
+        ex["tests"] = tests
+        exams.append(ex)
+    exams.sort(key=lambda x: (x.get("order", 99), x["name"]))
+    return exams
+
+
+def _json_in_script(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def build(h, drafts):
+    """Write /exam-notes/, /tests/ and the data files. Returns the list of public paths."""
+    e, write, shell, crumbs, slug, mid = h.e, h.write, h.shell, h.crumbs, h.slug, h.MIDDOT
+    urls = []
+    exams = load_exams(h.ROOT, drafts)
+
+    # The test engine, versioned like the stylesheet so phones fetch a new copy after a change.
+    jspath = os.path.join(h.ROOT, "assets", "test.js")
+    with open(jspath, "rb") as f:
+        raw = f.read()
+    jsver = hashlib.md5(raw).hexdigest()[:8]
+    write("/test.js", raw.decode("utf-8"))
+
+    preview_note = ""
+    if drafts:
+        preview_note = ('<p class="notice warn"><strong>Preview build.</strong> Draft questions are included. '
+                        'Do not publish this build.</p>')
+    robots = '<meta name="robots" content="noindex">' if drafts else ""
+
+    def shell_page(title, desc, body, path, active):
+        return shell(title, desc, body, path, active=active, head_extra=robots)
+
+    # ------------------------------------------------------------------ Exam notes
+    groups = {}
+    for ex in exams:
+        groups.setdefault(ex["category"], []).append(ex)
+
+    body = "<h1>Exam notes</h1>"
+    body += '<p class="lead">The syllabus, short notes and practice for competitive exams, arranged paper by paper and unit by unit.</p>'
+    for cat, lst in groups.items():
+        body += "<h2>%s</h2><div class=\"cards\">" % e(cat)
+        for ex in lst:
+            topics = len(ex["syllabus"])
+            notes = len([r for r in ex["syllabus"] if r.get("note")])
+            body += ('<a class="card" href="/exam-notes/%s/"><strong>%s</strong>'
+                     '<span>%d topics, %d with notes</span></a>' % (e(ex["id"]), e(ex["name"]), topics, notes))
+        body += "</div>"
+    if not exams:
+        body += "<p>Exam notes are being prepared.</p>"
+    body += ('<p class="small">Wisrut is an independent study site. It is not connected with the exam bodies. '
+             'Always check the official notice for the latest syllabus and pattern.</p>')
+    write("/exam-notes/", shell_page("Exam notes %s Wisrut" % mid,
+          "Syllabus, short notes and practice for competitive exams such as UGC NET and UPSC.",
+          body, "/exam-notes/", "/exam-notes/"))
+    urls.append("/exam-notes/")
+
+    for ex in exams:
+        base = "/exam-notes/%s/" % ex["id"]
+        note_rows = [r for r in ex["syllabus"] if r.get("note")]
+        # Paths for notes, in syllabus order
+        paths = {}
+        for r in note_rows:
+            paths[id(r)] = base + slug("%s %s %s" % (r["paper"], r["unit_code"], r["topic"])) + "/"
+
+        b = crumbs([("Exam notes", "/exam-notes/"), (ex["name"], None)])
+        b += "<h1>%s</h1>" % e(ex["name"])
+        if ex.get("about"):
+            b += '<p class="lead">%s</p>' % e(ex["about"])
+        b += preview_note
+
+        official = [t for t in ex["tests"] if t.get("official")]
+        if official:
+            b += "<h2>Exam pattern</h2>"
+            b += '<div class="tablewrap"><table class="plain"><thead><tr><th>Test</th><th>Questions</th><th>Marks</th><th>Time</th><th>Negative marking</th></tr></thead><tbody>'
+            for t in official:
+                neg = "None" if t["neg"] == 0 else "%s of the marks" % (t.get("negative") or _num(t["neg"]))
+                q = t.get("qualifying")
+                extra = " (qualifying: %s%%)" % _num(q) if q else ""
+                b += "<tr><td>%s%s</td><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+                    e(t["name"]), e(extra), t["official_questions"], _num(t["max_marks"]),
+                    e(_minutes_text(t["minutes"])), e(neg))
+            b += "</tbody></table></div>"
+            if ex.get("pattern_note"):
+                b += '<p class="small">%s</p>' % e(ex["pattern_note"])
+        if ex["tests"]:
+            b += '<p><a class="btn" href="/tests/#%s">Take a practice test</a></p>' % e(ex["id"])
+
+        b += "<h2>Syllabus</h2>"
+        if ex.get("syllabus_note"):
+            b += '<p class="small">%s</p>' % e(ex["syllabus_note"])
+        cur_paper = cur_unit = None
+        open_ul = False
+        for r in ex["syllabus"]:
+            if r["paper"] != cur_paper:
+                if open_ul:
+                    b += "</ul>"
+                    open_ul = False
+                cur_paper, cur_unit = r["paper"], None
+                b += "<h3>%s</h3>" % e(ex["papers"].get(r["paper"], r["paper"]))
+            if r["unit_code"] != cur_unit:
+                if open_ul:
+                    b += "</ul>"
+                cur_unit = r["unit_code"]
+                b += '<h4>%s</h4><ul class="topics">' % e(ex["_units"][(r["paper"], r["unit_code"])])
+                open_ul = True
+            if r.get("note"):
+                label = ""
+                if r.get("note_status", "").lower() != "reviewed":
+                    label = ' <span class="tag">Draft</span>'
+                b += '<li><a href="%s">%s</a>%s</li>' % (e(paths[id(r)]), e(r["topic"]), label)
+            else:
+                b += "<li>%s</li>" % e(r["topic"])
+        if open_ul:
+            b += "</ul>"
+
+        if ex["official_links"]:
+            b += "<h2>Official sources</h2><ul>"
+            for L in ex["official_links"]:
+                u = L.get("url", "")
+                if u.startswith("https://"):
+                    b += '<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (e(u), e(L.get("label", u)))
+            b += "</ul>"
+        b += ('<p class="small">The unit grouping here is Wisrut\'s own summary of the official syllabus. '
+              'The official wording and any change in pattern are on the official site.</p>')
+        b += '<p><a href="%s">Report a problem with this page</a></p>' % e(h.mailto("Report: " + ex["name"]))
+        write(base, shell_page("%s %s Exam notes %s Wisrut" % (ex["name"], mid, mid),
+              "%s: exam pattern, syllabus and short notes, with practice tests." % ex["name"],
+              b, base, "/exam-notes/"))
+        urls.append(base)
+
+        # Topic notes
+        for i, r in enumerate(note_rows):
+            npath = os.path.join(ex["_dir"], "notes", r["note"])
+            if not os.path.isfile(npath):
+                print("WARNING: note file content/exams/%s/notes/%s was not found" % (ex["id"], r["note"]))
+                continue
+            with open(npath, encoding="utf-8-sig") as f:
+                inner = f.read()
+            p = paths[id(r)]
+            unit_name = ex["_units"][(r["paper"], r["unit_code"])]
+            nb = crumbs([("Exam notes", "/exam-notes/"), (ex["name"], base), (r["topic"], None)])
+            nb += "<h1>%s</h1>" % e(r["topic"])
+            nb += '<p class="meta">%s %s %s</p>' % (e(ex["papers"].get(r["paper"], r["paper"])), mid, e(unit_name))
+            if r.get("note_status", "").lower() != "reviewed":
+                nb += '<p class="notice"><strong>Draft.</strong> This note has not been checked yet. Compare it with the official syllabus and your textbook.</p>'
+            nb += '<div class="body">%s</div>' % inner
+            nb += '<p><a class="btn" href="/tests/#%s">Practise with a test</a></p>' % e(ex["id"])
+            nb += '<p><a href="%s">Report a problem with this note</a></p>' % e(h.mailto("Report: " + r["topic"]))
+            prev_html = next_html = "<span></span>"
+            if i > 0:
+                pr = note_rows[i - 1]
+                prev_html = '<a href="%s">&larr; Previous: %s</a>' % (e(paths[id(pr)]), e(pr["topic"]))
+            if i < len(note_rows) - 1:
+                nx = note_rows[i + 1]
+                next_html = '<a href="%s">Next: %s &rarr;</a>' % (e(paths[id(nx)]), e(nx["topic"]))
+            nb += '<nav class="pn" aria-label="Previous and next notes">%s%s</nav>' % (prev_html, next_html)
+            write(p, shell_page("%s %s %s %s Wisrut" % (r["topic"], mid, ex["name"], mid),
+                  "%s: short notes for %s." % (r["topic"], ex["name"]), nb, p, "/exam-notes/"))
+            urls.append(p)
+
+    # ------------------------------------------------------------------ Tests
+    tb = "<h1>Test yourself</h1>"
+    tb += '<p class="lead">Free practice tests for competitive exams, with a score, a unit-wise breakdown and an explanation for every answer.</p>'
+    tb += preview_note
+    tb += '<div class="sum"><h2>How the tests work</h2><ul>'
+    tb += "<li>Each test has a <strong>test clock</strong> that stops when you pause, and an <strong>overall limit of 5 hours</strong> that keeps running. So a visitor at the door does not cost you exam time, but the test must still finish within the day.</li>"
+    tb += "<li>Your progress and results are saved <strong>in this browser only</strong>. Wisrut does not keep them. Use the same browser and do not clear site data until you finish.</li>"
+    tb += "<li>Only questions that a teacher has reviewed are used. These are practice tests, not official papers.</li>"
+    tb += "</ul></div>"
+    tb += '<p class="small">Objective tests only for now. Written (subjective) tests, marked against a rubric, are coming.</p>'
+    tb += '<div id="test-history" class="history" hidden></div>'
+    for ex in exams:
+        if not ex["tests"]:
+            continue
+        tb += '<h2 id="%s">%s</h2>' % (e(ex["id"]), e(ex["name"]))
+        tb += '<ul class="list tests">'
+        for t in ex["tests"]:
+            tpath = "/tests/%s/%s/" % (ex["id"], t["id"])
+            if t["available"] > 0:
+                tb += ('<li><a href="%s"><span>%s</span><span class="small">%d questions %s %s</span></a></li>' % (
+                    e(tpath), e(t["name"]), t["available"], mid,
+                    e(_minutes_text(max(1, -(-int(t["minutes"]) * t["available"] // t["official_questions"]))))))
+            else:
+                tb += ('<li><span class="soon"><span>%s</span><span class="small">Questions are being reviewed</span></span></li>'
+                       % e(t["name"]))
+        tb += "</ul>"
+    if not exams:
+        tb += "<p>Tests are being prepared.</p>"
+    write("/tests/", shell_page("Test yourself %s Wisrut" % mid,
+          "Free timed practice tests for UGC NET and UPSC with pause and resume, scores and explanations.",
+          tb + '<script src="/test.js?v=%s" defer></script>' % jsver, "/tests/", "/tests/"))
+    urls.append("/tests/")
+
+    for ex in exams:
+        for t in ex["tests"]:
+            tpath = "/tests/%s/%s/" % (ex["id"], t["id"])
+            dpath = "/tests/data/%s-%s.json" % (ex["id"], t["id"])
+            papers_used = []
+            for s in t["sections"]:
+                if s["paper"] not in papers_used:
+                    papers_used.append(s["paper"])
+            qs = [q for q in ex["bank"] if q["p"] in papers_used]
+            data = {"questions": [dict(q, pn=ex["papers"].get(q["p"], q["p"])) for q in qs]}
+            dtext = _json_in_script(data)
+            dver = hashlib.md5(dtext.encode("utf-8")).hexdigest()[:8]
+            cfg = {
+                "id": "%s/%s" % (ex["id"], t["id"]),
+                "exam": ex["name"], "name": t["name"], "data": dpath + "?v=" + dver,
+                "minutes": int(t["minutes"]), "neg": t["neg"],
+                "negText": (t.get("negative") or "0"),
+                "capHours": 5, "official": bool(t.get("official")),
+                "officialQuestions": t["official_questions"],
+                "qualifying": t.get("qualifying"),
+                "preview": bool(drafts),
+                "url": h.SITE + tpath,
+                "sections": [{"paper": s["paper"], "name": ex["papers"].get(s["paper"], s["paper"]),
+                              "questions": int(s["questions"]), "marks": float(s["marks"])}
+                             for s in t["sections"]],
+            }
+            b = crumbs([("Tests", "/tests/"), (ex["name"], "/tests/#" + ex["id"]), (t["name"], None)])
+            b += "<h1>%s</h1>" % e(t["name"])
+            b += '<p class="lead">%s</p>' % e(ex["name"])
+            b += preview_note
+            if t["available"] > 0:
+                b += '<div id="test-app" class="testapp"><p>Loading the test&hellip;</p></div>'
+                b += '<noscript><p>This test needs JavaScript. Please turn it on in your browser.</p></noscript>'
+                b += '<script type="application/json" id="test-config">%s</script>' % _json_in_script(cfg)
+                b += '<script src="/test.js?v=%s" defer></script>' % jsver
+                write(dpath, dtext)
+            else:
+                b += "<p>The questions for this test are being reviewed. Please check back soon.</p>"
+                b += '<p><a href="/tests/">Back to all tests</a></p>'
+            b += '<p class="small"><a href="%s">Report a wrong question or a problem</a></p>' % e(h.mailto("Report: " + ex["name"] + " " + t["name"]))
+            write(tpath, shell_page("%s %s %s %s Wisrut" % (t["name"], mid, ex["name"], mid),
+                  "Free practice test for %s. Timed, with pause and resume, scores and explanations." % ex["name"],
+                  b, tpath, "/tests/"))
+            urls.append(tpath)
+
+    if drafts:
+        print("")
+        print("PREVIEW BUILD: draft questions are included. Do not commit or publish this docs folder.")
+    summary = []
+    for ex in exams:
+        c = ex["_counts"]
+        summary.append("%s: %d reviewed, %d draft questions" % (ex["name"], c["reviewed"], c["draft"]))
+    for line in summary:
+        print("  " + line)
+    return urls

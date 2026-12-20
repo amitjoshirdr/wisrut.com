@@ -1,0 +1,67 @@
+{
+  "name": "UGC NET Management",
+  "category": "Competitive exams",
+  "order": 1,
+  "about": "Paper 1 (teaching and research aptitude) and Paper 2 (Management) for the UGC NET, which decides eligibility for Assistant Professor and the Junior Research Fellowship.",
+  "pattern_note": "In the real exam both papers are taken in one sitting of 3 hours, with no break and no negative marking. Check the NTA information bulletin for the latest pattern.",
+  "syllabus_note": "Wisrut's own summary of the topics, grouped into ten units for each paper. The official syllabus is the final word.",
+  "official_links": [
+    {
+      "label": "NTA UGC NET website",
+      "url": "https://ugcnet.nta.ac.in/"
+    }
+  ],
+  "papers": {
+    "P1": "Paper 1: Teaching and research aptitude",
+    "P2": "Paper 2: Management"
+  },
+  "tests": [
+    {
+      "id": "full-test",
+      "name": "Full test: Paper 1 and Paper 2",
+      "official": true,
+      "minutes": 180,
+      "negative": "0",
+      "sections": [
+        {
+          "paper": "P1",
+          "questions": 50,
+          "marks": 2
+        },
+        {
+          "paper": "P2",
+          "questions": 100,
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "id": "paper-1",
+      "name": "Paper 1 only",
+      "official": false,
+      "minutes": 60,
+      "negative": "0",
+      "sections": [
+        {
+          "paper": "P1",
+          "questions": 50,
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "id": "paper-2-management",
+      "name": "Paper 2 only: Management",
+      "official": false,
+      "minutes": 120,
+      "negative": "0",
+      "sections": [
+        {
+          "paper": "P2",
+          "questions": 100,
+          "marks": 2
+        }
+      ]
+    }
+  ]
+}

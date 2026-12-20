@@ -1,0 +1,48 @@
+{
+  "name": "UPSC Mains: Management (optional)",
+  "category": "Competitive exams",
+  "order": 3,
+  "about": "Management is one of the optional subjects of the UPSC Civil Services Mains. It has two papers, and its content overlaps with UGC NET Management.",
+  "pattern_note": "In the real Mains, each Management paper is written (descriptive), 250 marks and 3 hours. The objective tests here are only for revising concepts and are not in the real format. Written-answer tests with rubric marking are coming.",
+  "syllabus_note": "Wisrut's summary of the six sections in each paper. The official notice is the final word.",
+  "official_links": [
+    {
+      "label": "UPSC website",
+      "url": "https://upsc.gov.in/"
+    }
+  ],
+  "papers": {
+    "P1": "Paper I",
+    "P2": "Paper II"
+  },
+  "tests": [
+    {
+      "id": "concepts-paper-1",
+      "name": "Concept check: Paper I",
+      "official": false,
+      "minutes": 15,
+      "negative": "0",
+      "sections": [
+        {
+          "paper": "P1",
+          "questions": 15,
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "concepts-paper-2",
+      "name": "Concept check: Paper II",
+      "official": false,
+      "minutes": 15,
+      "negative": "0",
+      "sections": [
+        {
+          "paper": "P2",
+          "questions": 15,
+          "marks": 1
+        }
+      ]
+    }
+  ]
+}
