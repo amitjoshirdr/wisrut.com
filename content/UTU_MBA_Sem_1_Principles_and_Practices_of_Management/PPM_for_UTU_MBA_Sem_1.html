@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Principles and Practices of Management (MBT 101) — MBA Semester 1</title>
+<style>
+:root{--ink:#1d2935;--muted:#526171;--paper:#fffdf8;--rule:#d8e0e5;--accent:#175b50;--soft:#eaf3f0;--tip:#fff2d6;--tipline:#d49324;--blue:#eaf1fb;--blueline:#5278ae;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;padding:14px 14px 44px;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.guide{max-width:900px;margin:0 auto}
+.hero{padding:24px 26px;background:#175b50;color:white;border-radius:14px;margin:8px 0 18px}
+.hero h1,.hero .guide-title{font-size:1.9rem;line-height:1.2;color:white;border:0;padding:0;margin:0 0 10px}
+.hero p{margin:6px 0;color:white}
+.hero .meta{opacity:.9;font-size:.92rem}
+h2{font-size:1.35rem;line-height:1.3;margin:1.6em 0 .55em;padding-bottom:5px;border-bottom:3px solid var(--accent);color:var(--accent)}
+h3{font-size:1.08rem;line-height:1.35;margin:1.25em 0 .4em;color:var(--accent)}
+p{margin:.55em 0}
+ul,ol{padding-left:1.4rem;margin:.5em 0}
+li{margin:.28em 0}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto;margin:.8em 0;font-size:.94rem}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--accent)}
+.toc,.panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin:14px 0}
+.toc a{display:inline-block;margin:4px 12px 4px 0;color:var(--accent);font-weight:650;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.callout,.example,.diagram{padding:11px 14px;margin:12px 0;border-radius:8px}
+.callout{background:var(--tip);border-left:4px solid var(--tipline)}
+.example{background:var(--blue);border-left:4px solid var(--blueline)}
+.diagram{background:var(--soft);border:1px solid var(--rule);text-align:center}
+.diagram b{display:block;color:var(--accent);margin-bottom:6px}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px}
+.flow span{background:var(--accent);color:#fff;padding:7px 10px;border-radius:7px}
+.flow i{font-style:normal;color:var(--muted)}
+.memory{font-weight:700;color:var(--accent)}
+details{border:1px solid var(--rule);border-radius:8px;margin:9px 0;background:var(--card)}
+summary{padding:10px 12px;cursor:pointer;font-weight:650}
+details .answer{padding:0 13px 12px}
+.unit{padding:2px 0}
+.small{font-size:.9rem;color:var(--muted)}
+.tag{display:inline-block;border:1px solid var(--rule);border-radius:99px;padding:2px 9px;margin:2px;font-size:.82rem;background:#fff}
+hr{border:0;border-top:1px dashed var(--rule);margin:24px 0}
+@media(max-width:600px){body{padding:8px 10px 32px}.hero{padding:19px}.hero h1,.hero .guide-title{font-size:1.55rem}th,td{padding:7px;font-size:.9rem}}
+</style>
+</head>
+<body>
+<div class="guide">
+<header class="hero">
+<h1>Principles and Practices of Management</h1>
+<p><b>MBA Semester I · MBT 101 · Uttarakhand Technical University</b></p>
+<p class="meta">Five syllabus-aligned units, clear diagrams, exam answer frameworks and self-check questions.</p>
+<p class="meta">Prepared by Mr Amit Joshi, Assistant Professor. Use alongside your prescribed text and class notes.</p>
+</header>
+
+<div class="callout"><b>How to revise:</b> First learn the five unit maps. Then explain each concept in your own words, add one workplace example, and finish with its managerial use. The questions below are practice prompts, not confirmed past-paper questions.</div>
+
+<nav class="toc" aria-label="Contents">
+<a href="#u1">Unit 1 · Foundations</a>
+<a href="#u2">Unit 2 · Planning</a>
+<a href="#u3">Unit 3 · Organising</a>
+<a href="#u4">Unit 4 · Staffing</a>
+<a href="#u5">Unit 5 · Leading and controlling</a>
+<a href="#questions">Likely questions</a>
+<a href="#practice">Practice set</a>
+<a href="#quiz">Quick quiz</a>
+</nav>
+
+<section class="panel">
+<h2>Course at a glance</h2>
+<table><tr><th>Unit</th><th>Core question</th><th>Key ideas to connect</th></tr>
+<tr><td>I. Introduction</td><td>What is management and how did it develop?</td><td>Nature, purpose, schools of thought, functions, coordination, systems</td></tr>
+<tr><td>II. Planning</td><td>Where should the organisation go and how?</td><td>Plans, objectives, MBO, strategy, forecasting, decisions</td></tr>
+<tr><td>III. Organising</td><td>How should work and authority be arranged?</td><td>Structure, levels, span, line and staff, delegation, decentralisation</td></tr>
+<tr><td>IV. Staffing</td><td>How do we place and develop the people needed?</td><td>HR system, recruitment, selection, appraisal, movement and separation</td></tr>
+<tr><td>V. Leading and controlling</td><td>How do people act, and how do we keep results on track?</td><td>Motivation, leadership, groups, feedback and control methods</td></tr></table>
+<p><b>Answer backbone:</b> Define the concept → explain its elements or process → use a short example → state its value and limitation → conclude with the manager's role.</p>
+</section>
+
+<section id="u1" class="unit">
+<h2>Unit 1 · Introduction to management</h2>
+<h3>1.1 Meaning, nature and purpose</h3>
+<p><b>Management</b> is the process of setting goals and coordinating people and other resources through planning, organising, staffing, leading and controlling so that organisational objectives are achieved.</p>
+<table><tr><th>Feature</th><th>What it means</th><th>Example</th></tr>
+<tr><td>Goal-oriented</td><td>Work is directed towards agreed results.</td><td>A store targets reliable service and a viable margin.</td></tr>
+<tr><td>People-centred</td><td>Results are achieved with and through people.</td><td>Managers clarify roles and resolve coordination problems.</td></tr>
+<tr><td>Universal</td><td>Management is needed in businesses, public bodies and non-profits.</td><td>A clinic also plans shifts, budgets and service quality.</td></tr>
+<tr><td>Continuous</td><td>Its functions recur and influence one another.</td><td>Control results can change the next plan.</td></tr>
+<tr><td>Situational</td><td>Principles guide action, but the best method depends on context.</td><td>A crisis may require faster decisions than routine operations.</td></tr>
+<tr><td>Both efficient and effective</td><td>Effectiveness means doing the right work; efficiency means using resources well.</td><td>Meeting demand (effective) with less rework (efficient).</td></tr></table>
+<div class="diagram"><b>Management is a linked cycle</b><div class="flow"><span>Plan</span><i>→</i><span>Organise</span><i>→</i><span>Staff</span><i>→</i><span>Lead</span><i>→</i><span>Control</span><i>↺ learn and adjust</i></div></div>
+<div class="callout"><b>Remember:</b> A manager is not successful merely because activity is high. Judge both goal achievement and the resources, quality and time used to achieve it.</div>
+
+<h3>1.2 Management: science, art or profession?</h3>
+<table><tr><th>Lens</th><th>Why management fits</th><th>Important qualification</th></tr>
+<tr><td>Science</td><td>It uses organised knowledge, concepts, evidence and principles to understand work.</td><td>Human behaviour is variable, so management is not an exact science with guaranteed outcomes.</td></tr>
+<tr><td>Art</td><td>Managers apply knowledge with judgement, communication, creativity and practice.</td><td>Skill improves through experience; rules alone cannot handle every situation.</td></tr>
+<tr><td>Profession</td><td>It has specialised knowledge, training, associations and ethical expectations.</td><td>Unlike some licensed professions, entry is not universally restricted by one mandatory licence.</td></tr></table>
+<p><b>Conclusion:</b> Management is a developing discipline with a strong scientific base, practised as an art, and showing several—but not all—features of a profession.</p>
+
+<h3>1.3 Evolution of management thought</h3>
+<table><tr><th>School / contributor</th><th>Main contribution</th><th>Use and limitation</th></tr>
+<tr><td>Scientific management — F. W. Taylor</td><td>Study tasks systematically, select and train workers, standardise methods, and link fair performance to incentives.</td><td>Can improve productivity; over-standardisation may neglect autonomy and social needs.</td></tr>
+<tr><td>Administrative theory — Henri Fayol</td><td>Explained management functions and principles such as unity of command, scalar chain and division of work.</td><td>Useful for organisation-wide coordination; principles need adaptation to context.</td></tr>
+<tr><td>Bureaucratic theory — Max Weber</td><td>Formal roles, hierarchy, rules, merit-based selection and impersonal decisions.</td><td>Supports consistency and accountability; excessive rules can create rigidity.</td></tr>
+<tr><td>Human relations — Elton Mayo and Hawthorne studies</td><td>Highlighted social relations, group norms, attention and employee attitudes at work.</td><td>Reminds managers that people are not simply machine parts; findings should not be reduced to “attention always raises output.”</td></tr>
+<tr><td>Behavioural approach</td><td>Uses insights from psychology and social sciences on motivation, leadership, groups and decision-making.</td><td>Explains behaviour, but no single formula fits every individual.</td></tr>
+<tr><td>Quantitative approach</td><td>Uses mathematical models, statistics and operations research for planning and decisions.</td><td>Improves analysis when data and assumptions are sound; numbers do not replace judgement.</td></tr>
+<tr><td>Systems approach</td><td>Views the organisation as connected parts exchanging resources and information with an environment.</td><td>Encourages whole-organisation thinking; relationships can be complex to map.</td></tr>
+<tr><td>Contingency approach</td><td>States that management choices should fit the task, people, technology and environment.</td><td>Practical flexibility; managers must diagnose the situation before choosing.</td></tr></table>
+<div class="example"><b>Example:</b> A Taylor-style time study may help a warehouse reduce avoidable movement. A human-relations lens asks whether workload, safety and team norms also affect performance. A contingency manager uses both insights rather than treating one school as universally sufficient.</div>
+
+<h3>1.4 Managerial functions and levels</h3>
+<ul><li><b>Planning:</b> choose objectives and actions.</li><li><b>Organising:</b> divide work and establish relationships.</li><li><b>Staffing:</b> obtain, place and develop people.</li><li><b>Leading:</b> communicate, motivate and guide.</li><li><b>Controlling:</b> compare results with standards and correct important gaps.</li></ul>
+<table><tr><th>Level</th><th>Main focus</th><th>Typical skills emphasised</th></tr>
+<tr><td>Top / senior</td><td>Purpose, long-term direction, major resource choices and external relationships.</td><td>Conceptual and strategic; also human skills.</td></tr>
+<tr><td>Middle</td><td>Translate strategy into departmental plans and coordinate managers.</td><td>Human and conceptual skills; functional knowledge.</td></tr>
+<tr><td>First-line / supervisory</td><td>Guide daily work, solve operating issues and give feedback.</td><td>Technical and human skills.</td></tr></table>
+<p><b>All levels need human skills.</b> Technical knowledge is usually most immediate near operations; conceptual thinking becomes increasingly important at senior levels.</p>
+
+<h3>1.5 Coordination: the essence of management</h3>
+<p><b>Coordination</b> aligns the activities of people and units so their efforts contribute to common objectives. It is not a separate final step: managers coordinate while planning, organising, staffing, leading and controlling.</p>
+<ul><li>Set shared goals and priorities.</li><li>Clarify responsibilities and reporting links.</li><li>Exchange timely information across departments.</li><li>Resolve conflicts and manage interdependence.</li><li>Review outcomes and adjust joint work.</li></ul>
+<p class="memory">Memory cue: common goals + clear roles + communication + feedback = coordinated work.</p>
+
+<h3>1.6 Systems view of the management process</h3>
+<div class="diagram"><b>Open-system view of an organisation</b><div class="flow"><span>Inputs<small>people, funds, materials, information</small></span><i>→</i><span>Transformation<small>work and management</small></span><i>→</i><span>Outputs<small>goods, services, outcomes</small></span></div><p>Environment supplies inputs and receives outputs. Feedback helps the organisation adapt.</p></div>
+<p>Departments such as operations, marketing, finance and HR are <b>subsystems</b>. A decision in one can affect the others. A systems manager therefore checks the effect on the whole organisation, not only on one department.</p>
+</section>
+
+<section id="u2" class="unit">
+<h2>Unit 2 · Planning</h2>
+<h3>2.1 Meaning and importance</h3>
+<p><b>Planning</b> means deciding in advance what is to be achieved, how, when and by whom. It bridges the present and a desired future. Planning reduces avoidable uncertainty and supports coordination, but cannot eliminate uncertainty or guarantee success.</p>
+<h3>2.2 Types of plans</h3>
+<table><tr><th>Plan</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Mission / purpose</td><td>Why the organisation exists; its broad contribution.</td><td>Provide accessible, dependable services.</td></tr>
+<tr><td>Objectives / goals</td><td>Results to be achieved, ideally specific and measurable.</td><td>Reduce order errors by 15% by year-end.</td></tr>
+<tr><td>Strategy</td><td>Broad integrated choices for achieving important long-term objectives.</td><td>Compete through reliable local delivery.</td></tr>
+<tr><td>Policy</td><td>General guide for consistent decisions.</td><td>Approve refunds within a stated authority limit.</td></tr>
+<tr><td>Procedure</td><td>Ordered steps for handling a recurring activity.</td><td>Steps for processing a customer complaint.</td></tr>
+<tr><td>Rule</td><td>Specific required or prohibited action; normally allows little discretion.</td><td>Record every cash receipt on the day received.</td></tr>
+<tr><td>Programme</td><td>Coordinated activities, responsibilities, timing and resources.</td><td>A staff induction programme.</td></tr>
+<tr><td>Budget</td><td>A plan expressed in numbers, usually money, time or quantities.</td><td>Quarterly training expenditure plan.</td></tr></table>
+<p>Plans may also be <b>strategic, tactical or operational</b>; <b>long-, medium- or short-term</b>; and <b>standing</b> (repeated use) or <b>single-use</b> (one-off purpose).</p>
+
+<h3>2.3 Planning process</h3>
+<ol><li>Recognise opportunities, problems and assumptions.</li><li>Set clear objectives.</li><li>Develop planning premises: assumptions about relevant future conditions.</li><li>Identify feasible alternatives.</li><li>Evaluate alternatives against objectives, risk, cost and resources.</li><li>Select a course and prepare supporting plans and budgets.</li><li>Implement, communicate responsibilities and review results.</li></ol>
+<div class="diagram"><b>Planning in one line</b><div class="flow"><span>Objective</span><i>→</i><span>Premises</span><i>→</i><span>Alternatives</span><i>→</i><span>Evaluation</span><i>→</i><span>Plan + budget</span><i>→</i><span>Review</span></div></div>
+
+<h3>2.4 Objectives and Management by Objectives (MBO)</h3>
+<p>Objectives state intended results. Useful objectives are clear, time-bound, measurable where appropriate, realistic but challenging, and consistent with higher-level aims.</p>
+<p><b>MBO</b> is a participative process in which manager and employee agree on objectives, periodically review progress, assess results and use the learning for improvement. It connects individual work to organisational goals.</p>
+<div class="diagram"><b>MBO cycle</b><div class="flow"><span>Agree goals</span><i>→</i><span>Action plan</span><i>→</i><span>Monitor</span><i>→</i><span>Review results</span><i>→</i><span>Feedback and next goals</span></div></div>
+<table><tr><th>Benefits</th><th>Risks / safeguards</th></tr><tr><td>Clarity, participation, aligned effort, visible progress and feedback.</td><td>Too many targets, short-term gaming or unfair measures. Use a balanced set, review context, and do not treat a number as the whole job.</td></tr></table>
+
+<h3>2.5 Strategy, policies and planning premises</h3>
+<p><b>Strategic planning</b> links organisational purpose, external and internal analysis, long-term objectives, strategic choices, implementation and review. Common analysis tools include SWOT (strengths, weaknesses, opportunities, threats); a tool informs judgement but does not make the decision.</p>
+<p><b>Planning premises</b> are assumptions on which plans rest: demand, prices, regulation, technology or resource availability. Shared premises help departments coordinate. Record major assumptions and revise the plan when evidence changes.</p>
+<p>A <b>policy</b> guides repeated decisions; a <b>strategy</b> is a broader choice about how objectives will be achieved. A policy should support, not replace, managerial judgement.</p>
+
+<h3>2.6 Forecasting</h3>
+<p><b>Forecasting</b> estimates future conditions using available information. It supports demand, staffing, cash-flow and capacity plans. Forecasts are estimates—not promises—and should state assumptions and uncertainty.</p>
+<table><tr><th>Approach</th><th>Methods / when useful</th></tr>
+<tr><td>Qualitative</td><td>Expert judgement, Delphi rounds, customer surveys; useful when history is limited or change is novel.</td></tr>
+<tr><td>Quantitative</td><td>Trend, moving average, regression and time-series methods; useful when data are relevant and patterns reasonably persist.</td></tr>
+<tr><td>Scenario planning</td><td>Build a few plausible futures and test what decisions remain robust across them.</td></tr></table>
+
+<h3>2.7 Decision-making</h3>
+<p>A <b>decision</b> is a choice among alternatives. The rational process is: define the problem; gather relevant information; set criteria; generate alternatives; evaluate consequences and risk; choose; implement; then review outcomes.</p>
+<table><tr><th>Decision condition</th><th>What is known</th><th>Managerial response</th></tr><tr><td>Certainty</td><td>Alternatives and outcomes are known with confidence.</td><td>Compare consequences and select against criteria.</td></tr><tr><td>Risk</td><td>Possible outcomes and probabilities can be estimated.</td><td>Compare expected results, downside and risk tolerance.</td></tr><tr><td>Uncertainty</td><td>Reliable probabilities are not available.</td><td>Use scenarios, expert input, staged action and monitoring.</td></tr></table>
+<p><b>Programmed</b> decisions address recurring, structured issues with rules; <b>non-programmed</b> decisions address novel, complex issues and need judgement. Common barriers include incomplete information, bias, time pressure and escalation of commitment.</p>
+<div class="callout"><b>Exam distinction:</b> Planning is the wider process of setting direction and action. Decision-making is one element within it: choosing among alternatives.</div>
+</section>
+
+<section id="u3" class="unit">
+<h2>Unit 3 · Organising</h2>
+<h3>3.1 Meaning and process</h3>
+<p><b>Organising</b> identifies work, groups related activities, assigns responsibility, establishes authority relationships and coordinates resources so plans can be carried out.</p>
+<ol><li>List the activities needed to meet objectives.</li><li>Group related activities into jobs and units.</li><li>Assign duties and provide resources.</li><li>Establish reporting and decision authority.</li><li>Coordinate, review and adapt the structure.</li></ol>
+
+<h3>3.2 Formal and informal organisation</h3>
+<table><tr><th>Formal</th><th>Informal</th></tr><tr><td>Official roles, reporting lines, responsibilities and rules designed to achieve organisational objectives.</td><td>Personal relationships and social networks that emerge as people interact.</td></tr><tr><td>Provides accountability and clarity.</td><td>Can speed communication and support belonging, but may also spread rumours or resist change.</td></tr><tr><td>Shown partly in organisation charts.</td><td>Not fully represented by a chart.</td></tr></table>
+<p>Managers should understand informal networks and communicate honestly rather than assuming a chart describes every working relationship.</p>
+
+<h3>3.3 Organisation levels and span of management</h3>
+<p>The <b>span of management</b> is the number of people reporting directly to a manager. A wider span can reduce layers and support autonomy; a narrower span can allow closer guidance but may increase hierarchy and cost. There is no single ideal number.</p>
+<table><tr><th>Span tends to be wider when…</th><th>Span tends to be narrower when…</th></tr><tr><td>Tasks are routine; employees are capable; processes are standardised; locations are close; information systems support coordination.</td><td>Work is varied or risky; employees need close coaching; teams are dispersed; coordination demands are high.</td></tr></table>
+<p>Fewer management levels can improve communication speed, but only when managers have the capacity and employees have suitable support.</p>
+
+<h3>3.4 Structures and organisation charts</h3>
+<table><tr><th>Structure</th><th>Strength</th><th>Trade-off</th></tr>
+<tr><td>Functional: group by expertise such as marketing, finance and operations.</td><td>Specialisation and professional standards.</td><td>Departmental silos and slower cross-functional decisions.</td></tr>
+<tr><td>Divisional: group by product, region or customer.</td><td>Clear accountability for a market or result.</td><td>May duplicate specialist resources across divisions.</td></tr>
+<tr><td>Matrix: combine functional expertise with project/product responsibility.</td><td>Flexible use of experts across work.</td><td>Dual reporting can cause conflict unless authority is clear.</td></tr>
+<tr><td>Team / project: organise around a task or outcome.</td><td>Collaboration and responsiveness.</td><td>Needs coordination, role clarity and continuity plans.</td></tr></table>
+<p>An <b>organisation chart</b> shows formal positions and reporting relationships. It is a useful map—not a complete description of influence, communication or actual work.</p>
+
+<h3>3.5 Principles of organising</h3>
+<ul><li><b>Unity of objectives:</b> structure should support agreed goals.</li><li><b>Specialisation:</b> group work to build expertise without losing coordination.</li><li><b>Unity of command:</b> each person should know who has final direction for a given responsibility; matrix arrangements must clarify priority and conflict resolution.</li><li><b>Scalar chain:</b> make formal authority and communication paths understandable.</li><li><b>Authority with responsibility:</b> provide sufficient authority to carry assigned responsibility.</li><li><b>Manageable span:</b> match reporting load to task and capability.</li><li><b>Flexibility:</b> allow structure to adapt as goals and conditions change.</li></ul>
+
+<h3>3.6 Line and staff authority</h3>
+<p><b>Line authority</b> is the direct chain of command that carries primary responsibility for organisational results. <b>Staff authority</b> provides advice, expertise or support to line managers (for example, HR or legal advice). Confusion arises if advisory responsibility and final decision authority are not distinguished.</p>
+
+<h3>3.7 Delegation, decentralisation and empowerment</h3>
+<table><tr><th>Concept</th><th>Meaning</th><th>Key point</th></tr>
+<tr><td>Delegation</td><td>A manager assigns a task, grants authority needed to do it and creates accountability for results.</td><td>The manager remains accountable for the area; delegation is not abandonment.</td></tr>
+<tr><td>Decentralisation</td><td>Systematic distribution of decision authority to lower levels or units.</td><td>Degree varies by decision; central coordination may still be needed.</td></tr>
+<tr><td>Empowerment</td><td>Giving people capability, information, resources and discretion to act responsibly.</td><td>Authority without skills, information or support is not meaningful empowerment.</td></tr></table>
+<p><b>Delegation steps:</b> define the expected result → choose a capable person → specify authority and limits → provide resources → agree check-ins → review learning and results.</p>
+<div class="callout"><b>Memory distinction:</b> Delegation is a manager-to-person assignment; decentralisation is an organisation-wide pattern; empowerment is the conditions that enable responsible action.</div>
+</section>
+
+<section id="u4" class="unit">
+<h2>Unit 4 · Staffing</h2>
+<h3>4.1 Meaning and system approach</h3>
+<p><b>Staffing</b> ensures the organisation has the people, in appropriate roles, with the required capability and at the required time. It is continuous: people join, develop, move and leave.</p>
+<div class="diagram"><b>Staffing as a connected HR system</b><div class="flow"><span>Plan people needs</span><i>→</i><span>Recruit</span><i>→</i><span>Select</span><i>→</i><span>Place and orient</span><i>→</i><span>Develop and appraise</span><i>→</i><span>Reward, move or separate</span></div><p>Feedback from performance and future plans improves the next workforce plan.</p></div>
+<p>The <b>systems approach to human resource management</b> connects staffing decisions to organisational objectives, labour-market conditions, laws, technology and employee needs. A hiring decision affects training, appraisal, compensation and future succession.</p>
+
+<h3>4.2 Workforce planning</h3>
+<ol><li>Estimate future roles and skills needed from business plans.</li><li>Review current workforce skills, availability and likely movement.</li><li>Identify gaps or surpluses by role and time.</li><li>Choose responses: recruit, train, redeploy, redesign work or plan fair separation.</li><li>Implement lawfully and ethically; monitor results.</li></ol>
+
+<h3>4.3 Recruitment and selection</h3>
+<p><b>Recruitment</b> attracts a pool of potentially suitable candidates. Sources include internal promotion or transfer and external advertising, campuses, professional networks and employment services. The job description explains duties; the person specification states capability and requirements.</p>
+<p><b>Selection</b> assesses candidates against job-related criteria. A fair process may include application screening, structured interviews, work samples or tests, reference checks and a documented decision. Use valid, consistent criteria; protect candidate information; avoid discriminatory questions.</p>
+<table><tr><th>Recruitment</th><th>Selection</th></tr><tr><td>Attracts applicants; builds the candidate pool.</td><td>Evaluates applicants; chooses a suitable candidate.</td></tr><tr><td>Success: suitable people apply.</td><td>Success: evidence supports a fair job fit.</td></tr></table>
+
+<h3>4.4 Placement, promotion and separation</h3>
+<ul><li><b>Placement:</b> assign a selected person to a role suited to requirements and capability; explain expectations, reporting and support.</li><li><b>Promotion:</b> move an employee to a role with greater responsibility, status or scope. Use transparent, job-related criteria and development support.</li><li><b>Transfer:</b> move to another role or location, often at a similar level, for organisational or employee reasons.</li><li><b>Separation:</b> end the employment relationship through resignation, retirement, redundancy or employer-initiated termination. Follow applicable law, contract, fair process and respectful communication.</li></ul>
+
+<h3>4.5 Performance appraisal</h3>
+<p><b>Performance appraisal</b> is a structured review of work results and behaviours against clear expectations. It can support feedback, development, recognition, career decisions and performance improvement.</p>
+<ol><li>Set role-relevant standards and goals.</li><li>Gather evidence over the review period.</li><li>Discuss results, strengths and obstacles with the employee.</li><li>Agree support and a specific development or improvement plan.</li><li>Record outcomes and follow up.</li></ol>
+<p>Methods include rating scales, goal-based review, behaviourally anchored scales and multi-source feedback. Common errors include halo/horns, recency, leniency, central tendency and unclear standards. Reduce them with training, evidence, calibration and ongoing feedback.</p>
+
+<h3>4.6 Peter Principle</h3>
+<p>The <b>Peter Principle</b> is the observation that in a hierarchy, people may be promoted for success in a current role until they reach a role for which their skills are not a good fit. It is a caution, not an inevitable law.</p>
+<p><b>Preventive practice:</b> define the new role's competencies; assess readiness for that role (not just past performance); provide training, mentoring and trial assignments; keep skilled technical career paths as well as management paths.</p>
+</section>
+
+<section id="u5" class="unit">
+<h2>Unit 5 · Leading and controlling</h2>
+<h3>5A · Motivation</h3>
+<p><b>Motivation</b> is the set of forces that affects the direction, intensity and persistence of effort. Managers influence conditions for motivation; they cannot assume every employee is motivated by the same reward.</p>
+<table><tr><th>Theory</th><th>Main idea</th><th>Managerial application</th><th>Caution</th></tr>
+<tr><td>McGregor Theory X</td><td>Assumes people tend to avoid work and responsibility and need close direction.</td><td>May describe assumptions behind strict control in some settings.</td><td>Using it universally can create distrust and suppress initiative.</td></tr>
+<tr><td>McGregor Theory Y</td><td>Assumes work can be natural and people can exercise self-direction and responsibility when committed to goals.</td><td>Set meaningful goals, give support and appropriate autonomy.</td><td>Autonomy still needs clear expectations, capability and accountability.</td></tr>
+<tr><td>Maslow's hierarchy</td><td>Physiological, safety, social, esteem and self-actualisation needs are often shown in a hierarchy.</td><td>Consider fair pay and safety, belonging, recognition and growth.</td><td>Needs do not always follow a fixed order; individuals and cultures differ.</td></tr>
+<tr><td>Herzberg's two-factor theory</td><td>Hygiene factors (pay, conditions, policy, supervision) can prevent dissatisfaction; motivators (achievement, recognition, responsibility, growth) can support satisfaction.</td><td>Fix unfair conditions, then enrich work and recognise contribution.</td><td>Pay is not universally irrelevant to motivation; context and individual differences matter.</td></tr>
+<tr><td>Expectancy theory (Vroom)</td><td>Effort is more likely when a person expects effort can produce performance, performance can lead to outcomes, and those outcomes are valued.</td><td>Provide resources and skills; make reward links credible; learn what outcomes employees value.</td><td>A broken link in any stage weakens motivation.</td></tr>
+<tr><td>Equity theory (Adams)</td><td>People compare their input–outcome balance with a referent and may react to perceived unfairness.</td><td>Use transparent criteria, explain decisions and provide a fair way to raise concerns.</td><td>Perceived fairness is subjective; equal treatment is not always equitable treatment.</td></tr>
+<tr><td>Goal-setting theory (Locke and Latham)</td><td>Specific, challenging goals can focus effort when people are committed and receive feedback.</td><td>Agree clear goals, provide feedback and ensure capability and resources.</td><td>Unbalanced targets can encourage shortcuts; include quality, ethics and learning.</td></tr></table>
+<div class="callout"><b>Quick comparison:</b> Maslow asks which needs may matter; Herzberg distinguishes dissatisfaction factors from motivators; expectancy asks whether effort seems worthwhile; equity asks whether treatment seems fair; goal-setting asks whether the target is clear and supported.</div>
+
+<h3>5A · Leadership</h3>
+<p><b>Leadership</b> is the process of influencing people toward shared goals. It involves a leader, followers, a situation, communication and a purpose. Formal authority can support leadership, but leadership also depends on trust, competence and influence.</p>
+<table><tr><th>Style</th><th>Typical behaviour</th><th>Useful when / risk</th></tr>
+<tr><td>Autocratic / directive</td><td>Leader makes decisions and gives clear instructions.</td><td>Can help in urgent or tightly regulated work; overuse limits voice and ownership.</td></tr>
+<tr><td>Democratic / participative</td><td>Leader seeks input and involves the group before deciding.</td><td>Can improve information and commitment; may take more time.</td></tr>
+<tr><td>Laissez-faire / delegative</td><td>Leader gives capable people substantial discretion.</td><td>Works with skilled, self-directed teams and clear outcomes; can become neglect if support is absent.</td></tr>
+<tr><td>Situational</td><td>Leader adapts direction and support to task, capability and context.</td><td>Requires diagnosis and consistency about goals and standards.</td></tr></table>
+<p><b>Leadership ingredients:</b> clear purpose, credibility, communication, listening, sound judgement, awareness of people and context, responsibility, and ability to build cooperation.</p>
+
+<h3>5A · Committees and group decision-making</h3>
+<p>A <b>committee</b> is a group authorised to discuss, advise or decide on a defined matter. It can combine expertise and improve acceptance, but may be slow or diffuse responsibility.</p>
+<table><tr><th>Good practice</th><th>Why it helps</th></tr><tr><td>Clear purpose, scope and decision rights</td><td>Prevents discussion without authority or outcome.</td></tr><tr><td>Right membership and chair</td><td>Balances expertise, representation and effective facilitation.</td></tr><tr><td>Agenda, evidence and time limit</td><td>Keeps work focused and prepares members.</td></tr><tr><td>Record decisions, owners and deadlines</td><td>Makes follow-through and accountability visible.</td></tr><tr><td>Invite dissent and check assumptions</td><td>Reduces groupthink and premature agreement.</td></tr></table>
+<p>Useful methods include open discussion, brainstorming before evaluation, nominal group ranking and Delphi rounds where experts contribute independently. Match the method to the decision, time and need for participation.</p>
+
+<h3>5B · Controlling: concept and process</h3>
+<p><b>Controlling</b> measures actual performance, compares it with plans or standards, identifies important deviations and takes suitable corrective action. Planning sets the expected result; control supplies feedback for action and future planning.</p>
+<div class="diagram"><b>Control is a feedback system</b><div class="flow"><span>Set standards</span><i>→</i><span>Measure actuals</span><i>→</i><span>Compare</span><i>→</i><span>Diagnose gap</span><i>→</i><span>Correct / learn</span><i>↺</i></div></div>
+<ol><li>Set clear standards linked to objectives.</li><li>Measure actual results accurately and on time.</li><li>Compare actuals with standards and identify material variance.</li><li>Diagnose causes rather than treating symptoms.</li><li>Correct the process, plan or resource allocation; follow up.</li></ol>
+<p>Control can be <b>feedforward</b> (before work, prevent issues), <b>concurrent</b> (during work, correct in real time) or <b>feedback</b> (after results, learn and improve).</p>
+
+<h3>5B · Effective control and techniques</h3>
+<p>Effective controls are objective, timely, understandable, economical, flexible, focused on significant exceptions and consistent with responsibility. They should support improvement and ethical conduct, not merely punish people or encourage manipulation of measures.</p>
+<table><tr><th>Technique</th><th>What it does</th><th>Example / note</th></tr>
+<tr><td>Budgetary control</td><td>Compares planned financial or quantity budgets with actual results and investigates variances.</td><td>Department expense budget; explain volume, price and efficiency effects before action.</td></tr>
+<tr><td>Standard costing / variance analysis</td><td>Compares actual cost or usage with a standard and analyses the difference.</td><td>Material price and usage variances; investigate causes, not just labels.</td></tr>
+<tr><td>Financial statement and ratio analysis</td><td>Reviews financial position, profitability, liquidity and efficiency over time or against relevant comparisons.</td><td>Interpret ratios together and consider industry and accounting context.</td></tr>
+<tr><td>Statistical reports and charts</td><td>Summarise patterns, variation and exceptions in data.</td><td>Trend charts, control charts and dashboards; verify data quality.</td></tr>
+<tr><td>Break-even analysis</td><td>Estimates the activity level at which total revenue equals total cost, under stated assumptions.</td><td>Use for planning; assumptions about price, costs and mix may change.</td></tr>
+<tr><td>Audit and internal controls</td><td>Check records, compliance, authorisation and protection of assets.</td><td>Separation of duties and reconciliations.</td></tr>
+<tr><td>PERT / CPM time-event network analysis</td><td>Maps activities, dependencies and duration to plan and monitor a project.</td><td>PERT handles uncertain time estimates; CPM highlights the longest/critical path under given estimates.</td></tr></table>
+<p><b>Time-event network steps:</b> list activities → establish precedence → draw the network → estimate durations → calculate earliest/latest event times and slack → identify the critical path → monitor progress and revise when actuals change. An activity on the critical path has no scheduling slack in that network calculation; delay can delay the project unless recovery action is taken.</p>
+</section>
+
+<section id="questions" class="unit">
+<h2>Likely long-answer practice questions</h2>
+<p class="small">Use the answer points as a structure, then write a connected answer in your own words. These are syllabus-based practice prompts, not a claim about past papers.</p>
+<details><summary>1. Define management. Explain its nature and purpose.</summary><div class="answer"><p>Define management as goal-directed coordination through planning, organising, staffing, leading and controlling. Explain goal orientation, people focus, continuity, universality and situational application. Distinguish effectiveness from efficiency and close with a workplace example.</p></div></details>
+<details><summary>2. Is management a science, an art or a profession?</summary><div class="answer"><p>Discuss systematic knowledge and principles (science), skilled application and judgement (art), and specialised training/ethics/associations (professional features). Explain why management is not an exact science and is not universally a licensed profession. Conclude that it combines all three aspects, with qualifications.</p></div></details>
+<details><summary>3. Trace the evolution of management thought.</summary><div class="answer"><p>Cover Taylor's scientific management, Fayol's administrative approach, Weber's bureaucracy, human relations, behavioural and quantitative approaches, then systems and contingency views. For each, state its contribution and one limitation; show how current managers combine insights.</p></div></details>
+<details><summary>4. Explain the planning process and the different types of plans.</summary><div class="answer"><p>Define planning, then sequence objectives, premises, alternatives, evaluation, selection, supporting plans/budgets, implementation and review. Distinguish mission, objective, strategy, policy, procedure, rule, programme and budget with examples.</p></div></details>
+<details><summary>5. Explain MBO, including its benefits and limitations.</summary><div class="answer"><p>Describe jointly agreed objectives, action plans, periodic review, performance discussion and next-cycle feedback. Benefits include alignment and clarity. Risks include narrow targets and gaming; use balanced measures, realistic goals, support and regular review.</p></div></details>
+<details><summary>6. Describe strategic planning, premises and forecasting.</summary><div class="answer"><p>Link purpose and objectives to internal/external analysis, choices, implementation and review. Explain premises as assumptions and forecasting as estimates. Compare qualitative and quantitative methods; note uncertainty, assumptions and the need to update.</p></div></details>
+<details><summary>7. Explain the decision-making process under certainty, risk and uncertainty.</summary><div class="answer"><p>State the steps: define, gather information, set criteria, generate alternatives, evaluate, choose, implement and review. Compare what is known in certainty, risk and uncertainty. Mention bias, incomplete information and escalation of commitment.</p></div></details>
+<details><summary>8. Explain the organising process and compare formal and informal organisation.</summary><div class="answer"><p>Identify work, group tasks, assign roles, establish authority and coordinate. Formal organisation is deliberately designed; informal networks emerge socially. Explain benefits, limitations and the need to understand both.</p></div></details>
+<details><summary>9. What is span of management? Discuss factors that influence it.</summary><div class="answer"><p>Define direct reports. Discuss task complexity, employee capability, manager competence, standardisation, geography and coordination needs. Explain wider versus narrower spans and avoid claiming one universal ideal.</p></div></details>
+<details><summary>10. Compare functional, divisional and matrix structures.</summary><div class="answer"><p>Define each structure, explain how work is grouped, give a suitable example, compare specialisation, accountability, coordination and duplication, and identify matrix dual-authority risks.</p></div></details>
+<details><summary>11. Distinguish delegation, decentralisation and empowerment.</summary><div class="answer"><p>Define each, explain their scope and relationship. Delegation assigns work and authority; decentralisation distributes decision rights across the organisation; empowerment supplies capability, information, resources and discretion. Note that accountability and boundaries must remain clear.</p></div></details>
+<details><summary>12. Explain staffing as a system and describe recruitment and selection.</summary><div class="answer"><p>Show workforce planning, recruitment, selection, placement, development, appraisal, movement and separation as connected. Distinguish attracting candidates from evaluating them. Explain job analysis and fair, job-related assessment.</p></div></details>
+<details><summary>13. Explain performance appraisal and how common appraisal errors can be reduced.</summary><div class="answer"><p>Describe standards, evidence, discussion, development plan and follow-up. Explain halo, recency, leniency and unclear criteria. Recommend ongoing evidence, manager training, calibration and two-way feedback.</p></div></details>
+<details><summary>14. Compare the major motivation theories in the syllabus.</summary><div class="answer"><p>Explain Theory X/Y assumptions, Maslow's needs, Herzberg's hygiene/motivator distinction, expectancy links, equity comparisons and specific challenging goals with feedback. Apply each to a case and state limitations; no single theory fits everyone.</p></div></details>
+<details><summary>15. Explain leadership styles and effective group decision-making.</summary><div class="answer"><p>Define leadership and its ingredients. Compare directive, participative, delegative and situational styles. Explain committee purpose, clear authority, agenda, evidence, dissent and recorded follow-up. Weigh participation against time and responsibility.</p></div></details>
+<details><summary>16. Explain controlling as a feedback system and discuss major techniques.</summary><div class="answer"><p>Set standards, measure, compare, diagnose and correct. Discuss budgetary control, variance/statistical reports, financial analysis, audit and PERT/CPM. Explain feedforward, concurrent and feedback control, plus timeliness, flexibility and economy.</p></div></details>
+</section>
+
+<section id="practice" class="unit">
+<h2>Illustrative practice set</h2>
+<p class="callout"><b>Not an official university paper.</b> The syllabus gives 70 external marks but does not specify a question-by-question pattern here. Treat these as prompts; confirm the current exam format with your department.</p>
+<ol>
+<li>Explain the evolution of management thought and show how the systems and contingency approaches help managers today.</li>
+<li>Discuss planning premises, forecasting and decision-making under uncertainty. Use one business example.</li>
+<li>Compare functional, divisional and matrix structures. When can delegation and decentralisation improve performance?</li>
+<li>Describe the staffing process from workforce planning to appraisal. How can an organisation reduce unfair selection and appraisal?</li>
+<li>Compare expectancy and equity theories. How can a manager apply both without relying only on money?</li>
+<li>Explain the control process and show how budgetary control and PERT/CPM can support different management needs.</li>
+</ol>
+<p><b>Self-marking checklist:</b> Did I define key terms? Cover all parts of the prompt? Add a labelled diagram/table where useful? Give a relevant example? Discuss a limitation? Finish with a clear conclusion?</p>
+</section>
+
+<section id="quiz" class="unit">
+<h2>Quick self-check</h2>
+<p>Choose an answer before opening the explanation.</p>
+<details><summary>1. Which function sets objectives and selects future action?</summary><div class="answer"><b>Planning.</b> Organising assigns work; controlling compares results with standards.</div></details>
+<details><summary>2. Which approach views an organisation as interrelated subsystems?</summary><div class="answer"><b>Systems approach.</b> It also considers exchanges with the external environment.</div></details>
+<details><summary>3. Which is a specific instruction allowing little discretion?</summary><div class="answer"><b>A rule.</b> A policy provides a broader guide for repeated decisions.</div></details>
+<details><summary>4. In MBO, what should happen after objectives are agreed?</summary><div class="answer"><b>Action planning, progress review and feedback.</b> MBO is a continuing cycle, not a one-time target-setting meeting.</div></details>
+<details><summary>5. What does recruitment primarily do?</summary><div class="answer"><b>Attract a pool of potentially suitable applicants.</b> Selection evaluates candidates and chooses.</div></details>
+<details><summary>6. What is decentralisation?</summary><div class="answer"><b>A systematic distribution of decision authority to lower levels or units.</b> It is broader than an individual manager delegating one task.</div></details>
+<details><summary>7. In Herzberg's theory, what do hygiene factors mainly help prevent?</summary><div class="answer"><b>Dissatisfaction.</b> Motivators such as achievement and responsibility can support satisfaction.</div></details>
+<details><summary>8. Which theory focuses on effort → performance → outcomes and the value of those outcomes?</summary><div class="answer"><b>Expectancy theory.</b> Motivation weakens if any link is not credible or the outcome is not valued.</div></details>
+<details><summary>9. What is the critical path in a project network?</summary><div class="answer"><b>The longest-duration path through the network under the estimates used.</b> It determines the shortest possible project duration under those assumptions.</div></details>
+<details><summary>10. Why is control described as a feedback system?</summary><div class="answer"><b>Results are compared with standards, and the learning informs corrective action and future plans.</b></div></details>
+</section>
+
+<section class="panel">
+<h2>One-minute recap</h2>
+<p><b>Management:</b> coordinate resources to achieve goals efficiently and effectively. <b>Planning:</b> decide goals and action. <b>Organising:</b> define work and authority. <b>Staffing:</b> match people and roles. <b>Leading:</b> influence and motivate. <b>Controlling:</b> measure, compare, correct and learn.</p>
+<p class="small">The syllabus is the coverage guide. Verify legal, policy and examination details against current university and course materials.</p>
+</section>
+</div>
+</body>
+</html>
