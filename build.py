@@ -42,7 +42,7 @@ ANALYTICS = (
 RAZORPAY_ID = "pl_T1cW8snj5ecBYS"
 
 NAV = [
-    ("Notes", "/notes/"),
+    ("University notes", "/notes/"),
     ("Current affairs", "/current-affairs/"),
     ("Search", "/search/"),
     ("Support", "/support/"),
@@ -554,7 +554,7 @@ def publish_assets(body, folder, note_title):
 def note_page(n, sem_path, subj_path, siblings, idx, urls):
     uni, course, sem, subj = n["university"], n["course"], n["semester"], n["subject"]
     parts = [crumbs([
-        ("Notes", "/notes/"), (uni, None), (course, None),
+        ("University notes", "/notes/"), (uni, None), (course, None),
         (sem, sem_path), (subj, subj_path), (n["title"], None),
     ])]
     parts.append("<h1>%s</h1>" % e(n["title"]))
@@ -660,7 +660,7 @@ def build_notes(notes, tree, urls):
                              % (e(sem_path), e(c["name"]), MIDDOT, e(s["name"]), e(u["name"])))
 
                 # Semester page
-                body = crumbs([("Notes", "/notes/"), (u["name"], None), (c["name"], None), (s["name"], None)])
+                body = crumbs([("University notes", "/notes/"), (u["name"], None), (c["name"], None), (s["name"], None)])
                 body += "<h1>%s %s %s</h1>" % (e(c["name"]), MIDDOT, e(s["name"]))
                 body += '<p class="lead">%s</p>' % e(u["name"])
                 rows = ""
@@ -677,7 +677,7 @@ def build_notes(notes, tree, urls):
                 for sub in s["kids"].values():
                     sub_path = sem_path + sub["slug"] + "/"
                     # Subject page
-                    body = crumbs([("Notes", "/notes/"), (u["name"], None), (c["name"], None),
+                    body = crumbs([("University notes", "/notes/"), (u["name"], None), (c["name"], None),
                                    (s["name"], sem_path), (sub["name"], None)])
                     body += "<h1>%s</h1>" % e(sub["name"])
                     body += '<p class="lead">%s %s %s %s %s</p>' % (
@@ -697,7 +697,7 @@ def build_notes(notes, tree, urls):
                         note_page(n, sem_path, sub_path, sub["notes"], idx, urls)
 
     # Hub
-    body = "<h1>Find your notes</h1>"
+    body = "<h1>University notes</h1>"
     body += '<p class="lead">Pick your university, course and semester.</p>'
     if notes:
         body += ('<form class="pick" id="pick" hidden>'
@@ -711,8 +711,8 @@ def build_notes(notes, tree, urls):
         body += "<script>\n%s\n</script>" % HUB_JS.replace("__TREE__", tree_json)
     else:
         body += "<p>No notes have been added yet.</p>"
-    write("/notes/", shell("Find your notes %s Wisrut" % MIDDOT,
-                           "Pick your university, course and semester to find free student notes.",
+    write("/notes/", shell("University notes %s Wisrut" % MIDDOT,
+                           "Pick your university, course and semester to find free university notes.",
                            body, "/notes/", active="/notes/"))
 
 
@@ -723,7 +723,7 @@ def build_home(notes):
     body = "<h1>Free exam notes and guides for students</h1>"
     body += '<p class="lead">Teacher-written notes that follow your syllabus, AI answers for your doubts, and daily current affairs for your exams.</p>'
     body += '<div class="cards">'
-    body += '<a class="card" href="/notes/"><strong>Student notes</strong><span>Find your syllabus</span></a>'
+    body += '<a class="card" href="/notes/"><strong>University notes</strong><span>Semester-wise guides for your course</span></a>'
     body += '<a class="card" href="/current-affairs/"><strong>Current affairs</strong><span>Daily brief for exam preparation</span></a>'
     body += '<a class="card" href="/search/"><strong>Search</strong><span>Ask a question, get an AI answer</span></a>'
     body += '<a class="card" href="/exam-notes/"><strong>Exam notes</strong><span>UGC NET, UPSC and more</span></a>'
