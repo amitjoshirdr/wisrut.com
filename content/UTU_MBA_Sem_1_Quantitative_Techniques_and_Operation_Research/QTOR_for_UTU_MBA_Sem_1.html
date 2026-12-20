@@ -62,6 +62,7 @@ hr{border:0;border-top:1px dashed var(--rule);margin:24px 0}
 <a href="#u4">Unit 4 · Probability</a>
 <a href="#u5">Unit 5 · Operations research</a>
 <a href="#numericals">Worked examples</a>
+<a href="#model-answers">Important questions + sample answers</a>
 <a href="#questions">Practice questions</a>
 <a href="#quiz">Quick check</a>
 </nav>
@@ -325,6 +326,44 @@ Initial basic solution: x=0, y=0, s₁=4, s₂=2, s₃=3; Z=0.</p>
 <li>Formulate an LPP from a product-mix story, graph the feasible region, evaluate all corner points and verify the optimum.</li>
 <li>Use a transportation method to find an initial plan, then test whether it is optimal.</li>
 </ol>
+</section>
+
+<section id="model-answers">
+<h2>Important exam questions with sample answers</h2>
+<p class="small">These are original, syllabus-based practice questions, not confirmed past-paper questions. Examination marks and formats vary. The sample answers show definitions, working, interpretation and a memory cue; state assumptions and units in your own exam response.</p>
+<details><summary>1. Explain the role and limitations of statistics in management. (Unit I)</summary><div class="answer">
+<p><b>Short version:</b> Statistics collects, organises, summarises and analyses data to support decisions, but its conclusions depend on relevant, reliable data and suitable methods.</p>
+<p><b>Sample answer:</b> Statistics is used in two related senses: numerical facts and the methods used to collect, classify, present, analyse and interpret data. Managers use it to forecast demand, compare performance, monitor quality, assess risk and evaluate alternatives. A statistical study begins with a clear question and a defined population, then selects appropriate data, measurement scales and sampling methods. Tables, graphs and summary measures make patterns easier to see; probability and inferential methods help assess uncertainty. However, statistics cannot repair biased samples, inaccurate measurements or unsuitable assumptions. An average can conceal important differences, correlation does not establish cause, and a precise-looking result can still be misleading. For example, a manager comparing customer waiting times should examine the distribution and service categories, not only the overall average. Statistics supports judgement; it does not replace knowledge of the business context.</p>
+<p><b>Memory cue:</b> Question → data → method → result → interpretation → limitation.</p>
+</div></details>
+<details><summary>2. Calculate mean, population standard deviation and coefficient of variation. (Unit II)</summary><div class="answer">
+<p><b>Short version:</b> For 4, 6, 8, 10 and 12, mean=8, population SD≈2.83 and CV≈35.36%.</p>
+<p><b>Sample answer with working:</b></p>
+<ol><li>Mean x̄ = (4+6+8+10+12)/5 = 40/5 = <b>8</b>.</li><li>Squared deviations from the mean: 16, 4, 0, 4, 16; their sum is 40.</li><li>Population variance σ² = 40/5 = <b>8</b>.</li><li>Population standard deviation σ = √8 ≈ <b>2.83</b>.</li><li>Coefficient of variation = (2.83/8)×100 ≈ <b>35.36%</b>.</li></ol>
+<p>The CV expresses standard deviation relative to the mean and can compare variability when units or means differ, provided the mean is meaningful and positive. If the five values are a sample used to estimate a population, divide squared deviations by n−1 instead: sample variance=10 and sample SD≈3.16. State which convention the question requires.</p>
+<p><b>Memory cue:</b> Mean → deviations → square → divide by N or n−1 → root → divide by mean.</p>
+</div></details>
+<details><summary>3. Fit a least-squares trend line and forecast one period ahead. (Unit III)</summary><div class="answer">
+<p><b>Short version:</b> For x=1,2,3,4 and y=10,12,13,15, the fitted line is ŷ=8.5+1.6x; at x=5 the forecast is 16.5.</p>
+<p><b>Sample answer with working:</b></p>
+<ol><li>x̄=2.5 and ȳ=12.5.</li><li>Σ(x−x̄)(y−ȳ)=8 and Σ(x−x̄)²=5.</li><li>Slope b=8/5=<b>1.6</b>; intercept a=ȳ−b x̄=12.5−1.6(2.5)=<b>8.5</b>.</li><li>Trend equation: <b>ŷ=8.5+1.6x</b>.</li><li>At x=5, ŷ=8.5+1.6(5)=<b>16.5</b>.</li></ol>
+<p>The positive slope describes an average upward trend in these observations. The forecast assumes the fitted relationship remains useful; with only four points it is uncertain. Check residuals, seasonality, outliers and whether x=5 is a reasonable extrapolation.</p>
+<p><b>Memory cue:</b> b=Σxy deviations/Σx deviations²; a=ȳ−b x̄; forecast by substitution.</p>
+</div></details>
+<details><summary>4. Use the binomial distribution to find a defect probability. (Unit IV)</summary><div class="answer">
+<p><b>Short version:</b> With n=5 independent units and defect probability p=0.10, P(exactly 2 defects)=C(5,2)(0.1)²(0.9)³=0.0729, or 7.29%.</p>
+<p><b>Sample answer with working:</b> Let X be the number of defective units. A binomial model is appropriate when there is a fixed number of trials, each has two outcomes, trials are independent and the defect probability stays constant.</p>
+<ol><li>Use P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ.</li><li>For exactly two defects: P(X=2)=C(5,2)(0.10)²(0.90)³.</li><li>C(5,2)=10; therefore P=10×0.01×0.729=<b>0.0729</b>.</li></ol>
+<p>The probability is <b>7.29%</b>. If a production batch has dependence between units or changing defect rates, the binomial assumptions may not hold.</p>
+<p><b>Memory cue:</b> Choose the k positions × success probability^k × failure probability^(n−k).</p>
+</div></details>
+<details><summary>5. Formulate and solve a product-mix linear programming problem. (Unit V)</summary><div class="answer">
+<p><b>Short version:</b> For Max Z=40x+30y subject to 2x+y≤40, x+2y≤50 and x,y≥0, the optimum is x=10, y=20 and Z=1,000.</p>
+<p><b>Sample answer with working:</b> Let x and y be the quantities of two products. Unit contribution is 40 and 30 respectively. The two resource constraints are 2x+y≤40 and x+2y≤50; quantities cannot be negative.</p>
+<ol><li>Objective: Maximise Z=40x+30y.</li><li>At the intersection, solve 2x+y=40 and x+2y=50. From the first, y=40−2x. Substitute: x+2(40−2x)=50, so x=10 and y=20.</li><li>Intersection objective: Z=40(10)+30(20)=<b>1,000</b>.</li><li>Check feasible corner points: (0,0) gives 0; (20,0) gives 800; (0,25) gives 750; (10,20) gives 1,000.</li><li>The largest feasible value is therefore <b>1,000 at (10,20)</b>.</li></ol>
+<p>Interpret the result as the best product mix under the stated linear, certain and divisible model. In practice, validate contribution, resource availability and demand limits before implementing it.</p>
+<p><b>Memory cue:</b> Define variables → objective → constraints → feasible corners → compare → interpret.</p>
+</div></details>
 </section>
 
 <section id="questions">
