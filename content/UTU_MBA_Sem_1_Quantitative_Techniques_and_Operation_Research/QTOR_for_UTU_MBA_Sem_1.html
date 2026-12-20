@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantitative Techniques and Operation Research (MBT 103) — MBA Semester 1</title>
+<style>
+:root{--ink:#1d2935;--muted:#526171;--paper:#fffdf8;--rule:#d8e0e5;--accent:#175b50;--soft:#eaf3f0;--tip:#fff2d6;--tipline:#d49324;--blue:#eaf1fb;--blueline:#5278ae;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;padding:14px 14px 44px;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.guide{max-width:940px;margin:0 auto}
+.hero{padding:24px 26px;background:#175b50;color:white;border-radius:14px;margin:8px 0 18px}
+.hero h1,.hero .guide-title{font-size:1.9rem;line-height:1.2;color:white;border:0;padding:0;margin:0 0 10px}
+.hero p{margin:6px 0;color:white}
+.hero .meta{opacity:.9;font-size:.92rem}
+h2{font-size:1.35rem;line-height:1.3;margin:1.6em 0 .55em;padding-bottom:5px;border-bottom:3px solid var(--accent);color:var(--accent)}
+h3{font-size:1.08rem;line-height:1.35;margin:1.25em 0 .4em;color:var(--accent)}
+p{margin:.55em 0}
+ul,ol{padding-left:1.4rem;margin:.5em 0}
+li{margin:.28em 0}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto;margin:.8em 0;font-size:.92rem}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--accent)}
+.toc,.panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin:14px 0}
+.toc a{display:inline-block;margin:4px 12px 4px 0;color:var(--accent);font-weight:650;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.callout,.example,.diagram,.worked{padding:11px 14px;margin:12px 0;border-radius:8px}
+.callout{background:var(--tip);border-left:4px solid var(--tipline)}
+.example{background:var(--blue);border-left:4px solid var(--blueline)}
+.diagram{background:var(--soft);border:1px solid var(--rule);text-align:center}
+.diagram b{display:block;color:var(--accent);margin-bottom:6px}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px}
+.flow span{background:var(--accent);color:#fff;padding:7px 10px;border-radius:7px}
+.flow i{font-style:normal;color:var(--muted)}
+.worked{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--accent);padding:14px 16px}
+.worked h3{margin-top:0}
+.calc{background:#f4f7f8;border-radius:6px;padding:8px 11px;font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.memory{font-weight:700;color:var(--accent)}
+.small{font-size:.9rem;color:var(--muted)}
+details{border:1px solid var(--rule);border-radius:8px;margin:9px 0;background:var(--card)}
+summary{padding:10px 12px;cursor:pointer;font-weight:650}
+details .answer{padding:0 13px 12px}
+hr{border:0;border-top:1px dashed var(--rule);margin:24px 0}
+@media(max-width:600px){body{padding:8px 10px 32px}.hero{padding:19px}.hero h1,.hero .guide-title{font-size:1.55rem}th,td{padding:7px;font-size:.88rem}.calc{font-size:.8rem}}
+</style>
+</head>
+<body>
+<div class="guide">
+<header class="hero">
+<h1>Quantitative Techniques and Operation Research</h1>
+<p><b>MBA Semester I · MBT 103 · Uttarakhand Technical University</b></p>
+<p class="meta">Statistics, probability and operations research, with worked examples shown step by step.</p>
+<p class="meta">Prepared by Saurabh Das (Asst Professor). Use with the prescribed text and class notes.</p>
+</header>
+
+<div class="callout"><b>How to solve numerical questions:</b> Write the formula, identify each value, show substitutions and units, calculate carefully, then interpret the answer in context. For optimisation, state the decision variables and constraints before solving.</div>
+
+<nav class="toc" aria-label="Contents">
+<a href="#u1">Unit 1 · Statistics foundations</a>
+<a href="#u2">Unit 2 · Averages and dispersion</a>
+<a href="#u3">Unit 3 · Correlation and forecasting</a>
+<a href="#u4">Unit 4 · Probability</a>
+<a href="#u5">Unit 5 · Operations research</a>
+<a href="#numericals">Worked examples</a>
+<a href="#questions">Practice questions</a>
+<a href="#quiz">Quick check</a>
+</nav>
+
+<section class="panel">
+<h2>Course map</h2>
+<table><tr><th>Unit</th><th>Main ideas</th><th>What you should be able to do</th></tr>
+<tr><td>I. Introduction to statistics</td><td>Data, measurement, uses, limits and graphs</td><td>Classify data, choose a scale and select a suitable display</td></tr>
+<tr><td>II. Averages and dispersion</td><td>Means, median, mode, quartiles, variation, skewness and kurtosis</td><td>Calculate and compare summary measures</td></tr>
+<tr><td>III. Regression and forecasting</td><td>Correlation, regression, time series and trend</td><td>Measure association, fit a line and make cautious forecasts</td></tr>
+<tr><td>IV. Probability</td><td>Probability rules and common distributions</td><td>Model events and calculate probabilities</td></tr>
+<tr><td>V. Operations research</td><td>Models, linear programming, transportation and assignment</td><td>Formulate and solve resource-allocation problems</td></tr></table>
+<p><b>Notation note:</b> Some courses use slightly different conventions for quartiles, variance and grouped data. Follow the method specified in your class or question, and state your convention.</p>
+</section>
+
+<section id="u1">
+<h2>Unit 1 · Introduction to statistics</h2>
+<h3>1.1 Meaning, functions and business use</h3>
+<p><b>Statistics</b> can mean numerical facts (plural sense) or the methods used to collect, organise, analyse and interpret data (singular sense). It helps managers summarise information, compare alternatives, estimate relationships and make decisions under uncertainty.</p>
+<table><tr><th>Management area</th><th>Illustrative statistical use</th></tr>
+<tr><td>Marketing</td><td>Customer surveys, demand estimates and campaign comparisons.</td></tr>
+<tr><td>Finance</td><td>Cash-flow forecasts, return and risk analysis.</td></tr>
+<tr><td>Human resources</td><td>Turnover rates, attendance patterns and training evaluation.</td></tr>
+<tr><td>Operations</td><td>Quality control, capacity planning, inventory and waiting-time analysis.</td></tr>
+<tr><td>Strategy</td><td>Market trends, scenario evidence and performance dashboards.</td></tr></table>
+<p><b>Descriptive statistics</b> organise and summarise observed data. <b>Inferential statistics</b> use a sample to draw conclusions about a wider population, with uncertainty stated.</p>
+
+<h3>1.2 Data types and measurement scales</h3>
+<table><tr><th>Classification</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Qualitative / categorical</td><td>Labels or groups.</td><td>Product category, payment method.</td></tr>
+<tr><td>Quantitative discrete</td><td>Countable numerical values.</td><td>Number of orders received.</td></tr>
+<tr><td>Quantitative continuous</td><td>Measurements that can take values in an interval.</td><td>Delivery time, package weight.</td></tr>
+<tr><td>Cross-sectional</td><td>Many units observed at one period.</td><td>Sales from 50 stores in March.</td></tr>
+<tr><td>Time series</td><td>One or more measures recorded over time.</td><td>Monthly sales for three years.</td></tr>
+<tr><td>Primary / secondary</td><td>Collected first-hand for the study / previously collected by another source or purpose.</td><td>New survey / published industry report.</td></tr></table>
+<table><tr><th>Scale</th><th>What it supports</th><th>Example</th></tr>
+<tr><td>Nominal</td><td>Names and equality/inequality; no natural order.</td><td>Region, brand, department.</td></tr>
+<tr><td>Ordinal</td><td>Rank order; gaps between ranks need not be equal.</td><td>Low, medium, high satisfaction.</td></tr>
+<tr><td>Interval</td><td>Equal differences; zero is not an absolute absence.</td><td>Temperature in Celsius.</td></tr>
+<tr><td>Ratio</td><td>Equal differences and a meaningful zero; ratios are interpretable.</td><td>Units sold, time, revenue.</td></tr></table>
+
+<h3>1.3 Data presentation and graph choice</h3>
+<ul><li><b>Line graph:</b> changes over ordered time or another continuous sequence.</li><li><b>Bar chart:</b> compare distinct categories; leave gaps between bars.</li><li><b>Pie chart:</b> show parts of one whole when categories are few and sum to 100%.</li><li><b>Histogram:</b> show a continuous frequency distribution with adjacent rectangles.</li><li><b>Frequency polygon:</b> join frequencies at class midpoints; useful for comparing distributions.</li><li><b>Ogive:</b> plot cumulative frequencies; use it to estimate median, quartiles or percentiles.</li></ul>
+<p>For a pie chart, sector angle = category frequency ÷ total frequency × 360°. With unequal histogram class widths, use <b>frequency density</b> (frequency ÷ class width) so rectangle area, not height alone, represents frequency.</p>
+<div class="worked"><h3>Numerical 1 · Convert category frequencies into pie-chart angles</h3>
+<p>A survey records 30 online, 25 in-store, 20 phone, 15 distributor and 10 other orders. Total = 100.</p>
+<ol><li>Online: 30 ÷ 100 × 360° = <b>108°</b>.</li><li>In-store: 25 ÷ 100 × 360° = <b>90°</b>.</li><li>Phone: 20 ÷ 100 × 360° = <b>72°</b>.</li><li>Distributor: 15 ÷ 100 × 360° = <b>54°</b>.</li><li>Other: 10 ÷ 100 × 360° = <b>36°</b>.</li></ol>
+<p><b>Check:</b> 108 + 90 + 72 + 54 + 36 = 360°. The chart represents one complete whole.</p></div>
+
+<h3>1.4 Importance and limitations</h3>
+<p>Statistics makes large data easier to understand, supports comparison, reveals patterns and helps quantify risk. Its limitations are equally important: results depend on data quality, definitions, sampling and assumptions; averages can hide variation; association is not proof of cause; and a precise-looking number can still be misleading.</p>
+<div class="callout"><b>Responsible use:</b> name the population and period, define the measure, show a relevant comparison, disclose uncertainty and avoid a graph scale that exaggerates small differences.</div>
+</section>
+
+<section id="u2">
+<h2>Unit 2 · Measures of central tendency and dispersion</h2>
+<h3>2.1 Arithmetic, geometric and harmonic means</h3>
+<table><tr><th>Measure</th><th>Formula / best suited to</th><th>Caution</th></tr>
+<tr><td>Arithmetic mean (AM)</td><td>Σx ÷ n; or Σfx ÷ Σf for a frequency table. Ordinary additive data.</td><td>Sensitive to extreme values.</td></tr>
+<tr><td>Geometric mean (GM)</td><td>(x₁x₂…xₙ)^(1/n); positive multiplicative growth rates and index numbers.</td><td>Requires positive values; not an ordinary average of additive quantities.</td></tr>
+<tr><td>Harmonic mean (HM)</td><td>n ÷ Σ(1/x); averaging rates over equal quantities or distances under suitable assumptions.</td><td>Values must be non-zero; use only when the data structure justifies it.</td></tr></table>
+<p>For positive observations, AM ≥ GM ≥ HM. Do not select a mean by habit: match the measure to what is being averaged.</p>
+<div class="worked"><h3>Numerical 2 · AM, GM and HM of two positive values</h3>
+<p>Find the three means of 2 and 8.</p>
+<ol><li>AM = (2 + 8) ÷ 2 = <b>5</b>.</li><li>GM = √(2 × 8) = √16 = <b>4</b>.</li><li>HM = 2 ÷ (1/2 + 1/8) = 2 ÷ (5/8) = <b>3.2</b>.</li></ol>
+<p><b>Check:</b> 5 ≥ 4 ≥ 3.2, as expected for positive values.</p></div>
+
+<h3>2.2 Median, mode and grouped data</h3>
+<p><b>Median</b> is the middle ordered value; it is less affected by extreme values. <b>Mode</b> is the most frequent value or modal class and can be used with categorical data. For grouped continuous data, common formulas are:</p>
+<p class="calc">Grouped median = L + [(N/2 − c.f.) / f] × h
+Grouped mode = L + [(f₁ − f₀) / (2f₁ − f₀ − f₂)] × h</p>
+<p>Here L is the lower class boundary of the relevant class, N is total frequency, c.f. is cumulative frequency before the median class, f is its frequency, h is class width; f₁ is modal-class frequency, f₀ preceding and f₂ following frequency.</p>
+<div class="worked"><h3>Numerical 3 · Median and mode from a grouped distribution</h3>
+<p>Classes and frequencies: 0–10: 2; 10–20: 5; 20–30: 8; 30–40: 4; 40–50: 1. Total N = 20.</p>
+<ol><li>Cumulative frequencies are 2, 7, 15, 19, 20. Since N/2 = 10, the median class is 20–30.</li><li>Median = 20 + [(10 − 7) ÷ 8] × 10 = 20 + 3.75 = <b>23.75</b>.</li><li>The modal class is 20–30, so L=20, f₁=8, f₀=5, f₂=4, h=10.</li><li>Mode = 20 + [(8−5) ÷ (16−5−4)] × 10 = 20 + 30/7 = <b>24.29</b> (approx.).</li></ol>
+<p>Grouped values are estimates because the exact observations within each class are not known.</p></div>
+
+<h3>2.3 Dispersion: range, quartiles, variance and standard deviation</h3>
+<p>Measures of central tendency do not show how spread out observations are. <b>Range</b> = maximum − minimum. <b>Interquartile range (IQR)</b> = Q₃ − Q₁. <b>Quartile deviation</b> = (Q₃ − Q₁)/2. Variance is the mean squared deviation from the mean; standard deviation is its square root.</p>
+<p class="calc">Population variance: σ² = Σ(x − μ)² / N
+Population standard deviation: σ = √σ²
+Sample variance: s² = Σ(x − x̄)² / (n − 1)
+Coefficient of variation: CV = standard deviation / mean × 100%</p>
+<p>Use population formulas when the data are the full population under study; use sample formulas when estimating population variation from a sample. State which one you use.</p>
+<div class="worked"><h3>Numerical 4 · Range, quartiles, population variance and CV</h3>
+<p>Data: 2, 4, 6, 8, 10. Treat these five values as the full population. Use the median-of-halves convention for quartiles.</p>
+<ol><li>Mean μ = (2+4+6+8+10) ÷ 5 = <b>6</b>.</li><li>Range = 10−2 = <b>8</b>.</li><li>Lower half (2,4): Q₁=(2+4)/2=<b>3</b>; upper half (8,10): Q₃=(8+10)/2=<b>9</b>. IQR=6; quartile deviation=6/2=<b>3</b>.</li><li>Squared deviations: 16, 4, 0, 4, 16; sum=40. Population variance σ²=40/5=<b>8</b>.</li><li>Standard deviation σ=√8=<b>2.828</b> (approx.).</li><li>CV=2.828/6×100=<b>47.14%</b> (approx.).</li></ol>
+<p>A larger CV indicates greater relative variability only when comparing compatible measures with meaningful, positive means.</p></div>
+
+<h3>2.4 Comparing distributions and skewness</h3>
+<p>Absolute measures (range, IQR, standard deviation) retain the data's units. Relative measures (such as CV) support comparison across scales. A distribution can be symmetric, positively skewed (longer right tail) or negatively skewed (longer left tail).</p>
+<p class="calc">Karl Pearson coefficient: (Mean − Mode) / SD
+If mode is not reliable: 3(Mean − Median) / SD
+Bowley coefficient: (Q₃ + Q₁ − 2Median) / (Q₃ − Q₁)
+Kelly coefficient: (P₉₀ + P₁₀ − 2P₅₀) / (P₉₀ − P₁₀)</p>
+<div class="worked"><h3>Numerical 5 · Pearson and Bowley skewness</h3>
+<p><b>Pearson:</b> mean=52, mode=46, SD=12. Coefficient=(52−46)/12=<b>0.50</b>, indicating positive skew by this measure.</p>
+<p><b>Bowley:</b> Q₁=2, median=4, Q₃=7. Coefficient=(7+2−2×4)/(7−2)=1/5=<b>0.20</b>, also indicating positive skew. The coefficient is bounded between −1 and +1 when quartiles are properly ordered.</p></div>
+
+<h3>2.5 Kurtosis</h3>
+<p>Kurtosis describes tail weight / concentration relative to a normal distribution, using the fourth central moment. For a population, β₂ = μ₄/σ⁴; excess kurtosis = β₂−3. A normal distribution has β₂=3 (excess 0); β₂ below 3 is often called platykurtic and above 3 leptokurtic. Interpret the definition used in your course.</p>
+<div class="worked"><h3>Numerical 6 · A simple kurtosis calculation</h3>
+<p>For the population {1,2,3,4,5}, mean=3. Squared deviations sum to 10, so μ₂=10/5=2. Fourth-power deviations are 16,1,0,1,16; μ₄=34/5=6.8.</p>
+<ol><li>β₂ = μ₄ / μ₂² = 6.8 / 4 = <b>1.70</b>.</li><li>Excess kurtosis = 1.70 − 3 = <b>−1.30</b>.</li></ol>
+<p>This small illustrative data set is not a robust population-shape assessment; the calculation demonstrates the moment formula.</p></div>
+</section>
+
+<section id="u3">
+<h2>Unit 3 · Correlation, regression and forecasting</h2>
+<h3>3.1 Correlation</h3>
+<p>Correlation measures direction and strength of association between variables. The Pearson coefficient r ranges from −1 to +1. A positive value indicates that values tend to move together; a negative value indicates opposite movement. <b>Correlation does not establish causation.</b></p>
+<p class="calc">Pearson r = Σ[(x − x̄)(y − ȳ)] / √[Σ(x − x̄)² × Σ(y − ȳ)²]</p>
+<div class="worked"><h3>Numerical 7 · Pearson's correlation coefficient</h3>
+<p>Pairs: (1,2), (2,3), (3,5), (4,4).</p>
+<ol><li>x̄=(1+2+3+4)/4=2.5; ȳ=(2+3+5+4)/4=3.5.</li><li>Σ(x−x̄)(y−ȳ)=2.25+0.25+0.75+0.75=<b>4</b>.</li><li>Σ(x−x̄)²=5 and Σ(y−ȳ)²=5.</li><li>r=4/√(5×5)=4/5=<b>0.80</b>.</li></ol>
+<p>The data show a strong positive linear association in this small example; this alone does not show that x causes y.</p></div>
+
+<h3>3.2 Spearman rank correlation and concurrent deviations</h3>
+<p>Spearman's rank coefficient is useful for ordinal/ranked data or monotonic relationships. With no tied ranks, ρ = 1 − 6Σd²/[n(n²−1)]. With ties, use an appropriate tied-rank procedure. The concurrent-deviation method compares only the directions of successive changes; it is a rough measure and discards change size.</p>
+<div class="worked"><h3>Numerical 8 · Spearman rank correlation</h3>
+<p>Five branches' ranks on service quality are A: 1,2,3,4,5; their ranks on customer retention are B: 2,1,3,5,4.</p>
+<ol><li>Find d=A−B: −1, 1, 0, −1, 1.</li><li>Square and sum: Σd²=1+1+0+1+1=<b>4</b>.</li><li>ρ=1−[6×4]/[5(25−1)]=1−24/120=<b>0.80</b>.</li></ol>
+<p>There is a strong positive rank association in this example. The coefficient is not a causal effect.</p></div>
+<div class="worked"><h3>Numerical 9 · Concurrent-deviation coefficient</h3>
+<p>Series X: 10, 12, 13, 12, 15. Series Y: 20, 21, 23, 22, 25. Compare the four successive directions.</p>
+<ol><li>X changes: +, +, −, +. Y changes: +, +, −, +.</li><li>All four directions are concurrent, so C=4 and n=4 paired changes.</li><li>For 2C≥n, r<sub>c</sub>=+√[(2C−n)/n]=√[(8−4)/4]=<b>1</b>.</li></ol>
+<p>This indicates perfect agreement in direction for these changes, not perfect Pearson correlation in magnitudes.</p></div>
+
+<h3>3.3 Regression by least squares</h3>
+<p>Regression estimates the average relationship used to predict one variable from another. In the simple line y=a+bx, slope b=Σ(x−x̄)(y−ȳ)/Σ(x−x̄)² and intercept a=ȳ−b x̄. A prediction should not be extrapolated far beyond the observed range without justification.</p>
+<div class="worked"><h3>Numerical 10 · Fit a regression line and predict</h3>
+<p>Use the pairs from Numerical 7. We have x̄=2.5, ȳ=3.5, Σxy deviations=4 and Σx deviations squared=5.</p>
+<ol><li>Slope b=4/5=<b>0.8</b>.</li><li>Intercept a=3.5−(0.8×2.5)=<b>1.5</b>.</li><li>Regression equation: <b>ŷ=1.5+0.8x</b>.</li><li>At x=6, ŷ=1.5+0.8×6=<b>6.3</b>.</li></ol>
+<p>The value at x=6 is an extrapolation because the observed x values were 1 through 4; treat it cautiously.</p></div>
+<p><b>Regression coefficients:</b> b<sub>yx</sub>=r(σ<sub>y</sub>/σ<sub>x</sub>) and b<sub>xy</sub>=r(σ<sub>x</sub>/σ<sub>y</sub>). Both have the same sign as r; b<sub>yx</sub>b<sub>xy</sub>=r². Regression lines are least-squares lines, not proof of causality.</p>
+<p><b>Partial correlation</b> measures association between two variables while holding a third variable statistically constant. <b>Multiple correlation</b> measures the association between one dependent variable and a set of predictors. These control for measured variables only; omitted variables and model assumptions still matter.</p>
+
+<h3>3.4 Time series and trend forecasting</h3>
+<p>A time series is often analysed as: <b>trend</b> (long-term direction), <b>seasonal</b> (regular within-year pattern), <b>cyclical</b> (longer business-cycle movement) and <b>irregular</b> (unpredictable residual). Additive decomposition is Y=T+S+C+I; multiplicative decomposition is Y=T×S×C×I when components vary proportionately.</p>
+<table><tr><th>Trend method</th><th>Idea</th><th>Use / caution</th></tr>
+<tr><td>Freehand / graphical</td><td>Draw a smoothed direction through plotted observations.</td><td>Fast overview; subjective.</td></tr>
+<tr><td>Semi-averages</td><td>Split observations into two parts, average each and join their centres.</td><td>Simple linear trend; results depend on split and outliers.</td></tr>
+<tr><td>Moving averages</td><td>Average successive windows to smooth short-term noise.</td><td>Useful for seasonality; loses end observations.</td></tr>
+<tr><td>Least-squares trend</td><td>Fit a line that minimises the sum of squared residuals.</td><td>Reproducible linear trend; forecast is unreliable if pattern changes.</td></tr></table>
+<div class="worked"><h3>Numerical 11 · Least-squares linear trend</h3>
+<p>Annual demand (units): 10, 12, 13, 16, 19 over five consecutive years. Code years x=−2,−1,0,1,2.</p>
+<ol><li>Σy=70, so a=ȳ=70/5=<b>14</b>.</li><li>Σxy=(−2×10)+(−1×12)+(0×13)+(1×16)+(2×19)=22.</li><li>Σx²=4+1+0+1+4=10. Thus b=Σxy/Σx²=22/10=<b>2.2</b>.</li><li>Trend equation: <b>Ŷ=14+2.2x</b>.</li><li>Next year is x=3: forecast=14+2.2×3=<b>20.6 units</b>.</li></ol>
+<p>The calculation assumes a continuing linear pattern; assess seasonality, structural change and forecast uncertainty before using it.</p></div>
+</section>
+
+<section id="u4">
+<h2>Unit 4 · Probability and probability distributions</h2>
+<h3>4.1 Probability rules</h3>
+<p>For an event A, 0≤P(A)≤1; P(S)=1 for the sample space; P(Aᶜ)=1−P(A). Classical probability assumes equally likely outcomes; axiomatic probability begins with the probability rules and does not require equally likely outcomes.</p>
+<p class="calc">Addition: P(A∪B)=P(A)+P(B)−P(A∩B)
+If A and B are mutually exclusive: P(A∩B)=0
+Conditional: P(A|B)=P(A∩B)/P(B), when P(B)>0
+Independent events: P(A∩B)=P(A)P(B)
+Bayes: P(Aᵢ|B)=P(B|Aᵢ)P(Aᵢ) / ΣⱼP(B|Aⱼ)P(Aⱼ)</p>
+<div class="worked"><h3>Numerical 12 · Addition rule for overlapping events</h3>
+<p>In a group of orders, P(online)=0.60, P(express delivery)=0.50 and P(both)=0.20.</p>
+<ol><li>P(online or express)=0.60+0.50−0.20=<b>0.90</b>.</li><li>P(neither)=1−0.90=<b>0.10</b>.</li></ol>
+<p>Subtract the overlap once because it was included in both individual probabilities.</p></div>
+<div class="worked"><h3>Numerical 13 · Bayes' theorem and a quality check</h3>
+<p>Factory A makes 60% of items and has a 2% defect rate. Factory B makes 40% and has a 5% defect rate. An item is defective. Find the probability it came from B.</p>
+<ol><li>P(defect)=P(defect|A)P(A)+P(defect|B)P(B)=(0.02×0.60)+(0.05×0.40)=0.012+0.020=<b>0.032</b>.</li><li>P(B|defect)=P(defect|B)P(B) ÷ P(defect)=0.020/0.032=<b>0.625 or 62.5%</b>.</li></ol>
+<p>Although B produces only 40% of output, it accounts for 62.5% of defective items because its defect rate is higher.</p></div>
+
+<h3>4.2 Random variables and distributions</h3>
+<p>A <b>random variable</b> assigns a numerical value to each outcome. A discrete variable has countable outcomes; a continuous variable can take any value in a range. A probability distribution assigns probabilities/density and must have total probability 1.</p>
+<table><tr><th>Distribution</th><th>Typical model</th><th>Parameters</th></tr>
+<tr><td>Binomial</td><td>Number of successes in n independent trials, same success probability p.</td><td>n, p; mean=np; variance=np(1−p).</td></tr>
+<tr><td>Poisson</td><td>Count of events in a fixed interval under a stable average rate and independent occurrences.</td><td>λ; mean=variance=λ.</td></tr>
+<tr><td>Normal</td><td>Continuous, symmetric bell-shaped measurements or modelled errors.</td><td>Mean μ, standard deviation σ.</td></tr>
+<tr><td>Exponential</td><td>Waiting time between Poisson events under a constant rate.</td><td>Rate λ; mean=1/λ; memoryless assumption.</td></tr></table>
+
+<h3>4.3 Binomial, Poisson, normal and exponential numericals</h3>
+<div class="worked"><h3>Numerical 14 · Binomial probability</h3>
+<p>A trial has success probability p=0.20. For n=5 independent trials, find the probability of exactly 2 successes.</p>
+<ol><li>Use P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ.</li><li>P(X=2)=C(5,2)(0.2)²(0.8)³.</li><li>=10×0.04×0.512=<b>0.2048</b>, or <b>20.48%</b>.</li></ol>
+<p>Check assumptions: fixed n, independent trials and constant success probability.</p></div>
+<div class="worked"><h3>Numerical 15 · Poisson probability</h3>
+<p>A helpdesk receives an average of λ=2 calls in a specified interval. Find the probability of zero calls and exactly two calls in an interval of the same length.</p>
+<ol><li>Formula: P(X=k)=e<sup>−λ</sup>λᵏ/k!.</li><li>P(0)=e<sup>−2</sup>=<b>0.1353</b> (approx.).</li><li>P(2)=e<sup>−2</sup>×2²/2!=e<sup>−2</sup>×2=<b>0.2707</b> (approx.).</li></ol>
+<p>State the interval and check whether a constant average event rate is plausible.</p></div>
+<div class="worked"><h3>Numerical 16 · Standard normal probability</h3>
+<p>Assume a measurement X is normally distributed with mean 100 and standard deviation 15. Find P(85&lt;X&lt;115).</p>
+<ol><li>Convert each value to z=(x−μ)/σ. For 85: z=(85−100)/15=−1.</li><li>For 115: z=(115−100)/15=+1.</li><li>Standard normal table gives P(−1&lt;Z&lt;1)=0.6826 (approx.).</li><li>Therefore the probability is <b>68.26%</b> (approx.).</li></ol>
+<p>Always state the assumed normal model; real data may not follow it.</p></div>
+<div class="worked"><h3>Numerical 17 · Exponential waiting time</h3>
+<p>Calls arrive at a constant rate λ=0.5 per minute under a Poisson-process assumption. Find the probability that the wait for the next call exceeds 3 minutes.</p>
+<ol><li>For an exponential waiting time, P(T&gt;t)=e<sup>−λt</sup>.</li><li>P(T&gt;3)=e<sup>−0.5×3</sup>=e<sup>−1.5</sup>.</li><li>e<sup>−1.5</sup>=<b>0.2231</b> (approx.), or <b>22.31%</b>.</li></ol>
+<p>The mean waiting time under this model is 1/λ=2 minutes.</p></div>
+</section>
+
+<section id="u5">
+<h2>Unit 5 · Introduction to operations research</h2>
+<h3>5.1 Meaning, scope and model-building</h3>
+<p><b>Operations research (OR)</b> applies quantitative models and systematic analysis to help choose among alternatives when resources are limited. It is interdisciplinary: managers, statisticians, economists, engineers and other specialists may work together.</p>
+<ol><li>Define the decision problem and objective.</li><li>Identify decision variables, constraints and relevant data.</li><li>Build a mathematical or simulation model.</li><li>Check assumptions and validate the model against the real situation.</li><li>Solve and test sensitivity to changes in data.</li><li>Present options to decision makers; implement, monitor and revise.</li></ol>
+<p><b>Model types:</b> physical/iconic, analogue (a map or chart), and mathematical (equations); deterministic or probabilistic; static or dynamic; descriptive or prescriptive. An optimal model answer is only as good as its data, assumptions and implementation.</p>
+
+<h3>5.2 Linear programming problem (LPP)</h3>
+<p>An LPP optimises a linear objective subject to linear constraints and non-negativity conditions. Standard assumptions include proportionality, additivity, divisibility and known coefficients for the model period. If indivisible choices, uncertainty or nonlinear effects matter, a basic LPP may not fit.</p>
+<p><b>Formulation checklist:</b> define decision variables; write the objective to maximise/minimise; translate each resource limit or requirement into a constraint; include non-negativity; check units and whether inequalities point in the right direction.</p>
+<div class="worked"><h3>Numerical 18 · Formulate and solve a maximisation LPP graphically</h3>
+<p>A workshop makes products X and Y. Each X earns ₹40 contribution and uses 2 machine hours and 1 labour unit. Each Y earns ₹30 and uses 1 machine hour and 2 labour units. Available: 40 machine hours and 50 labour units.</p>
+<ol><li>Let x=units of X and y=units of Y. Objective: <b>Maximise Z=40x+30y</b>.</li><li>Machine constraint: 2x+y≤40. Labour constraint: x+2y≤50. Non-negativity: x,y≥0.</li><li>Corner points: (0,0), (20,0), (0,25), and intersection of 2x+y=40 and x+2y=50.</li><li>Intersection: y=40−2x. Substitute: x+2(40−2x)=50 → −3x=−30 → x=10; y=20.</li><li>Evaluate objective: Z(0,0)=0; Z(20,0)=800; Z(0,25)=750; Z(10,20)=400+600=<b>₹1,000</b>.</li></ol>
+<p><b>Optimal solution:</b> x=10, y=20 with maximum contribution ₹1,000. Verify constraints: machine 2(10)+20=40; labour 10+2(20)=50.</p></div>
+
+<h3>5.3 Minimisation, feasible region and solution types</h3>
+<p>For a minimisation problem with “at least” requirements, feasible points may lie above constraint lines. Evaluate the objective at feasible corner points. Simplex handles larger models systematically; minimisation can be solved with an appropriate transformation, dual or two-phase method while preserving feasibility.</p>
+<div class="worked"><h3>Numerical 19 · Solve a minimisation LPP by corner points</h3>
+<p>Minimise C=3x+5y subject to x+y≥6, x+3y≥9, x,y≥0.</p>
+<ol><li>Corner on x-axis: y=0 requires x≥9; nearest feasible corner is (9,0), C=27.</li><li>Corner on y-axis: x=0 requires y≥6; nearest feasible corner is (0,6), C=30.</li><li>Intersection: x+y=6 and x+3y=9. Subtract equations: 2y=3, so y=1.5 and x=4.5.</li><li>C at intersection =3(4.5)+5(1.5)=13.5+7.5=<b>21</b>.</li></ol>
+<p>Minimum is <b>C=21 at (4.5,1.5)</b>. Both constraints hold at equality.</p></div>
+<p><b>Common solution classifications:</b> unique optimum; multiple optima (objective parallel to a binding edge); unbounded objective; infeasible model (no point satisfies all constraints); and degeneracy (more binding constraints than needed at a basic feasible solution).</p>
+
+<h3>5.4 Simplex method</h3>
+<p>Simplex moves between basic feasible corner solutions. For a maximisation problem with ≤ constraints, add slack variables to convert inequalities to equalities, build a tableau, choose an entering variable from an improving reduced cost, use the minimum positive ratio to choose the leaving variable, pivot, and repeat until no improving reduced cost remains. Sign conventions differ between tableau formats; follow one consistently.</p>
+<div class="worked"><h3>Numerical 20 · Simplex tableau example, step by step</h3>
+<p>Maximise Z=3x+2y subject to x+y≤4, x≤2, y≤3, x,y≥0. Add slacks s₁,s₂,s₃.</p>
+<p class="calc">Initial equations:
+x + y + s₁       = 4
+x     + s₂       = 2
+    y      + s₃  = 3
+
+Initial basic solution: x=0, y=0, s₁=4, s₂=2, s₃=3; Z=0.</p>
+<ol><li>In the maximisation objective, x has the greatest positive contribution (3), so let x enter. Ratio tests: row 1 gives 4/1=4; row 2 gives 2/1=2. Row 2 is the pivot row, so s₂ leaves.</li><li>Use row 2 (x+s₂=2) to eliminate x from row 1: y+s₁−s₂=2. Current basic solution is x=2, y=0, Z=6.</li><li>Increasing y improves Z. Ratio tests for its positive column: row 1 gives 2/1=2; row 3 gives 3/1=3. Row 1 is pivot; y enters and s₁ leaves.</li><li>Eliminate y from row 3: s₃−s₁+s₂=1. The resulting basic solution is x=2, y=2, s₃=1.</li><li>Z=3(2)+2(2)=<b>10</b>. The final reduced costs show no further improving move; the solution is optimal.</li></ol>
+<p><b>Check original constraints:</b> x+y=4≤4; x=2≤2; y=2≤3. The first two constraints bind.</p></div>
+
+<h3>5.5 Transportation problem and initial feasible solutions</h3>
+<p>A transportation model allocates shipments from sources to destinations at minimum cost while meeting supply and demand. A balanced model has total supply = total demand. If totals differ, add a dummy source or destination with appropriate zero or penalty costs. Common starting methods are Northwest Corner, Least Cost and Vogel's Approximation; an initial feasible solution is not necessarily optimal.</p>
+<div class="worked"><h3>Numerical 21 · Northwest Corner and Least-Cost allocations</h3>
+<p>Supply: A=20, B=30. Demand: X=10, Y=15, Z=25. Unit costs:</p>
+<table><tr><th>Source / destination</th><th>X</th><th>Y</th><th>Z</th><th>Supply</th></tr><tr><td>A</td><td>2</td><td>3</td><td>1</td><td>20</td></tr><tr><td>B</td><td>5</td><td>4</td><td>8</td><td>30</td></tr><tr><th>Demand</th><th>10</th><th>15</th><th>25</th><th>50</th></tr></table>
+<p><b>Northwest Corner:</b> allocate A-X 10, A-Y 10, B-Y 5 and B-Z 25. Cost = 10(2)+10(3)+5(4)+25(8)=<b>₹270</b>.</p>
+<p><b>Least Cost:</b> choose A-Z (cost 1), allocate 20; Z needs 5 more. Next B-Y (cost 4), allocate 15; then B-X (cost 5), allocate 10; finish B-Z with 5.</p>
+<p>Cost = 20(1)+15(4)+10(5)+5(8)=20+60+50+40=<b>₹170</b>. Supplies and demands are met. This is a feasible starting allocation; use an optimality test (such as MODI) if the question asks for the minimum-cost optimum.</p></div>
+<p>For a non-degenerate basic feasible solution with m sources and n destinations, the number of occupied cells is m+n−1. If fewer, handle degeneracy with a very small ε allocation in an appropriate empty cell.</p>
+
+<h3>5.6 Assignment problem and Hungarian method</h3>
+<p>An assignment problem matches one person/machine to one job at minimum cost (or maximum benefit). The Hungarian method reduces rows and columns, selects independent zeros, and adjusts the matrix until a complete set of independent zero assignments is possible. For maximisation, convert benefits to opportunity costs before applying the method.</p>
+<div class="worked"><h3>Numerical 22 · Hungarian method for a 3 × 3 assignment</h3>
+<p>Costs:</p>
+<table><tr><th>Worker / job</th><th>1</th><th>2</th><th>3</th></tr><tr><td>A</td><td>9</td><td>2</td><td>7</td></tr><tr><td>B</td><td>6</td><td>4</td><td>3</td></tr><tr><td>C</td><td>5</td><td>8</td><td>1</td></tr></table>
+<ol><li><b>Row reduction:</b> subtract row minima 2, 3 and 1. Reduced matrix: [7,0,5]; [3,1,0]; [4,7,0].</li><li><b>Cover zeros:</b> columns 2 and 3 cover all zeros using 2 lines, fewer than n=3. Smallest uncovered value is 3.</li><li><b>Adjust:</b> subtract 3 from uncovered cells (column 1); add 3 at intersections of two covering lines (none here); keep other covered values unchanged. Matrix becomes [4,0,5]; [0,1,0]; [1,7,0].</li><li>Select independent zeros: A→job 2, B→job 1, C→job 3. No worker or job is repeated.</li><li>Original total cost = 2+6+1=<b>9</b>.</li></ol>
+<p><b>Check:</b> all three workers and all three jobs are assigned exactly once. The reduced matrix has a complete independent-zero assignment, so the assignment is optimal.</p></div>
+</section>
+
+<section id="numericals">
+<h2>More practice questions</h2>
+<p>Show formula, substitution and interpretation. Use a calculator only after setting up the method.</p>
+<ol>
+<li>For data 4, 6, 6, 8, 11, calculate mean, median and mode. Explain which measure is most resistant to outliers.</li>
+<li>A sample contains 12, 15, 18, 19, 26. Calculate its sample variance and sample standard deviation.</li>
+<li>Calculate the coefficient of variation for two investments and state which has higher relative variability.</li>
+<li>Calculate Spearman's rank correlation for six sales teams, accounting for tied ranks if present.</li>
+<li>Use the least-squares method to fit a trend line to quarterly demand and forecast the next quarter. Discuss the assumptions.</li>
+<li>A product has a 3% defect probability. For 10 independent units, find the probability of no more than one defect using the binomial distribution.</li>
+<li>Formulate an LPP from a product-mix story, graph the feasible region, evaluate all corner points and verify the optimum.</li>
+<li>Use a transportation method to find an initial plan, then test whether it is optimal.</li>
+</ol>
+</section>
+
+<section id="questions">
+<h2>Exam-style theory questions</h2>
+<p class="small">Original syllabus-based practice prompts; these are not claimed to be past-paper questions.</p>
+<details><summary>1. Explain the scope, functions and limitations of statistics in management.</summary><div class="answer"><p>Define statistics in both senses; explain collection, classification, presentation, analysis and interpretation; give examples from functional areas; discuss data quality, bias, uncertainty and misuse.</p></div></details>
+<details><summary>2. Distinguish nominal, ordinal, interval and ratio scales with examples.</summary><div class="answer"><p>Compare order, equal intervals and true zero. Explain how scale determines which summaries and operations are meaningful.</p></div></details>
+<details><summary>3. Compare arithmetic, geometric and harmonic means. When is each appropriate?</summary><div class="answer"><p>State formulas and assumptions. AM is additive, GM suits multiplicative growth, HM suits appropriate rate averages. For positive data AM≥GM≥HM.</p></div></details>
+<details><summary>4. Explain measures of dispersion and the coefficient of variation.</summary><div class="answer"><p>Define range, quartile deviation, variance and standard deviation; distinguish absolute from relative measures; explain why CV compares relative variability, subject to a meaningful positive mean.</p></div></details>
+<details><summary>5. Explain skewness and kurtosis. What do their coefficients indicate?</summary><div class="answer"><p>Describe symmetry and tail direction; state Pearson/Bowley/Kelly formulas; define kurtosis using the fourth central moment and distinguish β₂ from excess kurtosis.</p></div></details>
+<details><summary>6. Explain Pearson correlation, Spearman correlation and concurrent deviations.</summary><div class="answer"><p>Compare their data needs and what they measure. Note tied-rank handling and that concurrent deviations uses only directions. Correlation is not causation.</p></div></details>
+<details><summary>7. Describe regression by least squares and discuss its use in forecasting.</summary><div class="answer"><p>Define dependent and independent variables, derive slope/intercept, interpret predictions and residuals, and note assumptions, outliers and extrapolation risk.</p></div></details>
+<details><summary>8. Explain time-series components and compare trend-estimation methods.</summary><div class="answer"><p>Define trend, seasonal, cyclical and irregular components. Compare freehand, semi-average, moving-average and least-squares methods and explain model choice.</p></div></details>
+<details><summary>9. State the addition, multiplication, conditional-probability and Bayes rules.</summary><div class="answer"><p>Give each formula, distinguish mutually exclusive from independent events, and apply Bayes only after identifying the relevant prior and conditional probabilities.</p></div></details>
+<details><summary>10. Compare binomial, Poisson, normal and exponential distributions.</summary><div class="answer"><p>Explain discrete versus continuous variables, assumptions, parameters and common applications. State when the assumptions are implausible.</p></div></details>
+<details><summary>11. Explain the characteristics, assumptions and limitations of linear programming.</summary><div class="answer"><p>Discuss objective, decision variables, constraints, proportionality, additivity, divisibility, certainty and non-negativity. Explain why model validation and sensitivity checks matter.</p></div></details>
+<details><summary>12. Describe the simplex method, transportation problem and assignment problem.</summary><div class="answer"><p>Explain simplex pivoting and feasible corners; transportation supply-demand balance and initial methods; assignment's one-to-one matching and Hungarian reductions.</p></div></details>
+</section>
+
+<section id="quiz">
+<h2>Quick self-check</h2>
+<details><summary>1. Which measurement scale has a true zero?</summary><div class="answer"><b>Ratio scale.</b> A zero represents absence of the measured quantity.</div></details>
+<details><summary>2. What is the median class in grouped data?</summary><div class="answer">The class whose cumulative frequency first equals or exceeds N/2.</div></details>
+<details><summary>3. Does r=0 prove there is no relationship between two variables?</summary><div class="answer"><b>No.</b> It indicates no linear correlation in the sample; a nonlinear relationship may still exist.</div></details>
+<details><summary>4. What is the first step before solving an LPP?</summary><div class="answer">Define the decision variables and express the objective and constraints clearly.</div></details>
+<details><summary>5. When is the geometric mean commonly useful?</summary><div class="answer">For positive multiplicative growth rates across periods.</div></details>
+<details><summary>6. What is the mean of a Poisson distribution?</summary><div class="answer">λ; its variance is also λ.</div></details>
+<details><summary>7. Is a Least-Cost transportation allocation guaranteed optimal?</summary><div class="answer"><b>No.</b> It gives an initial feasible solution; an optimality test may still be needed.</div></details>
+<details><summary>8. What does the Hungarian method assign?</summary><div class="answer">One distinct worker/resource to each distinct job/task at minimum cost (or maximum benefit after conversion).</div></details>
+<details><summary>9. In a normal distribution, approximately what proportion lies within one standard deviation of the mean?</summary><div class="answer">About 68.26%.</div></details>
+<details><summary>10. What does a positive correlation mean?</summary><div class="answer">The variables tend to move in the same direction; it does not prove causation.</div></details>
+</section>
+
+<section class="panel">
+<h2>Formula recap</h2>
+<p><b>AM</b> = Σx/n &nbsp; <b>GM</b> = (Πx)^(1/n) &nbsp; <b>HM</b> = n/Σ(1/x)<br>
+<b>Population variance</b> = Σ(x−μ)²/N &nbsp; <b>CV</b> = SD/mean × 100%<br>
+<b>Pearson r</b> = Σ[(x−x̄)(y−ȳ)] / √[Σ(x−x̄)²Σ(y−ȳ)²]<br>
+<b>Least-squares trend</b> Ŷ=a+bx &nbsp; <b>Binomial</b> P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ<br>
+<b>Poisson</b> P(X=k)=e<sup>−λ</sup>λᵏ/k! &nbsp; <b>Normal score</b> z=(x−μ)/σ<br>
+<b>LP</b>: define variables → objective → constraints → non-negativity → solve and verify.</p>
+<p class="small">Numerical results depend on assumptions and conventions. State them, show your working and check whether the answer is sensible for the business problem.</p>
+</section>
+</div>
+</body>
+</html>

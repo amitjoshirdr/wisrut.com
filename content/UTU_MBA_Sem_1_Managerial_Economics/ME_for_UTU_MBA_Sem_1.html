@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managerial Economics (MBT 104) — MBA Semester 1</title>
+<style>
+:root{--ink:#1d2935;--muted:#526171;--paper:#fffdf8;--rule:#d8e0e5;--accent:#175b50;--soft:#eaf3f0;--tip:#fff2d6;--tipline:#d49324;--blue:#eaf1fb;--blueline:#5278ae;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;padding:14px 14px 44px;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.guide{max-width:930px;margin:0 auto}
+.hero{padding:24px 26px;background:#175b50;color:white;border-radius:14px;margin:8px 0 18px}
+.hero h1,.hero .guide-title{font-size:1.9rem;line-height:1.2;color:white;border:0;padding:0;margin:0 0 10px}
+.hero p{margin:6px 0;color:white}
+.hero .meta{opacity:.9;font-size:.92rem}
+h2{font-size:1.35rem;line-height:1.3;margin:1.6em 0 .55em;padding-bottom:5px;border-bottom:3px solid var(--accent);color:var(--accent)}
+h3{font-size:1.08rem;line-height:1.35;margin:1.25em 0 .4em;color:var(--accent)}
+p{margin:.55em 0}
+ul,ol{padding-left:1.4rem;margin:.5em 0}
+li{margin:.28em 0}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto;margin:.8em 0;font-size:.92rem}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--accent)}
+.toc,.panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin:14px 0}
+.toc a{display:inline-block;margin:4px 12px 4px 0;color:var(--accent);font-weight:650;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.callout,.example,.diagram,.worked{padding:11px 14px;margin:12px 0;border-radius:8px}
+.callout{background:var(--tip);border-left:4px solid var(--tipline)}
+.example{background:var(--blue);border-left:4px solid var(--blueline)}
+.diagram{background:var(--soft);border:1px solid var(--rule);text-align:center}
+.diagram b{display:block;color:var(--accent);margin-bottom:6px}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px}
+.flow span{background:var(--accent);color:#fff;padding:7px 10px;border-radius:7px}
+.flow i{font-style:normal;color:var(--muted)}
+.worked{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--accent);padding:14px 16px}
+.worked h3{margin-top:0}
+.calc{background:#f4f7f8;border-radius:6px;padding:8px 11px;font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{font-size:.9rem;color:var(--muted)}
+.memory{font-weight:700;color:var(--accent)}
+details{border:1px solid var(--rule);border-radius:8px;margin:9px 0;background:var(--card)}
+summary{padding:10px 12px;cursor:pointer;font-weight:650}
+details .answer{padding:0 13px 12px}
+hr{border:0;border-top:1px dashed var(--rule);margin:24px 0}
+@media(max-width:600px){body{padding:8px 10px 32px}.hero{padding:19px}.hero h1,.hero .guide-title{font-size:1.55rem}th,td{padding:7px;font-size:.88rem}.calc{font-size:.8rem}}
+</style>
+</head>
+<body>
+<div class="guide">
+<header class="hero">
+<h1>Managerial Economics</h1>
+<p><b>MBA Semester I · MBT 104 · Uttarakhand Technical University</b></p>
+<p class="meta">Five syllabus-aligned units, business applications and step-by-step worked numericals.</p>
+<p class="meta">Prepared by Saurabh Das (Asst Professor). Use with the prescribed text and class notes.</p>
+</header>
+
+<div class="callout"><b>How to answer:</b> Define the concept, state assumptions, show the model or diagram, work through the numbers and explain what the result means for a manager. Economic models simplify reality; make their limits clear.</div>
+
+<nav class="toc" aria-label="Contents">
+<a href="#u1">Unit 1 · Foundations</a>
+<a href="#u2">Unit 2 · Demand and supply</a>
+<a href="#u3">Unit 3 · Production and cost</a>
+<a href="#u4">Unit 4 · Firm and pricing</a>
+<a href="#u5">Unit 5 · Macroeconomics</a>
+<a href="#numericals">Worked numericals</a>
+<a href="#questions">Practice questions</a>
+<a href="#quiz">Quick check</a>
+</nav>
+
+<section class="panel">
+<h2>Course map</h2>
+<table><tr><th>Unit</th><th>Core question</th><th>Main tools</th></tr>
+<tr><td>I. Introduction</td><td>How do economic ideas support business decisions?</td><td>Micro/macro, circular flow, PPF and opportunity cost</td></tr>
+<tr><td>II. Demand and supply</td><td>How do markets and consumers respond to change?</td><td>Demand, supply, utility, equilibrium and elasticity</td></tr>
+<tr><td>III. Production and cost</td><td>How do inputs become output, and at what cost?</td><td>Production functions, marginal product, cost curves and scale</td></tr>
+<tr><td>IV. Firm and pricing</td><td>How do market structure and firm objectives shape price/output?</td><td>Competition, monopoly, oligopoly and managerial theories</td></tr>
+<tr><td>V. Macroeconomics</td><td>How do economy-wide policy and change affect business?</td><td>Monetary policy, fiscal policy and macro indicators</td></tr></table>
+</section>
+
+<section id="u1">
+<h2>Unit 1 · Introduction to managerial economics</h2>
+<h3>1.1 Meaning, evolution and scope</h3>
+<p><b>Managerial economics</b> applies economic reasoning and quantitative tools to choices made by managers. It links economic theory with business practice: demand estimation, pricing, production, cost control, investment, risk and strategy.</p>
+<p>It developed as firms faced more complex markets, larger organisations and greater uncertainty. It draws on microeconomics, macroeconomics, statistics, accounting, finance and operations research. Its focus is practical decision-making, but sound decisions still require facts, judgement and awareness of legal and ethical constraints.</p>
+<table><tr><th>Question</th><th>Economic idea</th><th>Business use</th></tr>
+<tr><td>What should be produced?</td><td>Demand, consumer choice and opportunity cost</td><td>Product and market selection</td></tr>
+<tr><td>How much should be produced?</td><td>Production, marginal cost and capacity</td><td>Output and resource planning</td></tr>
+<tr><td>At what price?</td><td>Elasticity, demand and market structure</td><td>Pricing and revenue decisions</td></tr>
+<tr><td>How should policy changes affect plans?</td><td>Inflation, rates, taxation and aggregate activity</td><td>Budgeting, financing and scenario planning</td></tr></table>
+
+<h3>1.2 Nature and significance</h3>
+<ul><li><b>Decision-oriented:</b> it helps compare feasible alternatives against objectives.</li><li><b>Forward-looking:</b> managers estimate future demand, cost and conditions.</li><li><b>Marginal:</b> many choices compare the additional benefit and additional cost of one more action.</li><li><b>Uses models:</b> a model isolates relationships; its assumptions must be checked.</li><li><b>Interdisciplinary:</b> economic analysis uses data from accounting, marketing, finance and operations.</li></ul>
+<p><b>Opportunity cost</b> is the value of the best alternative given up. <b>Marginal analysis</b> asks whether the extra benefit from a change is at least as large as its extra cost. A rational choice is not automatically a choice that maximises short-term profit; firms may also value growth, risk, market share, resilience or social commitments.</p>
+
+<h3>1.3 Microeconomics and macroeconomics</h3>
+<table><tr><th>Microeconomics</th><th>Macroeconomics</th></tr><tr><td>Individual consumers, firms, markets, prices and resource allocation.</td><td>Economy-wide output, employment, inflation, interest rates, public finance and growth.</td></tr><tr><td>Useful for demand, cost, output and pricing choices.</td><td>Useful for assessing economy-wide conditions that influence customers, costs and finance.</td></tr></table>
+<p>The two levels interact. A change in the policy rate (macro) can change a firm's loan cost and customers' spending (micro); the combined decisions of many firms and households then influence aggregate output.</p>
+
+<h3>1.4 Circular flow in an economy</h3>
+<div class="diagram"><b>Simple two-sector circular flow</b><div class="flow"><span>Households<small>own factors, buy output</small></span><i>→ factors</i><span>Firms<small>hire factors, sell output</small></span><i>→ income</i><span>Households</span></div><p>Real flows (factors and goods/services) move opposite to money flows (income and expenditure). Government, finance and foreign trade add further flows and leakages.</p></div>
+<p>Households supply labour, land, capital and enterprise; firms pay wages, rent, interest and profit. Households use income to buy goods and services. Savings, taxes and imports are leakages; investment, public spending and exports are injections in a broader model.</p>
+
+<h3>1.5 Economic principles and production possibility frontier</h3>
+<p>Key principles include scarcity and choice, opportunity cost, marginal decision-making, incentives, specialisation and interdependence. A <b>production possibility frontier (PPF)</b> shows the maximum combinations of two outputs possible with current resources and technology.</p>
+<ul><li>A point on the frontier is productively efficient under the model.</li><li>A point inside may indicate unused or inefficiently used resources.</li><li>A point outside is unattainable with current resources and technology.</li><li>The slope reflects opportunity cost; a bowed-out frontier illustrates increasing opportunity cost.</li><li>Growth or better technology can shift the frontier outward.</li></ul>
+<div class="worked"><h3>Numerical 1 · Opportunity cost along a PPF</h3>
+<p>A workshop can make computers or furniture. Its frontier includes: 0 computers/100 furniture; 1/90; 2/75; 3/55; 4/30.</p>
+<ol><li>Moving from 0 to 1 computer gives up 100−90=<b>10 furniture</b>.</li><li>Moving from 1 to 2 gives up 90−75=<b>15 furniture</b>.</li><li>Moving from 2 to 3 gives up 75−55=<b>20 furniture</b>.</li><li>Moving from 3 to 4 gives up 55−30=<b>25 furniture</b>.</li></ol>
+<p>The rising opportunity cost illustrates that resources are not equally suited to both products.</p></div>
+</section>
+
+<section id="u2">
+<h2>Unit 2 · Market forces: demand and supply</h2>
+<h3>2.1 Demand and its determinants</h3>
+<p><b>Demand</b> is the quantity consumers are willing and able to buy at different prices during a period, other things equal. The law of demand says that, other things equal, quantity demanded generally falls when own price rises.</p>
+<table><tr><th>Factor</th><th>Likely effect on demand</th></tr>
+<tr><td>Consumer income</td><td>Usually raises demand for normal goods; can reduce demand for inferior goods.</td></tr>
+<tr><td>Prices of related goods</td><td>Higher substitute price may raise demand; higher complement price may reduce it.</td></tr>
+<tr><td>Tastes, advertising and information</td><td>Can change preferences and perceived value.</td></tr>
+<tr><td>Expectations</td><td>Expected future prices/income may shift current purchases.</td></tr>
+<tr><td>Number and composition of buyers</td><td>Changes total market demand.</td></tr>
+<tr><td>Season and conditions</td><td>Weather, festivals or local circumstances can shift demand.</td></tr></table>
+<p>A change in the product's own price causes a <b>movement along</b> the demand curve. A change in another determinant causes the entire demand curve to <b>shift</b>.</p>
+
+<h3>2.2 Consumer behaviour and utility</h3>
+<p><b>Utility</b> is the satisfaction a consumer derives from a bundle. In the cardinal approach, marginal utility is the extra utility from one more unit and often diminishes as consumption grows. In the ordinal approach, an indifference curve shows bundles giving equal satisfaction; a budget line shows affordable bundles.</p>
+<p>For an interior optimum with smooth preferences, consumer equilibrium occurs where <b>MRS<sub>xy</sub>=P<sub>x</sub>/P<sub>y</sub></b>, subject to the budget. Equivalently, marginal utility per dollar is equal across goods when the standard assumptions hold. Actual behaviour can also reflect habits, information limits, social influences and behavioural biases.</p>
+<div class="worked"><h3>Numerical 2 · Consumer equilibrium with a Cobb-Douglas utility</h3>
+<p>Utility is U=√(xy); income is ₹100; prices are P<sub>x</sub>=₹10 and P<sub>y</sub>=₹5. Find the utility-maximising bundle under this model.</p>
+<ol><li>Marginal utilities imply MRS<sub>xy</sub>=MU<sub>x</sub>/MU<sub>y</sub>=y/x.</li><li>At an interior optimum, y/x=P<sub>x</sub>/P<sub>y</sub>=10/5=2, so y=2x.</li><li>Budget: 10x+5y=100. Substitute y=2x: 10x+10x=100, so <b>x=5, y=10</b>.</li><li>Spending check: 5×10 + 10×5 = ₹100. Utility U=√(5×10)=<b>√50≈7.07</b>.</li></ol>
+<p>This result relies on the stated utility function and an interior solution; it is not a universal rule about actual consumers.</p></div>
+
+<h3>2.3 Elasticity of demand</h3>
+<p>Elasticity measures responsiveness. Price elasticity of demand E<sub>d</sub>=(% change in quantity demanded)/(% change in price); it is usually negative, though many discussions use its absolute value.</p>
+<p class="calc">Arc elasticity (midpoint method):
+Ed = [(Q₂−Q₁)/((Q₁+Q₂)/2)] ÷ [(P₂−P₁)/((P₁+P₂)/2)]
+Point elasticity: Ed = (dQ/dP) × (P/Q)</p>
+<table><tr><th>Absolute price elasticity</th><th>Classification</th><th>Common total-revenue response to a price rise</th></tr><tr><td>&gt;1</td><td>Elastic</td><td>Revenue tends to fall.</td></tr><tr><td>=1</td><td>Unit elastic</td><td>Revenue tends to remain unchanged locally.</td></tr><tr><td>&lt;1</td><td>Inelastic</td><td>Revenue tends to rise.</td></tr></table>
+<p><b>Income elasticity</b> = % change in demand ÷ % change in income; positive usually indicates a normal good, negative an inferior good. <b>Cross elasticity</b> = % change in demand for X ÷ % change in price of Y; positive commonly indicates substitutes and negative complements. Elasticity informs pricing, product mix, tax incidence and forecasting.</p>
+
+<h3>2.4 Supply and market equilibrium</h3>
+<p><b>Supply</b> is the quantity sellers are willing and able to offer at different prices during a period. Supply can shift with input prices, technology, taxes/subsidies, expectations, number of sellers, weather and capacity. A change in own price generally causes movement along the supply curve; other factors shift it.</p>
+<p>Market equilibrium occurs where quantity demanded equals quantity supplied. A shortage puts upward pressure on price and a surplus downward pressure, other things equal. Real markets may adjust slowly or be affected by contracts, regulation and market power.</p>
+<div class="worked"><h3>Numerical 3 · Find market equilibrium and a shortage</h3>
+<p>Demand: Q<sub>d</sub>=120−2P. Supply: Q<sub>s</sub>=20+P.</p>
+<ol><li>At equilibrium, 120−2P=20+P.</li><li>100=3P, so <b>P*=100/3≈₹33.33</b>.</li><li>Q*=20+33.33≈<b>53.33 units</b> (or exactly 160/3).</li><li>At P=₹30, Q<sub>d</sub>=60 and Q<sub>s</sub>=50, giving a <b>shortage of 10 units</b>.</li></ol>
+<p>Equilibrium is the price at which the two planned quantities match in this model.</p></div>
+
+<h3>2.5 Demand and supply elasticity numericals</h3>
+<div class="worked"><h3>Numerical 4 · Arc price elasticity and total revenue</h3>
+<p>Price rises from ₹10 to ₹12 and quantity demanded falls from 100 to 80 units. Use the midpoint method.</p>
+<ol><li>Percentage quantity change = (80−100)/[(100+80)/2] = −20/90 = −22.22%.</li><li>Percentage price change = (12−10)/[(10+12)/2] = 2/11 = 18.18%.</li><li>E<sub>d</sub> = −22.22%/18.18% ≈ <b>−1.22</b>; absolute elasticity ≈1.22, so demand is elastic on this arc.</li><li>Initial revenue =10×100=₹1,000; new revenue=12×80=₹960. Revenue falls as expected for elastic demand.</li></ol></div>
+<div class="worked"><h3>Numerical 5 · Point elasticity from a linear demand function</h3>
+<p>Q=120−2P. Find point elasticity at P=₹30.</p>
+<ol><li>Quantity: Q=120−2(30)=<b>60</b>.</li><li>Slope dQ/dP=−2.</li><li>E<sub>d</sub>=(−2)(30/60)=<b>−1</b>, unit elastic at this point.</li></ol>
+<p>For a straight-line demand curve, elasticity changes along the curve even though its slope is constant.</p></div>
+<div class="worked"><h3>Numerical 6 · Income and cross elasticity</h3>
+<p><b>Income:</b> income rises from ₹100,000 to ₹110,000; quantity of a good rises from 20 to 24. Using base-period percentage changes, income elasticity=(20%)/(10%)=<b>+2</b>, suggesting a normal good with income-elastic demand in this range.</p>
+<p><b>Cross-price:</b> price of good Y rises from ₹20 to ₹22 (+10%); demand for X rises from 100 to 105 (+5%). Cross elasticity=5%/10%=<b>+0.5</b>, consistent with X and Y being substitutes.</p>
+<p>These use initial-value percentages for simplicity; if a question specifies the midpoint convention, use that consistently instead.</p></div>
+<div class="worked"><h3>Numerical 7 · Elasticity of supply</h3>
+<p>Supply is Q<sub>s</sub>=20+P. At the equilibrium price P=100/3 from Numerical 3, find point elasticity.</p>
+<ol><li>Q<sub>s</sub>=20+100/3=160/3≈53.33.</li><li>dQ<sub>s</sub>/dP=1.</li><li>E<sub>s</sub>=1×(P/Q)=(100/3)/(160/3)=<b>0.625</b>.</li></ol>
+<p>Supply is inelastic at this point. Supply elasticity generally depends on time, spare capacity, input availability and ability to change output.</p></div>
+</section>
+
+<section id="u3">
+<h2>Unit 3 · Production function and cost analysis</h2>
+<h3>3.1 Production function and managerial use</h3>
+<p>A <b>production function</b> describes the maximum output obtainable from specified inputs, technology and time: Q=f(L,K,materials,technology,…). It helps managers assess input combinations, capacity, productivity and the effect of technology. It is not a promise that every organisation will achieve the frontier.</p>
+<p><b>Short run:</b> at least one input is fixed. <b>Long run:</b> all inputs can be varied. The law of variable proportions describes how output changes as a variable input is added to fixed inputs, assuming technology is unchanged.</p>
+<table><tr><th>Measure</th><th>Formula</th><th>Meaning</th></tr><tr><td>Total product (TP)</td><td>Q</td><td>Total output.</td></tr><tr><td>Average product (AP)</td><td>Q/L</td><td>Output per unit of variable input.</td></tr><tr><td>Marginal product (MP)</td><td>ΔQ/ΔL (or ∂Q/∂L)</td><td>Extra output from an additional input unit.</td></tr></table>
+
+<h3>3.2 Cobb-Douglas production function</h3>
+<p>A common form is Q=AL<sup>α</sup>K<sup>β</sup>. If α+β=1 it has constant returns to scale; greater than 1 indicates increasing returns; less than 1 decreasing returns under the model. The output elasticities are α for labour and β for capital, holding the other input fixed.</p>
+<div class="worked"><h3>Numerical 8 · Output, marginal products and returns to scale</h3>
+<p>Q=2L<sup>0.5</sup>K<sup>0.5</sup>. At L=16 and K=9:</p>
+<ol><li>Q=2√16√9=2×4×3=<b>24 units</b>.</li><li>MPL=∂Q/∂L=√(K/L)=√(9/16)=<b>0.75 unit per labour unit</b>.</li><li>MPK=∂Q/∂K=√(L/K)=√(16/9)=<b>1.333 units per capital unit</b> (approx.).</li><li>α+β=0.5+0.5=1: constant returns to scale. Doubling both inputs doubles output from 24 to <b>48</b>.</li></ol></div>
+
+<h3>3.3 Law of variable proportions</h3>
+<p>With one variable input and other inputs fixed, marginal product may first rise due to specialisation, then diminish as fixed capacity becomes crowded, and can eventually become negative. The rational operating region is usually where marginal product is positive; managers compare the value of marginal product with the input's cost.</p>
+<div class="worked"><h3>Numerical 9 · Total, average and marginal product</h3>
+<p>Output as labour changes:</p>
+<table><tr><th>Labour L</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td>Total product Q</td><td>0</td><td>10</td><td>24</td><td>36</td><td>44</td><td>48</td><td>49</td><td>47</td></tr><tr><td>Average product Q/L</td><td>—</td><td>10</td><td>12</td><td>12</td><td>11</td><td>9.6</td><td>8.17</td><td>6.71</td></tr><tr><td>Marginal product ΔQ</td><td>—</td><td>10</td><td>14</td><td>12</td><td>8</td><td>4</td><td>1</td><td>−2</td></tr></table>
+<p>MP rises from 10 to 14, then diminishes; at L=7 it is negative and TP falls. AP is at its maximum where MP crosses AP (here AP=12 at L=2–3; the discrete table is approximate).</p></div>
+
+<h3>3.4 Cost concepts and curves</h3>
+<table><tr><th>Cost</th><th>Meaning</th><th>Formula</th></tr>
+<tr><td>Total fixed cost (TFC)</td><td>Does not vary with output in the short run.</td><td>Fixed over the relevant range.</td></tr>
+<tr><td>Total variable cost (TVC)</td><td>Changes with output.</td><td>Depends on production.</td></tr>
+<tr><td>Total cost (TC)</td><td>All relevant fixed and variable costs.</td><td>TC=TFC+TVC.</td></tr>
+<tr><td>Average cost (AC)</td><td>Cost per unit.</td><td>AC=TC/Q; AFC=TFC/Q; AVC=TVC/Q.</td></tr>
+<tr><td>Marginal cost (MC)</td><td>Extra cost of producing one more unit.</td><td>MC=ΔTC/ΔQ (or dTC/dQ).</td></tr></table>
+<p>In the conventional U-shaped curves, MC intersects AVC and AC at their minimum points. In the long run, the long-run average cost curve reflects the least cost of producing each output when all inputs can vary. Its falling portion may show economies of scale; its rising portion may show diseconomies of scale.</p>
+<div class="worked"><h3>Numerical 10 · Calculate short-run costs</h3>
+<p>TC=100+20Q+2Q², where fixed cost is 100. Find costs at Q=5 and marginal cost at Q=5 using the derivative.</p>
+<ol><li>TFC=100.</li><li>TVC=20(5)+2(5²)=100+50=<b>150</b>.</li><li>TC=100+150=<b>250</b>.</li><li>AFC=100/5=<b>20</b>; AVC=150/5=<b>30</b>; AC=250/5=<b>50</b>.</li><li>MC=dTC/dQ=20+4Q; at Q=5, MC=<b>40</b>.</li></ol>
+<p>The derivative is a continuous marginal-cost measure; a discrete one-unit change from Q=5 to Q=6 would be ΔTC=42.</p></div>
+
+<h3>3.5 Economies, diseconomies and empirical estimates</h3>
+<p><b>Internal economies</b> may arise from specialisation, bulk purchasing, technical efficiencies, finance or marketing. <b>Diseconomies</b> can arise from coordination difficulty, bureaucracy or communication costs as scale expands. External economies come from growth of an industry or location (for example, a deeper supplier or skills pool).</p>
+<p>Empirical production and cost estimates use observed data and statistical methods. Managers should distinguish correlation from causation, account for changing input quality and technology, inspect data coverage, and test whether estimated relationships remain useful out of sample.</p>
+</section>
+
+<section id="u4">
+<h2>Unit 4 · Organisation of the firm and pricing</h2>
+<h3>4.1 Revenue, cost and the firm's output choice</h3>
+<p>Total revenue TR=P×Q; average revenue AR=TR/Q; marginal revenue MR=ΔTR/ΔQ. A profit-maximising firm chooses output where MR=MC, provided the second-order condition and shutdown/feasibility considerations are satisfied. Market structure determines the firm's demand curve and how MR relates to price.</p>
+<table><tr><th>Market structure</th><th>Firms / product</th><th>Price influence and entry</th></tr>
+<tr><td>Perfect competition</td><td>Many firms, homogeneous product.</td><td>Individual firm is a price taker; entry/exit is relatively open in the model.</td></tr>
+<tr><td>Monopoly</td><td>One seller with no close substitute and significant barriers.</td><td>Price maker subject to market demand and regulation; firm faces downward-sloping demand.</td></tr>
+<tr><td>Monopolistic competition</td><td>Many firms with differentiated products.</td><td>Some price discretion; branding and non-price competition matter.</td></tr>
+<tr><td>Oligopoly / duopoly</td><td>Few interdependent firms; duopoly has two.</td><td>Each firm's decision affects rivals; strategic response matters.</td></tr></table>
+
+<h3>4.2 Pricing under perfect competition and monopoly</h3>
+<p>For a competitive firm, market price equals AR and MR; the short-run output rule is P=MC on the relevant rising portion of MC, with a shutdown decision based on variable cost. A monopolist faces market demand, so MR lies below price for a downward-sloping linear demand curve. It selects Q where MR=MC, then reads the price from demand; it does not set P=MC in the standard monopoly solution.</p>
+<div class="worked"><h3>Numerical 11 · Competitive firm's output and profit</h3>
+<p>A price-taking firm faces P=₹50. Its total cost is TC=100+10q+q², so MC=10+2q. Find its short-run output and profit, assuming it operates.</p>
+<ol><li>Set P=MC: 50=10+2q → q=<b>20 units</b>.</li><li>TR=50×20=<b>₹1,000</b>.</li><li>TC=100+10(20)+20²=100+200+400=<b>₹700</b>.</li><li>Profit=TR−TC=<b>₹300</b>.</li></ol>
+<p>This illustrates the output condition. A real decision also checks whether price covers average variable cost and whether the time horizon is short or long run.</p></div>
+<div class="worked"><h3>Numerical 12 · Monopoly output and price</h3>
+<p>Inverse demand is P=100−Q and marginal cost is constant at ₹20, with no fixed cost. Find the profit-maximising price and quantity.</p>
+<ol><li>TR=PQ=(100−Q)Q=100Q−Q².</li><li>MR=dTR/dQ=100−2Q.</li><li>Set MR=MC: 100−2Q=20 → <b>Q=40</b>.</li><li>Price from demand: P=100−40=<b>₹60</b>.</li><li>TR=60×40=₹2,400; TC=20×40=₹800; profit=<b>₹1,600</b>.</li></ol>
+<p>The firm chooses quantity using MR=MC and then charges the corresponding demand-curve price.</p></div>
+
+<h3>4.3 Monopolistic competition and pricing strategies</h3>
+<p>Product differentiation gives a firm some discretion, but close substitutes constrain pricing. In the long-run textbook model, entry can erode economic profit. Firms also compete through service, quality, convenience and promotion.</p>
+<table><tr><th>Pricing policy / strategy</th><th>Use and caution</th></tr>
+<tr><td>Cost-plus</td><td>Add a markup to measured cost; simple but may ignore demand, competition and willingness to pay.</td></tr>
+<tr><td>Penetration pricing</td><td>Low initial price to build adoption/scale; requires a sustainable cost path and capacity.</td></tr>
+<tr><td>Price skimming</td><td>High initial price for a differentiated launch; may be limited by substitutes, reputation or access goals.</td></tr>
+<tr><td>Value-based pricing</td><td>Set price with reference to customer-perceived value and alternatives; requires evidence.</td></tr>
+<tr><td>Price discrimination</td><td>Different prices for identifiable segments/units where lawful and feasible; requires market separation and limits arbitrage.</td></tr>
+<tr><td>Competitive pricing</td><td>Use rivals' prices as a reference, while accounting for cost and differentiation.</td></tr></table>
+
+<h3>4.4 Oligopoly: collusive and non-collusive behaviour</h3>
+<p>In oligopoly, a firm's best choice depends on expected rival reactions. <b>Collusion</b> coordinates price or output to raise joint profit; it may be explicit or tacit and can be unlawful under competition rules. <b>Non-collusive models</b> analyse strategic rivalry, such as Cournot quantity competition or Bertrand price competition. Outcomes depend on assumptions about products, timing, information and capacity.</p>
+<div class="worked"><h3>Numerical 13 · Cournot duopoly compared with collusion</h3>
+<p>Inverse market demand P=120−Q, where Q=q₁+q₂. Each firm has constant MC=₹20 and no fixed cost.</p>
+<ol><li>Firm 1 profit=(120−q₁−q₂−20)q₁=(100−q₁−q₂)q₁. Its best response is q₁=(100−q₂)/2; similarly q₂=(100−q₁)/2.</li><li>In a symmetric Cournot outcome q₁=q₂=q: q=(100−q)/2 → 3q=100 → each produces <b>33.33</b>.</li><li>Total output Q=66.67; price P=120−66.67=<b>₹53.33</b>. Each firm's profit is approximately (53.33−20)×33.33=<b>₹1,111</b>.</li><li>If they collude as one monopolist, MR=120−2Q. Set MR=MC: 120−2Q=20 → total Q=50; P=₹70.</li><li>If collusive output is split equally, each makes 25 and earns (70−20)×25=<b>₹1,250</b>.</li></ol>
+<p>Collusion yields higher joint profit in this model, but requires coordination and may be unstable or prohibited by competition law. Cournot is a model prediction, not a universal market outcome.</p></div>
+
+<h3>4.5 Managerial theories of the firm</h3>
+<table><tr><th>Theory</th><th>Objective / central idea</th><th>Constraint or implication</th></tr>
+<tr><td>Baumol</td><td>Managers may seek sales-revenue maximisation rather than maximum profit.</td><td>Usually subject to a minimum acceptable profit for owners/finance.</td></tr>
+<tr><td>Marris</td><td>Managers pursue balanced growth of the firm and managerial teams.</td><td>Growth is constrained by finance, managerial capacity and security.</td></tr>
+<tr><td>O. Williamson</td><td>Managers may maximise utility from staff, discretionary spending and other preferences.</td><td>Subject to minimum profit and monitoring by owners/markets.</td></tr></table>
+<p>These theories relax the assumption that all firms have one simple profit-maximising objective. They help explain real managerial incentives but need evidence about the organisation being studied.</p>
+</section>
+
+<section id="u5">
+<h2>Unit 5 · Introduction to macroeconomics</h2>
+<h3>5.1 Macroeconomic environment</h3>
+<p>Macroeconomics studies aggregate output and income, employment, the general price level, interest rates, public finance, money and external trade. These conditions affect business demand, input costs, financing, investment and uncertainty.</p>
+<table><tr><th>Indicator</th><th>Possible business channel</th></tr>
+<tr><td>Real GDP / growth</td><td>Signals broad activity and demand conditions.</td></tr>
+<tr><td>Inflation</td><td>Affects input costs, wages, purchasing power and pricing decisions.</td></tr>
+<tr><td>Interest rates and credit</td><td>Influence borrowing cost, investment and interest-sensitive purchases.</td></tr>
+<tr><td>Employment and wages</td><td>Affect household income, labour availability and business costs.</td></tr>
+<tr><td>Exchange rate and external demand</td><td>Change import costs, export competitiveness and foreign-currency exposure.</td></tr>
+<tr><td>Taxes, public spending and regulation</td><td>Influence disposable income, demand, compliance and sector opportunities.</td></tr></table>
+
+<h3>5.2 Monetary policy: uses and transmission</h3>
+<p><b>Monetary policy</b> is conducted by a country's central bank to influence monetary and financial conditions, commonly with price stability and broader macroeconomic objectives under its mandate. Policy rates, liquidity operations and communication can affect market rates, credit, expectations, exchange rates and aggregate demand. Transmission is gradual and not perfectly predictable.</p>
+<p>For business managers, monitor the cost and availability of credit, working-capital needs, customer finance, asset valuations and exchange-rate exposure. The policy response depends on the state of the economy; a rate change does not mechanically produce one immediate outcome.</p>
+
+<h3>5.3 Fiscal policy: uses and applications</h3>
+<p><b>Fiscal policy</b> uses public spending, taxation and borrowing to influence aggregate demand, public services, distribution and long-term productive capacity. Expansionary policy may support demand in a downturn; contractionary measures may moderate excess demand or borrowing needs. Effects depend on timing, financing, capacity, confidence and monetary conditions.</p>
+<div class="worked"><h3>Numerical 14 · A simplified government-spending multiplier</h3>
+<p>Assume a closed economy with no taxes or imports and a marginal propensity to consume (MPC) of 0.80. Government spending increases by ₹100 million. Estimate the simple Keynesian multiplier effect.</p>
+<ol><li>Multiplier k=1/(1−MPC)=1/(1−0.80)=<b>5</b>.</li><li>Estimated change in income ΔY=k×ΔG=5×₹100 million=<b>₹500 million</b>.</li></ol>
+<p>This is a simplified model. Actual effects are smaller or different when taxes, imports, capacity limits, monetary responses, expectations and timing are included.</p></div>
+
+<h3>5.4 Changes in macroeconomic conditions</h3>
+<p>Business plans should consider changing inflation, interest rates, public budgets, employment, exchange rates, technology, global supply and consumer confidence. Use scenarios rather than a single forecast: identify exposures, estimate sensitivities, prepare options and update decisions as evidence changes.</p>
+<div class="worked"><h3>Numerical 15 · Approximate and exact real interest rate</h3>
+<p>A loan rate is 8% nominal and expected inflation is 5%. Estimate the real rate.</p>
+<ol><li>Approximation: real rate ≈ nominal rate − expected inflation = 8%−5%=<b>3%</b>.</li><li>Exact Fisher calculation: (1+0.08)/(1+0.05)−1 = 1.08/1.05−1 ≈ <b>2.86%</b>.</li></ol>
+<p>The approximate rule is convenient for small rates; the exact relationship is more precise. The realised real rate depends on actual, not expected, inflation.</p></div>
+</section>
+
+<section id="numericals">
+<h2>Numerical practice set</h2>
+<p>Try these without looking at the worked solutions first. Show each step and state whether you use point, arc or base-period percentage changes.</p>
+<ol>
+<li>For Q<sub>d</sub>=200−4P and Q<sub>s</sub>=20+2P, calculate equilibrium price and quantity.</li>
+<li>Demand for a service falls from 500 to 440 when price rises from ₹40 to ₹46. Calculate midpoint price elasticity and interpret it.</li>
+<li>A production function is Q=3L<sup>0.4</sup>K<sup>0.6</sup>. Determine returns to scale and output when L and K are both doubled.</li>
+<li>Given TC=500+25Q+Q², calculate AC and MC at Q=10.</li>
+<li>Calculate the output and price for a monopolist facing P=150−2Q with MC=30 and no fixed cost.</li>
+<li>A firm has fixed cost ₹2,40,000, price ₹80 and variable cost ₹50 per unit. Find break-even output and target output for ₹90,000 profit.</li>
+<li>With MPC=0.75 and a tax-free closed-economy model, calculate the simple multiplier and the effect of a ₹40 million spending increase.</li>
+</ol>
+</section>
+
+<section id="questions">
+<h2>Exam-style theory questions</h2>
+<p class="small">Original syllabus-based practice prompts, not confirmed past-paper questions.</p>
+<details><summary>1. Explain the nature, scope and significance of managerial economics.</summary><div class="answer"><p>Define its application of economic theory to managerial choices; cover demand, production, cost, pricing, investment and risk; explain marginal and forward-looking analysis; discuss assumptions and limitations.</p></div></details>
+<details><summary>2. Explain the circular flow of income and the production possibility frontier.</summary><div class="answer"><p>Show households and firms, real and money flows, then add government, finance and foreign trade. Define PPF points, efficiency, scarcity, opportunity cost, shifts and increasing opportunity cost.</p></div></details>
+<details><summary>3. Explain demand, its determinants and the distinction between movement and shift.</summary><div class="answer"><p>Define demand, state the law of demand with ceteris paribus, list income, related prices, preferences, expectations and number of buyers. Own-price change moves along; other determinants shift the curve.</p></div></details>
+<details><summary>4. Discuss consumer behaviour using utility and indifference-curve analysis.</summary><div class="answer"><p>Explain utility, marginal utility, diminishing marginal utility, budget constraint, indifference curves and consumer equilibrium MRS=price ratio, with assumptions and behavioural limitations.</p></div></details>
+<details><summary>5. Explain price, income and cross elasticity and their use in managerial decisions.</summary><div class="answer"><p>Give formulas and classifications; distinguish point and arc methods; discuss total-revenue test and applications to pricing, forecasting, product relationships and policy impact.</p></div></details>
+<details><summary>6. Explain production functions, the law of variable proportions and Cobb-Douglas production.</summary><div class="answer"><p>Define inputs and output, TP/AP/MP, short versus long run, stages of variable proportions, output elasticities and returns to scale; state empirical limitations.</p></div></details>
+<details><summary>7. Discuss short-run and long-run costs, economies and diseconomies of scale.</summary><div class="answer"><p>Define fixed, variable, total, average and marginal cost; describe standard curve relationships; explain internal/external economies, diseconomies and managerial uses.</p></div></details>
+<details><summary>8. Compare pricing and output decisions under perfect competition, monopoly and monopolistic competition.</summary><div class="answer"><p>Compare the firm's demand and MR curves, entry barriers, product differentiation and pricing discretion. Apply MR=MC where appropriate and explain how price is determined.</p></div></details>
+<details><summary>9. Explain collusive and non-collusive oligopoly and the Cournot model.</summary><div class="answer"><p>Describe interdependence, strategic reaction, joint-profit incentives, competition-law limits and Cournot quantity choice. State the model assumptions and why real outcomes differ.</p></div></details>
+<details><summary>10. Compare Baumol, Marris and Williamson's managerial theories of the firm.</summary><div class="answer"><p>Explain sales-revenue maximisation with a profit constraint, balanced growth and managerial utility respectively. Relate each to ownership-management separation and monitoring.</p></div></details>
+<details><summary>11. Explain the business effects and transmission channels of monetary policy.</summary><div class="answer"><p>Describe policy rates/liquidity and effects through interest rates, credit, expectations, exchange rates and demand; apply them to financing, working capital and customer spending.</p></div></details>
+<details><summary>12. Discuss fiscal policy objectives and its effects on business.</summary><div class="answer"><p>Explain spending, taxation and borrowing; distinguish expansionary and contractionary directions; discuss demand, infrastructure, distribution and capacity; qualify multiplier estimates.</p></div></details>
+</section>
+
+<section id="quiz">
+<h2>Quick self-check</h2>
+<details><summary>1. What is opportunity cost?</summary><div class="answer">The value of the best alternative forgone when a choice is made.</div></details>
+<details><summary>2. A change in a good's own price causes what on its demand curve?</summary><div class="answer">A movement along the curve, other things equal.</div></details>
+<details><summary>3. If the absolute price elasticity is greater than 1, demand is…?</summary><div class="answer"><b>Elastic.</b> A price rise tends to reduce total revenue over that range.</div></details>
+<details><summary>4. What is the standard consumer-equilibrium condition for an interior two-good choice?</summary><div class="answer">MRS<sub>xy</sub>=P<sub>x</sub>/P<sub>y</sub>, subject to the budget and preference assumptions.</div></details>
+<details><summary>5. What does α+β measure in a Cobb-Douglas production function?</summary><div class="answer">Returns to scale: equal to 1 constant; above 1 increasing; below 1 decreasing.</div></details>
+<details><summary>6. What output condition is used for a profit-maximising firm?</summary><div class="answer">MR=MC, subject to feasibility, second-order and shutdown considerations.</div></details>
+<details><summary>7. Why is a monopolist's MR below price on a linear downward-sloping demand curve?</summary><div class="answer">To sell an extra unit, it must lower price on units that could otherwise have been sold at the higher price.</div></details>
+<details><summary>8. What is the principal feature of oligopoly?</summary><div class="answer">Strategic interdependence: each firm's decision depends on expected rival responses.</div></details>
+<details><summary>9. What is the simple spending multiplier when MPC=0.8 in a closed, tax-free model?</summary><div class="answer">1/(1−0.8)=5. Real-world multipliers depend on leakages and responses.</div></details>
+<details><summary>10. What is the difference between nominal and real interest rates?</summary><div class="answer">Nominal is the stated money rate; real adjusts for inflation, approximately nominal minus inflation.</div></details>
+</section>
+
+<section class="panel">
+<h2>Formula recap</h2>
+<p><b>Equilibrium:</b> Q<sub>d</sub>=Q<sub>s</sub><br>
+<b>Arc price elasticity:</b> (%ΔQ using midpoint)/( %ΔP using midpoint)<br>
+<b>Point elasticity:</b> (dQ/dP)(P/Q)<br>
+<b>Consumer equilibrium:</b> MRS<sub>xy</sub>=P<sub>x</sub>/P<sub>y</sub><br>
+<b>Production:</b> AP=Q/L; MP=ΔQ/ΔL<br>
+<b>Break-even units:</b> Fixed cost/(Price−variable cost per unit)<br>
+<b>Profit-maximising output:</b> MR=MC, subject to operating conditions<br>
+<b>Simple spending multiplier:</b> 1/(1−MPC), only under its simplifying assumptions.<br>
+<b>Approx. real rate:</b> nominal rate−inflation; exact: (1+i)/(1+π)−1</p>
+<p class="small">Use the assumptions stated in the question. Explain the business meaning of a result rather than presenting a number without interpretation.</p>
+</section>
+</div>
+</body>
+</html>
