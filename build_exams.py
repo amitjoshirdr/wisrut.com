@@ -7,8 +7,9 @@ Everything an editor changes lives in content/exams/<exam-id>/:
   questions.csv   the question bank (a status of draft or reviewed on every row)
   notes/*.html    short notes, one file per topic (named in syllabus.csv)
 
-Only questions with status "reviewed" reach the public site. Run
-`python3 build.py --drafts` to preview a build that also includes the drafts.
+All valid questions reach the public site. The status tracks whether a teacher
+has reviewed each question; unreviewed questions are identified to students.
+Run `python3 build.py --drafts` for a noindex preview build.
 """
 import csv
 import hashlib
@@ -69,7 +70,7 @@ def _minutes_text(m):
     return "%d min" % m
 
 
-def load_exams(root, drafts):
+def load_exams(root):
     base = os.path.join(root, "content", "exams")
     exams = []
     if not os.path.isdir(base):
@@ -149,14 +150,13 @@ def load_exams(root, drafts):
                     print("WARNING: %s was skipped: %s" % (tag, problem))
                     continue
                 counts[status] += 1
-                if status == "reviewed" or drafts:
-                    bank.append({
-                        "i": qid, "p": r["paper"], "u": units[(r["paper"], r["unit_code"])],
-                        "t": r.get("topic", ""), "q": r["question"],
-                        "o": [o for o in opts if o],
-                        "a": ANSWER_LETTERS.index(ans), "e": r.get("explanation", ""),
-                        "s": status,
-                    })
+                bank.append({
+                    "i": qid, "p": r["paper"], "u": units[(r["paper"], r["unit_code"])],
+                    "t": r.get("topic", ""), "q": r["question"],
+                    "o": [o for o in opts if o],
+                    "a": ANSWER_LETTERS.index(ans), "e": r.get("explanation", ""),
+                    "s": status,
+                })
         ex["bank"] = bank
         ex["_counts"] = counts
 
@@ -201,7 +201,7 @@ def build(h, drafts):
     """Write /exam-notes/, /tests/ and the data files. Returns the list of public paths."""
     e, write, shell, crumbs, slug, mid = h.e, h.write, h.shell, h.crumbs, h.slug, h.MIDDOT
     urls = []
-    exams = load_exams(h.ROOT, drafts)
+    exams = load_exams(h.ROOT)
 
     # The test engine, versioned like the stylesheet so phones fetch a new copy after a change.
     jspath = os.path.join(h.ROOT, "assets", "test.js")
@@ -354,7 +354,7 @@ def build(h, drafts):
     tb += '<div class="sum"><h2>How the tests work</h2><ul>'
     tb += "<li>Each test has a <strong>test clock</strong> that stops when you pause, and an <strong>overall limit of 5 hours</strong> that keeps running. So a visitor at the door does not cost you exam time, but the test must still finish within the day.</li>"
     tb += "<li>Your progress and results are saved <strong>in this browser only</strong>. Wisrut does not keep them. Use the same browser and do not clear site data until you finish.</li>"
-    tb += "<li>Only questions that a teacher has reviewed are used. These are practice tests, not official papers.</li>"
+    tb += "<li>Questions may still be under teacher review. These are practice tests, not official papers.</li>"
     tb += "</ul></div>"
     tb += '<p class="small">Objective tests only for now. Written (subjective) tests, marked against a rubric, are coming.</p>'
     tb += '<div id="test-history" class="history" hidden></div>'

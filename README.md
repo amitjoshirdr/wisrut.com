@@ -108,8 +108,8 @@ Everything lives in `content/exams/<exam-id>/` and is built by `build_exams.py` 
 | `questions.csv` | The question bank: `id, paper, unit_code, topic, question, a, b, c, d, answer, explanation, difficulty, status`. |
 | `notes/*.html` | One short note per topic, named in `syllabus.csv`. Plain HTML (h2, p, ul, table). |
 
-* `status` in `questions.csv` is `draft` or `reviewed`. **The public site uses only `reviewed` questions.** A test with no reviewed question shows "being reviewed".
-* To try drafts before approving them, run `python3 build.py --drafts` (or set `WISRUT_DRAFTS=1`). That build carries a warning banner and `noindex`; **do not commit or publish it**. Run the normal build again before publishing.
+* `status` in `questions.csv` is `draft` or `reviewed`. All valid questions are used on the public site; students are told when a question is still awaiting review.
+* `python3 build.py --drafts` (or `WISRUT_DRAFTS=1`) makes a `noindex` preview build. **Do not commit or publish it.** Run the normal build again before publishing.
 * Question ids (for example `UGCM-P2-014`) must be unique. `unit_code` must exist in `syllabus.csv` for that paper. The build prints a WARNING and skips any row it cannot use.
-* Tests draw questions at random from the reviewed bank. If the bank has fewer questions than the real paper, the test uses what exists and scales the time (shown on the start screen).
+* Tests draw questions at random from the available question bank, including questions still awaiting review. If the bank has fewer questions than the real paper, the test uses what exists and scales the time (shown on the start screen).
 * Test clock: counts only while the test runs; stops on pause. Overall limit: 5 hours from the start, never stops. Progress and results are kept only in the student's browser (`localStorage`); nothing is sent to Wisrut.

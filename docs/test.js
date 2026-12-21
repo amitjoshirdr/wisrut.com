@@ -198,7 +198,7 @@
     t4.appendChild(el("strong", null, "Your progress stays in this browser only. "));
     t4.appendChild(document.createTextNode("Every answer is saved as you tap it. You can pause or close the page and continue later on this same phone or computer, in the same browser. If you clear site data, use a private window or switch device, a test in progress is lost. Wisrut does not keep your answers or results."));
     ul.appendChild(t4);
-    ul.appendChild(el("li", null, "Questions are drawn at random from teacher-reviewed practice questions. This is a practice test, not an official paper."));
+    ul.appendChild(el("li", null, "Questions may still be under teacher review. This is a practice test, not an official paper."));
     app.appendChild(ul);
     if (cfg.preview) app.appendChild(el("p", "notice warn", "Preview build: this test may include draft questions."));
     if (!store()) app.appendChild(el("p", "notice warn", "Your browser is blocking saved data. You can still take the test, but you cannot pause and come back after closing the page."));
@@ -613,7 +613,7 @@
         var res = state === "ok" ? "Right: +" + num(q.m) + " marks." : (state === "wrong" ? "Wrong: " + (st.neg ? "\u2212" + num(q.m * st.neg) + " marks." : "no marks lost.") : "Not attempted: no marks.");
         item.appendChild(el("p", "small", res));
         if (q.e) item.appendChild(el("p", "t-exp", "Explanation: " + q.e));
-        if (q.s === "draft") item.appendChild(el("p", "small", "Draft question (preview only)."));
+        if (q.s === "draft") item.appendChild(el("p", "small", "This question is awaiting teacher review."));
         list.appendChild(item);
       });
       if (!shown) list.appendChild(el("p", null, current === "ok" ? "No right answers to show." : "Nothing to review here. Well done."));
