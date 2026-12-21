@@ -38,13 +38,37 @@
             "slug": "financial-statements",
             "file": "class-11/accountancy/notes/financial-statements.html"
           }
+        ],
+        "12": [
+          {
+            "unit": "Accounting for Partnership Firms",
+            "slug": "partnership-firms",
+            "file": "class-12/accountancy/notes/partnership-firms.html"
+          },
+          {
+            "unit": "Accounting for Companies",
+            "slug": "accounting-companies",
+            "file": "class-12/accountancy/notes/accounting-companies.html"
+          },
+          {
+            "unit": "Analysis of Financial Statements",
+            "slug": "financial-statement-analysis",
+            "file": "class-12/accountancy/notes/financial-statement-analysis.html"
+          },
+          {
+            "unit": "Cash Flow Statement",
+            "slug": "cash-flow-statement",
+            "file": "class-12/accountancy/notes/cash-flow-statement.html"
+          }
         ]
       },
       "test_urls": {
-        "11": "/tests/cbse-class-11-accountancy/concept-check/"
+        "11": "/tests/cbse-class-11-accountancy/concept-check/",
+        "12": "/tests/cbse-class-12-accountancy/concept-check/"
       },
       "test_attempts": {
-        "11": 20
+        "11": 20,
+        "12": 20
       }
     },
     {
