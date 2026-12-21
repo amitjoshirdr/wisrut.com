@@ -78,6 +78,66 @@
           "Marketing",
           "Consumer Protection"
         ]
+      },
+      "lesson_pages": {
+        "11": [
+          {
+            "unit": "Evolution and Fundamentals of Business",
+            "slug": "evolution-fundamentals",
+            "file": "class-11/business-studies/notes/evolution-fundamentals.html"
+          },
+          {
+            "unit": "Forms of Business Organisations",
+            "slug": "business-organisations",
+            "file": "class-11/business-studies/notes/business-organisations.html"
+          },
+          {
+            "unit": "Public, Private and Global Enterprises",
+            "slug": "public-private-global",
+            "file": "class-11/business-studies/notes/public-private-global.html"
+          },
+          {
+            "unit": "Business Services",
+            "slug": "business-services",
+            "file": "class-11/business-studies/notes/business-services.html"
+          },
+          {
+            "unit": "Emerging Modes of Business",
+            "slug": "emerging-modes",
+            "file": "class-11/business-studies/notes/emerging-modes.html"
+          },
+          {
+            "unit": "Social Responsibility of Business and Business Ethics",
+            "slug": "social-responsibility-ethics",
+            "file": "class-11/business-studies/notes/social-responsibility-ethics.html"
+          },
+          {
+            "unit": "Sources of Business Finance",
+            "slug": "business-finance",
+            "file": "class-11/business-studies/notes/business-finance.html"
+          },
+          {
+            "unit": "Small Business and Enterprises",
+            "slug": "small-business",
+            "file": "class-11/business-studies/notes/small-business.html"
+          },
+          {
+            "unit": "Internal Trade",
+            "slug": "internal-trade",
+            "file": "class-11/business-studies/notes/internal-trade.html"
+          },
+          {
+            "unit": "International Trade",
+            "slug": "international-trade",
+            "file": "class-11/business-studies/notes/international-trade.html"
+          }
+        ]
+      },
+      "test_urls": {
+        "11": "/tests/cbse-class-11-business-studies/concept-check/"
+      },
+      "test_attempts": {
+        "11": 20
       }
     },
     {
