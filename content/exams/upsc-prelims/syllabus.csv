@@ -1,24 +1,27 @@
 ﻿paper,unit_code,unit,topic,note,note_status
 P1,U1,Current events of national and international importance,Recent events in the news (use the Current affairs page),,
-P1,U2,History of India and the Indian national movement,Ancient and medieval India,,
-P1,U2,History of India and the Indian national movement,Modern India and the freedom struggle,,
-P1,U2,History of India and the Indian national movement,Art and culture,,
-P1,U3,Indian and world geography,Physical geography,,
-P1,U3,Indian and world geography,"Geography of India: rivers, climate, soils and resources",,
-P1,U3,Indian and world geography,Economic and human geography,,
-P1,U4,Indian polity and governance,Constitution and Fundamental Rights,gs-fundamental-rights.html,draft
-P1,U4,Indian polity and governance,Union and State governments,,
-P1,U4,Indian polity and governance,Panchayati Raj and public policy,,
-P1,U4,Indian polity and governance,Rights issues,,
-P1,U5,Economic and social development,Basic economic concepts and planning,,
-P1,U5,Economic and social development,"Banking, money and inflation",,
-P1,U5,Economic and social development,"Budget, taxes and external sector",,
-P1,U5,Economic and social development,"Sustainable development, poverty and inclusion",,
-P1,U6,"Environment, ecology, biodiversity and climate change",Ecology and ecosystems,,
-P1,U6,"Environment, ecology, biodiversity and climate change",Biodiversity and conservation,,
-P1,U6,"Environment, ecology, biodiversity and climate change",Climate change and international agreements,,
-P1,U7,General science,"Physics, chemistry and biology in daily life",,
-P1,U7,General science,Science and technology developments,,
+P1,U2,History of India and the Indian national movement,Ancient India,gs-history-ancient.html,draft
+P1,U2,History of India and the Indian national movement,Medieval India,gs-history-medieval.html,draft
+P1,U2,History of India and the Indian national movement,Modern India and the freedom struggle,gs-history-modern.html,draft
+P1,U2,History of India and the Indian national movement,Art and culture,gs-art-culture.html,draft
+P1,U3,Indian and world geography,Physical geography,gs-geo-physical.html,draft
+P1,U3,Indian and world geography,"Geography of India: relief, rivers, climate and soils",gs-geo-india.html,draft
+P1,U3,Indian and world geography,Economic and human geography,gs-geo-economic.html,draft
+P1,U4,Indian polity and governance,"Making of the Constitution, the Preamble and key features",gs-polity-constitution.html,draft
+P1,U4,Indian polity and governance,"Fundamental Rights, Directive Principles and Fundamental Duties",gs-polity-rights.html,draft
+P1,U4,Indian polity and governance,"The Union government: President, Parliament and Judiciary",gs-polity-union.html,draft
+P1,U4,Indian polity and governance,"States, Panchayati Raj and local government",gs-polity-state-local.html,draft
+P1,U4,Indian polity and governance,Constitutional and statutory bodies,gs-polity-bodies.html,draft
+P1,U5,Economic and social development,Basic economic concepts and planning,gs-econ-basics.html,draft
+P1,U5,Economic and social development,"Money, banking and inflation",gs-econ-money.html,draft
+P1,U5,Economic and social development,"Budget, taxes and the external sector",gs-econ-budget.html,draft
+P1,U5,Economic and social development,"Poverty, inclusion and sustainable development",gs-econ-poverty.html,draft
+P1,U6,"Environment, ecology, biodiversity and climate change",Ecology and ecosystems,gs-env-ecology.html,draft
+P1,U6,"Environment, ecology, biodiversity and climate change",Biodiversity and conservation,gs-env-biodiversity.html,draft
+P1,U6,"Environment, ecology, biodiversity and climate change",Climate change and international agreements,gs-env-climate.html,draft
+P1,U7,General science,Physics and chemistry in daily life,gs-sci-physchem.html,draft
+P1,U7,General science,Biology and health,gs-sci-biology.html,draft
+P1,U7,General science,Science and technology developments,gs-sci-tech.html,draft
 P2,U1,Comprehension,Passage-based questions,,
 P2,U2,Interpersonal skills including communication,Communication and interpersonal skills,,
 P2,U3,Logical reasoning and analytical ability,"Syllogisms, statements and conclusions, series, arrangements",,
