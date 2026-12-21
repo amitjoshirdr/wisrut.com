@@ -563,13 +563,101 @@
             "slug": "oscillations-waves",
             "file": "class-11/physics/notes/oscillations-waves.html"
           }
+        ],
+        "12": [
+          {
+            "unit": "Electrostatics",
+            "title": "Electric Charges and Fields",
+            "slug": "electric-charges-fields",
+            "file": "class-12/physics/notes/electric-charges-fields.html"
+          },
+          {
+            "unit": "Electrostatics",
+            "title": "Electrostatic Potential and Capacitance",
+            "slug": "electrostatic-potential-capacitance",
+            "file": "class-12/physics/notes/electrostatic-potential-capacitance.html"
+          },
+          {
+            "unit": "Current Electricity",
+            "title": "Current Electricity",
+            "slug": "current-electricity",
+            "file": "class-12/physics/notes/current-electricity.html"
+          },
+          {
+            "unit": "Magnetic Effects of Current and Magnetism",
+            "title": "Moving Charges and Magnetism",
+            "slug": "moving-charges-magnetism",
+            "file": "class-12/physics/notes/moving-charges-magnetism.html"
+          },
+          {
+            "unit": "Magnetic Effects of Current and Magnetism",
+            "title": "Magnetism and Matter",
+            "slug": "magnetism-matter",
+            "file": "class-12/physics/notes/magnetism-matter.html"
+          },
+          {
+            "unit": "Electromagnetic Induction and Alternating Currents",
+            "title": "Electromagnetic Induction",
+            "slug": "electromagnetic-induction",
+            "file": "class-12/physics/notes/electromagnetic-induction.html"
+          },
+          {
+            "unit": "Electromagnetic Induction and Alternating Currents",
+            "title": "Alternating Current",
+            "slug": "alternating-current",
+            "file": "class-12/physics/notes/alternating-current.html"
+          },
+          {
+            "unit": "Electromagnetic Waves",
+            "title": "Electromagnetic Waves",
+            "slug": "electromagnetic-waves",
+            "file": "class-12/physics/notes/electromagnetic-waves.html"
+          },
+          {
+            "unit": "Optics",
+            "title": "Ray Optics and Optical Instruments",
+            "slug": "ray-optics",
+            "file": "class-12/physics/notes/ray-optics.html"
+          },
+          {
+            "unit": "Optics",
+            "title": "Wave Optics",
+            "slug": "wave-optics",
+            "file": "class-12/physics/notes/wave-optics.html"
+          },
+          {
+            "unit": "Dual Nature of Radiation and Matter",
+            "title": "Dual Nature of Radiation and Matter",
+            "slug": "dual-nature",
+            "file": "class-12/physics/notes/dual-nature.html"
+          },
+          {
+            "unit": "Atoms and Nuclei",
+            "title": "Atoms",
+            "slug": "atoms",
+            "file": "class-12/physics/notes/atoms.html"
+          },
+          {
+            "unit": "Atoms and Nuclei",
+            "title": "Nuclei",
+            "slug": "nuclei",
+            "file": "class-12/physics/notes/nuclei.html"
+          },
+          {
+            "unit": "Electronic Devices",
+            "title": "Semiconductor Electronics",
+            "slug": "semiconductor-electronics",
+            "file": "class-12/physics/notes/semiconductor-electronics.html"
+          }
         ]
       },
       "test_urls": {
-        "11": "/tests/cbse-class-11-physics/concept-check/"
+        "11": "/tests/cbse-class-11-physics/concept-check/",
+        "12": "/tests/cbse-class-12-physics/concept-check/"
       },
       "test_attempts": {
-        "11": 20
+        "11": 20,
+        "12": 20
       }
     },
     {
