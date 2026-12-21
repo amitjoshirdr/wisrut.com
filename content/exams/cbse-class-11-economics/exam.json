@@ -1,0 +1,36 @@
+{
+  "name": "CBSE Class 11 Economics",
+  "category": "School practice",
+  "order": 6,
+  "about": "A concept-check quiz covering the Class 11 Economics syllabus.",
+  "pattern_note": "This is a practice quiz, not an official CBSE examination.",
+  "syllabus_note": "The bank covers the seven Class 11 units. Questions are selected randomly for each attempt.",
+  "show_exam_notes": false,
+  "official_links": [
+    {
+      "label": "CBSE Class 11-12 Economics curriculum (2026-27)",
+      "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf"
+    }
+  ],
+  "papers": {
+    "P1": "Class 11 Economics"
+  },
+  "tests": [
+    {
+      "id": "concept-check",
+      "name": "Class 11 Economics concept check",
+      "official": false,
+      "minutes": 30,
+      "reference_questions": 20,
+      "reference_marks": 20,
+      "negative": "0",
+      "sections": [
+        {
+          "paper": "P1",
+          "questions": 20,
+          "marks": 1
+        }
+      ]
+    }
+  ]
+}

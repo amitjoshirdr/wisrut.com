@@ -164,6 +164,51 @@
           "Current Challenges Facing the Indian Economy",
           "Development Experience of India: A Comparison with Neighbours"
         ]
+      },
+      "lesson_pages": {
+        "11": [
+          {
+            "unit": "Introduction to Economics",
+            "slug": "introduction-economics",
+            "file": "class-11/economics/notes/introduction-economics.html"
+          },
+          {
+            "unit": "Collection, Organisation and Presentation of Data",
+            "slug": "collection-organisation-presentation",
+            "file": "class-11/economics/notes/collection-organisation-presentation.html"
+          },
+          {
+            "unit": "Statistical Tools and Interpretation",
+            "slug": "statistical-tools",
+            "file": "class-11/economics/notes/statistical-tools.html"
+          },
+          {
+            "unit": "Introduction to Microeconomics",
+            "slug": "introduction-microeconomics",
+            "file": "class-11/economics/notes/introduction-microeconomics.html"
+          },
+          {
+            "unit": "Consumer's Equilibrium and Demand",
+            "slug": "consumer-equilibrium-demand",
+            "file": "class-11/economics/notes/consumer-equilibrium-demand.html"
+          },
+          {
+            "unit": "Producer Behaviour and Supply",
+            "slug": "producer-behaviour-supply",
+            "file": "class-11/economics/notes/producer-behaviour-supply.html"
+          },
+          {
+            "unit": "Perfect Competition: Price Determination and Simple Applications",
+            "slug": "perfect-competition-price",
+            "file": "class-11/economics/notes/perfect-competition-price.html"
+          }
+        ]
+      },
+      "test_urls": {
+        "11": "/tests/cbse-class-11-economics/concept-check/"
+      },
+      "test_attempts": {
+        "11": 20
       }
     },
     {
@@ -186,6 +231,41 @@
           "Linear Programming",
           "Probability"
         ]
+      },
+      "lesson_pages": {
+        "11": [
+          {
+            "unit": "Sets and Functions",
+            "slug": "sets-functions",
+            "file": "class-11/mathematics/notes/sets-functions.html"
+          },
+          {
+            "unit": "Algebra",
+            "slug": "algebra",
+            "file": "class-11/mathematics/notes/algebra.html"
+          },
+          {
+            "unit": "Coordinate Geometry",
+            "slug": "coordinate-geometry",
+            "file": "class-11/mathematics/notes/coordinate-geometry.html"
+          },
+          {
+            "unit": "Calculus",
+            "slug": "calculus",
+            "file": "class-11/mathematics/notes/calculus.html"
+          },
+          {
+            "unit": "Statistics and Probability",
+            "slug": "statistics-probability",
+            "file": "class-11/mathematics/notes/statistics-probability.html"
+          }
+        ]
+      },
+      "test_urls": {
+        "11": "/tests/cbse-class-11-mathematics/concept-check/"
+      },
+      "test_attempts": {
+        "11": 20
       }
     },
     {
@@ -216,6 +296,66 @@
           "Atoms and Nuclei",
           "Electronic Devices"
         ]
+      },
+      "lesson_pages": {
+        "11": [
+          {
+            "unit": "Physical World and Measurement",
+            "slug": "physical-world-measurement",
+            "file": "class-11/physics/notes/physical-world-measurement.html"
+          },
+          {
+            "unit": "Kinematics",
+            "slug": "kinematics",
+            "file": "class-11/physics/notes/kinematics.html"
+          },
+          {
+            "unit": "Laws of Motion",
+            "slug": "laws-of-motion",
+            "file": "class-11/physics/notes/laws-of-motion.html"
+          },
+          {
+            "unit": "Work, Energy and Power",
+            "slug": "work-energy-power",
+            "file": "class-11/physics/notes/work-energy-power.html"
+          },
+          {
+            "unit": "Motion of System of Particles and Rigid Body",
+            "slug": "system-particles-rigid-body",
+            "file": "class-11/physics/notes/system-particles-rigid-body.html"
+          },
+          {
+            "unit": "Gravitation",
+            "slug": "gravitation",
+            "file": "class-11/physics/notes/gravitation.html"
+          },
+          {
+            "unit": "Properties of Bulk Matter",
+            "slug": "properties-bulk-matter",
+            "file": "class-11/physics/notes/properties-bulk-matter.html"
+          },
+          {
+            "unit": "Thermodynamics",
+            "slug": "thermodynamics",
+            "file": "class-11/physics/notes/thermodynamics.html"
+          },
+          {
+            "unit": "Behaviour of Perfect Gases and Kinetic Theory of Gases",
+            "slug": "perfect-gases-kinetic-theory",
+            "file": "class-11/physics/notes/perfect-gases-kinetic-theory.html"
+          },
+          {
+            "unit": "Oscillations and Waves",
+            "slug": "oscillations-waves",
+            "file": "class-11/physics/notes/oscillations-waves.html"
+          }
+        ]
+      },
+      "test_urls": {
+        "11": "/tests/cbse-class-11-physics/concept-check/"
+      },
+      "test_attempts": {
+        "11": 20
       }
     },
     {
@@ -249,6 +389,61 @@
       },
       "notes": {
         "11": "CBSE includes s- and p-block elements as formative-only learning topics; these are not part of summative assessment."
+      },
+      "lesson_pages": {
+        "11": [
+          {
+            "unit": "Some Basic Concepts of Chemistry",
+            "slug": "basic-concepts",
+            "file": "class-11/chemistry/notes/basic-concepts.html"
+          },
+          {
+            "unit": "Structure of Atom",
+            "slug": "structure-atom",
+            "file": "class-11/chemistry/notes/structure-atom.html"
+          },
+          {
+            "unit": "Classification of Elements and Periodicity in Properties",
+            "slug": "periodicity",
+            "file": "class-11/chemistry/notes/periodicity.html"
+          },
+          {
+            "unit": "Chemical Bonding and Molecular Structure",
+            "slug": "chemical-bonding",
+            "file": "class-11/chemistry/notes/chemical-bonding.html"
+          },
+          {
+            "unit": "Thermodynamics",
+            "slug": "thermodynamics",
+            "file": "class-11/chemistry/notes/thermodynamics.html"
+          },
+          {
+            "unit": "Equilibrium",
+            "slug": "equilibrium",
+            "file": "class-11/chemistry/notes/equilibrium.html"
+          },
+          {
+            "unit": "Redox Reactions",
+            "slug": "redox-reactions",
+            "file": "class-11/chemistry/notes/redox-reactions.html"
+          },
+          {
+            "unit": "Organic Chemistry: Some Basic Principles and Techniques",
+            "slug": "organic-basics",
+            "file": "class-11/chemistry/notes/organic-basics.html"
+          },
+          {
+            "unit": "Hydrocarbons",
+            "slug": "hydrocarbons",
+            "file": "class-11/chemistry/notes/hydrocarbons.html"
+          }
+        ]
+      },
+      "test_urls": {
+        "11": "/tests/cbse-class-11-chemistry/concept-check/"
+      },
+      "test_attempts": {
+        "11": 20
       }
     }
   ]

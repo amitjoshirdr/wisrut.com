@@ -1,0 +1,36 @@
+{
+  "name": "CBSE Class 11 Chemistry",
+  "category": "School practice",
+  "order": 9,
+  "about": "A concept-check quiz covering the Class 11 Chemistry syllabus.",
+  "pattern_note": "This is a practice quiz, not an official CBSE examination.",
+  "syllabus_note": "The bank covers the nine Class 11 units. Questions are selected randomly for each attempt.",
+  "show_exam_notes": false,
+  "official_links": [
+    {
+      "label": "CBSE Class 11-12 Chemistry curriculum (2026-27)",
+      "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf"
+    }
+  ],
+  "papers": {
+    "P1": "Class 11 Chemistry"
+  },
+  "tests": [
+    {
+      "id": "concept-check",
+      "name": "Class 11 Chemistry concept check",
+      "official": false,
+      "minutes": 30,
+      "reference_questions": 20,
+      "reference_marks": 20,
+      "negative": "0",
+      "sections": [
+        {
+          "paper": "P1",
+          "questions": 20,
+          "marks": 1
+        }
+      ]
+    }
+  ]
+}
