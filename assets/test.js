@@ -170,7 +170,6 @@
   }
 
   function scaledMinutes(n) {
-    if (n >= cfg.officialQuestions) return cfg.minutes;
     return Math.max(1, Math.ceil(cfg.minutes * n / cfg.officialQuestions));
   }
 
@@ -182,8 +181,9 @@
     app.appendChild(el("h2", null, "Before you start"));
     var ul = el("ul", "t-points");
     var line1 = n + " questions, " + num(max) + " marks.";
-    if (n < cfg.officialQuestions) {
-      line1 += " The real exam has " + cfg.officialQuestions + " questions. This practice test has " + n + ", so the time is scaled down.";
+    if (n !== cfg.officialQuestions) {
+      line1 += " The test clock is scaled " + (n < cfg.officialQuestions ? "down" : "up") +
+        " from the reference duration for " + cfg.officialQuestions + " questions.";
     }
     ul.appendChild(el("li", null, line1));
     var t2 = el("li");

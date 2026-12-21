@@ -178,8 +178,10 @@ def load_exams(root):
                     ok = False
             if not ok:
                 continue
-            t["official_questions"] = sum(int(s["questions"]) for s in t["sections"])
+            test_questions = sum(int(s["questions"]) for s in t["sections"])
+            t["official_questions"] = int(t.get("reference_questions", test_questions))
             t["max_marks"] = sum(int(s["questions"]) * float(s["marks"]) for s in t["sections"])
+            t["official_marks"] = float(t.get("reference_marks", t["max_marks"]))
             avail = 0
             for s in t["sections"]:
                 pool = len([q for q in bank if q["p"] == s["paper"]])
@@ -266,7 +268,7 @@ def build(h, drafts):
                 q = t.get("qualifying")
                 extra = " (qualifying: %s%%)" % _num(q) if q else ""
                 b += "<tr><td>%s%s</td><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
-                    e(t["name"]), e(extra), t["official_questions"], _num(t["max_marks"]),
+                    e(t["name"]), e(extra), t["official_questions"], _num(t["official_marks"]),
                     e(_minutes_text(t["minutes"])), e(neg))
             b += "</tbody></table></div>"
             if ex.get("pattern_note"):

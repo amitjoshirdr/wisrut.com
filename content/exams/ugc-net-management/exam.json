@@ -21,16 +21,18 @@
       "name": "Full test: Paper 1 and Paper 2",
       "official": true,
       "minutes": 180,
+      "reference_questions": 150,
+      "reference_marks": 300,
       "negative": "0",
       "sections": [
         {
           "paper": "P1",
-          "questions": 50,
+          "questions": 150,
           "marks": 2
         },
         {
           "paper": "P2",
-          "questions": 100,
+          "questions": 300,
           "marks": 2
         }
       ]
@@ -40,11 +42,13 @@
       "name": "Paper 1 only",
       "official": false,
       "minutes": 60,
+      "reference_questions": 50,
+      "reference_marks": 100,
       "negative": "0",
       "sections": [
         {
           "paper": "P1",
-          "questions": 50,
+          "questions": 150,
           "marks": 2
         }
       ]
@@ -54,11 +58,13 @@
       "name": "Paper 2 only: Management",
       "official": false,
       "minutes": 120,
+      "reference_questions": 100,
+      "reference_marks": 200,
       "negative": "0",
       "sections": [
         {
           "paper": "P2",
-          "questions": 100,
+          "questions": 300,
           "marks": 2
         }
       ]

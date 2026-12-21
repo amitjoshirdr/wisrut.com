@@ -103,7 +103,7 @@ Everything lives in `content/exams/<exam-id>/` and is built by `build_exams.py` 
 
 | File | What it holds |
 | --- | --- |
-| `exam.json` | Exam name, papers, official links, and the tests: minutes, negative marking (`"0"`, `"1/3"`), `qualifying` percent, and the sections (paper, number of questions, marks per question). `official: false` marks a test that is not in the real exam format. |
+| `exam.json` | Exam name, papers, official links, and the tests: minutes, negative marking (`"0"`, `"1/3"`), `qualifying` percent, and sections (paper, question target, marks per question). Optional `reference_questions` and `reference_marks` preserve the base exam pattern when a practice test has a different question target. `official: false` marks a test that is not in the real exam format. |
 | `syllabus.csv` | `paper, unit_code, unit, topic, note, note_status`. A topic with a `note` file gets a page; `note_status` is `draft` or `reviewed`. |
 | `questions.csv` | The question bank: `id, paper, unit_code, topic, question, a, b, c, d, answer, explanation, difficulty, status`. |
 | `notes/*.html` | One short note per topic, named in `syllabus.csv`. Plain HTML (h2, p, ul, table). |
@@ -112,4 +112,4 @@ Everything lives in `content/exams/<exam-id>/` and is built by `build_exams.py` 
 * `python3 build.py --drafts` (or `WISRUT_DRAFTS=1`) makes a `noindex` preview build. **Do not commit or publish it.** Run the normal build again before publishing.
 * Question ids (for example `UGCM-P2-014`) must be unique. `unit_code` must exist in `syllabus.csv` for that paper. The build prints a WARNING and skips any row it cannot use.
 * Tests draw questions at random from the available question bank, including questions still awaiting review. If the bank has fewer questions than the real paper, the test uses what exists and scales the time (shown on the start screen).
-* Test clock: counts only while the test runs; stops on pause. The overall limit is 1.67 times the test-clock duration, rounded to the nearest minute and always longer, and keeps running from the start. Progress and results are kept only in the student's browser (`localStorage`); nothing is sent to Wisrut.
+* Test clock: scales with the question count relative to its reference pattern, counts only while the test runs, and stops on pause. The overall limit is 1.67 times the test-clock duration, rounded to the nearest minute and always longer, and keeps running from the start. Progress and results are kept only in the student's browser (`localStorage`); nothing is sent to Wisrut.

@@ -21,11 +21,12 @@
       "name": "Concept check: Paper I",
       "official": false,
       "minutes": 15,
+      "reference_questions": 15,
       "negative": "0",
       "sections": [
         {
           "paper": "P1",
-          "questions": 15,
+          "questions": 45,
           "marks": 1
         }
       ]
@@ -35,11 +36,12 @@
       "name": "Concept check: Paper II",
       "official": false,
       "minutes": 15,
+      "reference_questions": 15,
       "negative": "0",
       "sections": [
         {
           "paper": "P2",
-          "questions": 15,
+          "questions": 45,
           "marks": 1
         }
       ]
