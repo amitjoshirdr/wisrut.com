@@ -352,7 +352,7 @@ def build(h, drafts):
     tb += '<p class="lead">Free practice tests for competitive exams, with a score, a unit-wise breakdown and an explanation for every answer.</p>'
     tb += preview_note
     tb += '<div class="sum"><h2>How the tests work</h2><ul>'
-    tb += "<li>Each test has a <strong>test clock</strong> that stops when you pause, and an <strong>overall limit of 5 hours</strong> that keeps running. So a visitor at the door does not cost you exam time, but the test must still finish within the day.</li>"
+    tb += "<li>Each test has a <strong>test clock</strong> that stops when you pause, and an <strong>overall limit</strong> of 1.67 times that clock (rounded to the nearest minute, and always longer) that keeps running.</li>"
     tb += "<li>Your progress and results are saved <strong>in this browser only</strong>. Wisrut does not keep them. Use the same browser and do not clear site data until you finish.</li>"
     tb += "<li>Questions may still be under teacher review. These are practice tests, not official papers.</li>"
     tb += "</ul></div>"
@@ -397,7 +397,7 @@ def build(h, drafts):
                 "exam": ex["name"], "name": t["name"], "data": dpath + "?v=" + dver,
                 "minutes": int(t["minutes"]), "neg": t["neg"],
                 "negText": (t.get("negative") or "0"),
-                "capHours": 5, "official": bool(t.get("official")),
+                "official": bool(t.get("official")),
                 "officialQuestions": t["official_questions"],
                 "qualifying": t.get("qualifying"),
                 "preview": bool(drafts),

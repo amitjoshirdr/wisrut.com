@@ -1,6 +1,6 @@
 /* Wisrut practice tests. Plain JavaScript, no libraries, no network calls except the question file.
    Two clocks: the test clock counts only while the test runs and stops on pause;
-   the overall limit (5 hours) starts at the first question and never stops.
+   the overall limit is 1.67 times the test clock and never stops.
    Progress and results stay in this browser (localStorage). Nothing is sent anywhere. */
 (function () {
   "use strict";
@@ -118,7 +118,6 @@
 
   var KEY = PREFIX + cfg.id;
   var QKEY = QPREFIX + cfg.id;
-  var CAP_MS = cfg.capHours * 3600 * 1000;
   var st = null;          // saved state
   var timer = null;
   var ticks = 0;
@@ -130,6 +129,13 @@
     return save(KEY, copy);
   }
   function activeMs(now) { return st.activeMs + (st.runSince ? Math.max(0, now - st.runSince) : 0); }
+  function overallLimitMinutes(testMinutes) {
+    return Math.max(testMinutes + 1, Math.floor(testMinutes * 1.67 + 0.5));
+  }
+  function capMs() {
+    var testMinutes = st && st.mins ? st.mins : cfg.minutes;
+    return overallLimitMinutes(testMinutes) * 60000;
+  }
 
   // ---------------------------------------------------------------- start screen
   function showStart() {
@@ -185,7 +191,7 @@
     t2.appendChild(document.createTextNode("It counts only while you are answering and stops when you pause."));
     ul.appendChild(t2);
     var t3 = el("li");
-    t3.appendChild(el("strong", null, "Overall limit: " + cfg.capHours + " hours. "));
+    t3.appendChild(el("strong", null, "Overall limit: " + minutesText(overallLimitMinutes(mins)) + ". "));
     t3.appendChild(document.createTextNode("It starts when you press Start and does not stop when you pause. When it ends, the test is submitted with the answers you have saved."));
     ul.appendChild(t3);
     var marks = [];
@@ -228,7 +234,7 @@
     app.appendChild(el("h2", null, "Your test is waiting"));
     var ul = el("ul", "t-points");
     ul.appendChild(el("li", null, "Test clock left: " + fmt(st.limitMs - activeMs(now)) + " (stopped while you are away)."));
-    ul.appendChild(el("li", null, "Overall limit left: " + fmt(CAP_MS - (now - st.startedAt)) + " (keeps running)."));
+    ul.appendChild(el("li", null, "Overall limit left: " + fmt(capMs() - (now - st.startedAt)) + " (keeps running)."));
     var done = 0;
     for (var k in st.ans) done++;
     ul.appendChild(el("li", null, done + " of " + st.qs.length + " questions answered."));
@@ -451,7 +457,7 @@
     if (!st || st.status === "done") return;
     var now = Date.now();
     var left1 = st.limitMs - activeMs(now);
-    var left2 = CAP_MS - (now - st.startedAt);
+    var left2 = capMs() - (now - st.startedAt);
     if (left2 <= 0) { finish("window"); return; }
     if (left1 <= 0) { finish("time"); return; }
     els.c1.textContent = fmt(left1);
@@ -541,7 +547,7 @@
     var multi = cfg.sections.length > 1;
     app.appendChild(el("h2", null, "Your result"));
     var why = { time: "Your test clock ran out, so the test was submitted with your saved answers.",
-                window: "The 5-hour overall limit ended, so the test was submitted with your saved answers." }[st.endReason];
+                window: "The overall time limit ended, so the test was submitted with your saved answers." }[st.endReason];
     if (why) app.appendChild(el("p", "notice", why));
     var big = el("p", "t-score");
     big.appendChild(el("strong", null, num(r.score)));
@@ -659,7 +665,7 @@
         st.status = "paused";
         persist();
       }
-      if (now - st.startedAt >= CAP_MS) { finish("window"); return; }
+      if (now - st.startedAt >= capMs()) { finish("window"); return; }
       if (st.activeMs >= st.limitMs) { finish("time"); return; }
       showResume();
       return;
