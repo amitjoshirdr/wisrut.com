@@ -739,13 +739,77 @@
             "slug": "hydrocarbons",
             "file": "class-11/chemistry/notes/hydrocarbons.html"
           }
+        ],
+        "12": [
+          {
+            "unit": "Solutions",
+            "title": "Solutions",
+            "slug": "solutions",
+            "file": "class-12/chemistry/notes/solutions.html"
+          },
+          {
+            "unit": "Electrochemistry",
+            "title": "Electrochemistry",
+            "slug": "electrochemistry",
+            "file": "class-12/chemistry/notes/electrochemistry.html"
+          },
+          {
+            "unit": "Chemical Kinetics",
+            "title": "Chemical Kinetics",
+            "slug": "chemical-kinetics",
+            "file": "class-12/chemistry/notes/chemical-kinetics.html"
+          },
+          {
+            "unit": "d- and f-Block Elements",
+            "title": "d- and f-Block Elements",
+            "slug": "d-f-block-elements",
+            "file": "class-12/chemistry/notes/d-f-block-elements.html"
+          },
+          {
+            "unit": "Coordination Compounds",
+            "title": "Coordination Compounds",
+            "slug": "coordination-compounds",
+            "file": "class-12/chemistry/notes/coordination-compounds.html"
+          },
+          {
+            "unit": "Haloalkanes and Haloarenes",
+            "title": "Haloalkanes and Haloarenes",
+            "slug": "haloalkanes-haloarenes",
+            "file": "class-12/chemistry/notes/haloalkanes-haloarenes.html"
+          },
+          {
+            "unit": "Alcohols, Phenols and Ethers",
+            "title": "Alcohols, Phenols and Ethers",
+            "slug": "alcohols-phenols-ethers",
+            "file": "class-12/chemistry/notes/alcohols-phenols-ethers.html"
+          },
+          {
+            "unit": "Aldehydes, Ketones and Carboxylic Acids",
+            "title": "Aldehydes, Ketones and Carboxylic Acids",
+            "slug": "aldehydes-ketones-carboxylic-acids",
+            "file": "class-12/chemistry/notes/aldehydes-ketones-carboxylic-acids.html"
+          },
+          {
+            "unit": "Amines",
+            "title": "Amines",
+            "slug": "amines",
+            "file": "class-12/chemistry/notes/amines.html"
+          },
+          {
+            "unit": "Biomolecules",
+            "title": "Biomolecules",
+            "slug": "biomolecules",
+            "file": "class-12/chemistry/notes/biomolecules.html"
+          }
         ]
       },
       "test_urls": {
-        "11": "/tests/cbse-class-11-chemistry/concept-check/"
+        "11": "/tests/cbse-class-11-chemistry/concept-check/",
+        "12": "/tests/cbse-class-12-chemistry/concept-check/"
       },
       "test_attempts": {
-        "11": 20
+        "11": 20,
+        "12": 20
       }
     }
   ]
