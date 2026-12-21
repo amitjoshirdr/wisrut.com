@@ -4,7 +4,7 @@
 Everything an editor changes lives in content/exams/<exam-id>/:
   exam.json       name, tests (timing, marking), official links
   syllabus.csv    paper, unit_code, unit, topic, note, note_status
-  questions.csv   the question bank (a status of draft or reviewed on every row)
+  questions.csv   the question bank; questions-extra-*.csv can extend it
   notes/*.html    short notes, one file per topic (named in syllabus.csv)
 
 All valid questions reach the public site. The status tracks whether a teacher
@@ -117,9 +117,15 @@ def load_exams(root):
         # Question bank
         bank, seen_ids = [], set()
         qpath = os.path.join(fdir, "questions.csv")
+        qpaths = [qpath] if os.path.isfile(qpath) else []
+        qpaths.extend(
+            os.path.join(fdir, name)
+            for name in sorted(os.listdir(fdir))
+            if name.startswith("questions-extra-") and name.endswith(".csv")
+        )
         counts = {"draft": 0, "reviewed": 0}
-        if os.path.isfile(qpath):
-            for r in _read_csv(qpath):
+        for source_path in qpaths:
+            for r in _read_csv(source_path):
                 qid = r.get("id", "")
                 tag = "%s question %s" % (where, qid or "(no id)")
                 if not qid:
