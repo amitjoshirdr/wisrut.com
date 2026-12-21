@@ -1,0 +1,170 @@
+{
+  "academic_session": "2026-27",
+  "subjects": [
+    {
+      "slug": "accountancy",
+      "name": "Accountancy (Accounts)",
+      "source_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+      "units": {
+        "11": [
+          "Theoretical Framework",
+          "Accounting Process",
+          "Financial Statements of Sole Proprietorship"
+        ],
+        "12": [
+          "Accounting for Partnership Firms",
+          "Accounting for Companies",
+          "Analysis of Financial Statements",
+          "Cash Flow Statement"
+        ]
+      },
+      "notes": {
+        "12": "CBSE offers Computerised Accounting as an alternative Part B course to Financial Statement Analysis and the Cash Flow Statement."
+      }
+    },
+    {
+      "slug": "business-studies",
+      "name": "Business Studies",
+      "source_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/BusinessStudies_SecP2_2026-27.pdf",
+      "units": {
+        "11": [
+          "Evolution and Fundamentals of Business",
+          "Forms of Business Organisations",
+          "Public, Private and Global Enterprises",
+          "Business Services",
+          "Emerging Modes of Business",
+          "Social Responsibility of Business and Business Ethics",
+          "Sources of Business Finance",
+          "Small Business and Enterprises",
+          "Internal Trade",
+          "International Trade"
+        ],
+        "12": [
+          "Nature and Significance of Management",
+          "Principles of Management",
+          "Business Environment",
+          "Planning",
+          "Organising",
+          "Staffing",
+          "Directing",
+          "Controlling",
+          "Financial Management",
+          "Financial Markets",
+          "Marketing",
+          "Consumer Protection"
+        ]
+      }
+    },
+    {
+      "slug": "economics",
+      "name": "Economics",
+      "source_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+      "units": {
+        "11": [
+          "Introduction to Economics",
+          "Collection, Organisation and Presentation of Data",
+          "Statistical Tools and Interpretation",
+          "Introduction to Microeconomics",
+          "Consumer's Equilibrium and Demand",
+          "Producer Behaviour and Supply",
+          "Perfect Competition: Price Determination and Simple Applications"
+        ],
+        "12": [
+          "National Income and Related Aggregates",
+          "Money and Banking",
+          "Determination of Income and Employment",
+          "Government Budget and the Economy",
+          "Balance of Payments",
+          "Development Experience (1947-90) and Economic Reforms since 1991",
+          "Current Challenges Facing the Indian Economy",
+          "Development Experience of India: A Comparison with Neighbours"
+        ]
+      }
+    },
+    {
+      "slug": "mathematics",
+      "name": "Mathematics (Maths)",
+      "source_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Maths_SecP2_2026-27.pdf",
+      "units": {
+        "11": [
+          "Sets and Functions",
+          "Algebra",
+          "Coordinate Geometry",
+          "Calculus",
+          "Statistics and Probability"
+        ],
+        "12": [
+          "Relations and Functions",
+          "Algebra",
+          "Calculus",
+          "Vectors and Three-dimensional Geometry",
+          "Linear Programming",
+          "Probability"
+        ]
+      }
+    },
+    {
+      "slug": "physics",
+      "name": "Physics",
+      "source_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+      "units": {
+        "11": [
+          "Physical World and Measurement",
+          "Kinematics",
+          "Laws of Motion",
+          "Work, Energy and Power",
+          "Motion of System of Particles and Rigid Body",
+          "Gravitation",
+          "Properties of Bulk Matter",
+          "Thermodynamics",
+          "Behaviour of Perfect Gases and Kinetic Theory of Gases",
+          "Oscillations and Waves"
+        ],
+        "12": [
+          "Electrostatics",
+          "Current Electricity",
+          "Magnetic Effects of Current and Magnetism",
+          "Electromagnetic Induction and Alternating Currents",
+          "Electromagnetic Waves",
+          "Optics",
+          "Dual Nature of Radiation and Matter",
+          "Atoms and Nuclei",
+          "Electronic Devices"
+        ]
+      }
+    },
+    {
+      "slug": "chemistry",
+      "name": "Chemistry",
+      "source_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+      "units": {
+        "11": [
+          "Some Basic Concepts of Chemistry",
+          "Structure of Atom",
+          "Classification of Elements and Periodicity in Properties",
+          "Chemical Bonding and Molecular Structure",
+          "Thermodynamics",
+          "Equilibrium",
+          "Redox Reactions",
+          "Organic Chemistry: Some Basic Principles and Techniques",
+          "Hydrocarbons"
+        ],
+        "12": [
+          "Solutions",
+          "Electrochemistry",
+          "Chemical Kinetics",
+          "d- and f-Block Elements",
+          "Coordination Compounds",
+          "Haloalkanes and Haloarenes",
+          "Alcohols, Phenols and Ethers",
+          "Aldehydes, Ketones and Carboxylic Acids",
+          "Amines",
+          "Biomolecules"
+        ]
+      },
+      "notes": {
+        "11": "CBSE includes s- and p-block elements as formative-only learning topics; these are not part of summative assessment."
+      }
+    }
+  ]
+}

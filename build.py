@@ -736,12 +736,57 @@ def build_home(notes):
 
 
 def build_school_notes():
+    curriculum_path = os.path.join(ROOT, "content", "school-notes", "curriculum-2026-27.json")
+    with open(curriculum_path, encoding="utf-8") as f:
+        curriculum = json.load(f)
+    subjects = curriculum["subjects"]
+    session = curriculum["academic_session"]
+
     body = "<h1>CBSE School Notes</h1>"
-    body += '<p class="lead">Class 11 and 12 subject-wise notes and practice tests are being prepared.</p>'
+    body += '<p class="lead">Explore the official CBSE unit outlines for the %s academic session.</p>' % e(session)
+    body += '<div class="cards">'
+    for grade in (11, 12):
+        body += '<a class="card" href="/school-notes/class-%d/"><strong>Class %d</strong><span>CBSE subject notes and practice</span></a>' % (grade, grade)
+    body += "</div>"
     write("/school-notes/", shell(
         "CBSE School Notes %s Wisrut" % MIDDOT,
-        "CBSE-based subject notes and practice tests for Class 11 and 12.",
+        "CBSE subject-wise syllabus maps for Class 11 and 12, academic session %s." % session,
         body, "/school-notes/", index=False))
+
+    for grade in (11, 12):
+        grade_path = "/school-notes/class-%d/" % grade
+        body = '<h1>CBSE Class %d</h1>' % grade
+        body += '<p class="lead">Choose a subject to view its official CBSE %s unit outline.</p>' % e(session)
+        body += '<div class="cards">'
+        for subject in subjects:
+            subject_path = "%s%s/" % (grade_path, subject["slug"])
+            body += '<a class="card" href="%s"><strong>%s</strong><span>%d curriculum units</span></a>' % (
+                e(subject_path), e(subject["name"]), len(subject["units"][str(grade)]))
+        body += "</div>"
+        write(grade_path, shell(
+            "CBSE Class %d Notes %s Wisrut" % (grade, MIDDOT),
+            "CBSE Class %d subject unit outlines for academic session %s." % (grade, session),
+            body, grade_path, index=False))
+
+        for subject in subjects:
+            subject_path = "%s%s/" % (grade_path, subject["slug"])
+            subject_name = subject["name"]
+            units = subject["units"][str(grade)]
+            body = "<h1>Class %d %s</h1>" % (grade, e(subject_name))
+            body += '<p class="lead">Official CBSE unit outline for the %s academic session.</p>' % e(session)
+            body += "<h2>Syllabus units</h2><ol>"
+            for unit in units:
+                body += "<li>%s</li>" % e(unit)
+            body += "</ol>"
+            note = subject.get("notes", {}).get(str(grade))
+            if note:
+                body += "<p>%s</p>" % e(note)
+            body += '<p>Topic-wise explanations, worked examples and numericals, and concept tests will be added next.</p>'
+            body += '<p><a href="%s">View the official CBSE syllabus (PDF)</a></p>' % e(subject["source_url"])
+            write(subject_path, shell(
+                "CBSE Class %d %s %s Wisrut" % (grade, subject_name, MIDDOT),
+                "CBSE Class %d %s syllabus units for academic session %s." % (grade, subject_name, session),
+                body, subject_path, index=False))
 
 
 def build_developers():
