@@ -773,15 +773,26 @@ def build_school_notes():
             subject_name = subject["name"]
             units = subject["units"][str(grade)]
             lesson_pages = subject.get("lesson_pages", {}).get(str(grade), [])
-            lessons_by_unit = {lesson["unit"]: lesson for lesson in lesson_pages}
+            lessons_by_unit = {}
+            for lesson in lesson_pages:
+                lessons_by_unit.setdefault(lesson["unit"], []).append(lesson)
             body = "<h1>Class %d %s</h1>" % (grade, e(subject_name))
             body += '<p class="lead">Official CBSE unit outline for the %s academic session.</p>' % e(session)
             body += "<h2>Syllabus units</h2><ol>"
             for unit in units:
-                lesson = lessons_by_unit.get(unit)
-                if lesson:
+                unit_lessons = lessons_by_unit.get(unit, [])
+                if len(unit_lessons) > 1:
+                    body += "<li>%s<ul>" % e(unit)
+                    for lesson in unit_lessons:
+                        lesson_url = subject_path + lesson["slug"] + "/"
+                        body += '<li><a href="%s">%s</a></li>' % (
+                            e(lesson_url), e(lesson.get("title", unit)))
+                    body += "</ul></li>"
+                elif unit_lessons:
+                    lesson = unit_lessons[0]
                     lesson_url = subject_path + lesson["slug"] + "/"
-                    body += '<li><a href="%s">%s</a></li>' % (e(lesson_url), e(unit))
+                    body += '<li><a href="%s">%s</a></li>' % (
+                        e(lesson_url), e(lesson.get("title", unit)))
                 else:
                     body += "<li>%s</li>" % e(unit)
             body += "</ol>"
@@ -803,6 +814,7 @@ def build_school_notes():
                 body, subject_path, index=False))
 
             for lesson in lesson_pages:
+                lesson_title = lesson.get("title", lesson["unit"])
                 lesson_path = subject_path + lesson["slug"] + "/"
                 lesson_file = os.path.join(ROOT, "content", "school-notes", lesson["file"])
                 with open(lesson_file, encoding="utf-8") as f:
@@ -811,18 +823,18 @@ def build_school_notes():
                     ("School notes", "/school-notes/"),
                     ("Class %d" % grade, grade_path),
                     (subject_name, subject_path),
-                    (lesson["unit"], None),
+                    (lesson_title, None),
                 ])
-                b += "<h1>%s</h1>" % e(lesson["unit"])
+                b += "<h1>%s</h1>" % e(lesson_title)
                 b += '<p class="meta">CBSE Class %d %s %s Academic session %s</p>' % (
                     grade, e(subject_name), MIDDOT, e(session))
                 b += '<p class="notice warn"><strong>Draft note.</strong> Compare with the official syllabus and prescribed textbook.</p>'
                 b += '<div class="body">%s</div>' % lesson_body
                 b += '<p><a href="%s">View the official CBSE syllabus (PDF)</a></p>' % e(subject["source_url"])
                 write(lesson_path, shell(
-                    "%s %s CBSE Class %d %s Wisrut" % (lesson["unit"], MIDDOT, grade, subject_name),
+                    "%s %s CBSE Class %d %s Wisrut" % (lesson_title, MIDDOT, grade, subject_name),
                     "%s: CBSE Class %d %s notes for academic session %s." % (
-                        lesson["unit"], grade, subject_name, session),
+                        lesson_title, grade, subject_name, session),
                     b, lesson_path, index=False))
 
 

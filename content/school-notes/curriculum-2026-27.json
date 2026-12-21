@@ -391,13 +391,95 @@
             "slug": "statistics-probability",
             "file": "class-11/mathematics/notes/statistics-probability.html"
           }
+        ],
+        "12": [
+          {
+            "unit": "Relations and Functions",
+            "title": "Relations and Functions",
+            "slug": "relations-functions",
+            "file": "class-12/mathematics/notes/relations-functions.html"
+          },
+          {
+            "unit": "Relations and Functions",
+            "title": "Inverse Trigonometric Functions",
+            "slug": "inverse-trig-functions",
+            "file": "class-12/mathematics/notes/inverse-trig-functions.html"
+          },
+          {
+            "unit": "Algebra",
+            "title": "Matrices",
+            "slug": "matrices",
+            "file": "class-12/mathematics/notes/matrices.html"
+          },
+          {
+            "unit": "Algebra",
+            "title": "Determinants",
+            "slug": "determinants",
+            "file": "class-12/mathematics/notes/determinants.html"
+          },
+          {
+            "unit": "Calculus",
+            "title": "Continuity and Differentiability",
+            "slug": "continuity-differentiability",
+            "file": "class-12/mathematics/notes/continuity-differentiability.html"
+          },
+          {
+            "unit": "Calculus",
+            "title": "Applications of Derivatives",
+            "slug": "applications-derivatives",
+            "file": "class-12/mathematics/notes/applications-derivatives.html"
+          },
+          {
+            "unit": "Calculus",
+            "title": "Integrals",
+            "slug": "integrals",
+            "file": "class-12/mathematics/notes/integrals.html"
+          },
+          {
+            "unit": "Calculus",
+            "title": "Applications of Integrals",
+            "slug": "applications-integrals",
+            "file": "class-12/mathematics/notes/applications-integrals.html"
+          },
+          {
+            "unit": "Calculus",
+            "title": "Differential Equations",
+            "slug": "differential-equations",
+            "file": "class-12/mathematics/notes/differential-equations.html"
+          },
+          {
+            "unit": "Vectors and Three-dimensional Geometry",
+            "title": "Vector Algebra",
+            "slug": "vector-algebra",
+            "file": "class-12/mathematics/notes/vector-algebra.html"
+          },
+          {
+            "unit": "Vectors and Three-dimensional Geometry",
+            "title": "Three-dimensional Geometry",
+            "slug": "three-dimensional-geometry",
+            "file": "class-12/mathematics/notes/three-dimensional-geometry.html"
+          },
+          {
+            "unit": "Linear Programming",
+            "title": "Linear Programming",
+            "slug": "linear-programming",
+            "file": "class-12/mathematics/notes/linear-programming.html"
+          },
+          {
+            "unit": "Probability",
+            "title": "Probability",
+            "slug": "probability",
+            "file": "class-12/mathematics/notes/probability.html"
+          }
         ]
       },
       "test_urls": {
-        "11": "/tests/cbse-class-11-mathematics/concept-check/"
+        "11": "/tests/cbse-class-11-mathematics/concept-check/",
+        "12": "/tests/cbse-class-12-mathematics/concept-check/"
       },
       "test_attempts": {
-        "11": 20
+        "11": 20,
+        "12": 20
       }
     },
     {
