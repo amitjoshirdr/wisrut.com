@@ -27,7 +27,7 @@
       "sections": [
         {
           "paper": "P1",
-          "questions": 300,
+          "questions": 100,
           "marks": 2
         }
       ]
@@ -44,7 +44,7 @@
       "sections": [
         {
           "paper": "P2",
-          "questions": 240,
+          "questions": 80,
           "marks": 2.5
         }
       ]

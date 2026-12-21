@@ -354,7 +354,7 @@ def build(h, drafts):
     tb += '<p class="lead">Free practice tests for competitive exams, with a score, a unit-wise breakdown and an explanation for every answer.</p>'
     tb += preview_note
     tb += '<div class="sum"><h2>How the tests work</h2><ul>'
-    tb += "<li>Each test has a <strong>test clock</strong> that stops when you pause, and an <strong>overall limit</strong> of 1.67 times that clock (rounded to the nearest minute, and always longer) that keeps running.</li>"
+    tb += "<li>Each test has a <strong>test clock</strong> that stops when you pause, and an <strong>overall limit</strong> of 1.67 times that clock (rounded to the nearest half hour, and always longer) that keeps running.</li>"
     tb += "<li>Your progress and results are saved <strong>in this browser only</strong>. Wisrut does not keep them. Use the same browser and do not clear site data until you finish.</li>"
     tb += "<li>Questions may still be under teacher review. These are practice tests, not official papers.</li>"
     tb += "</ul></div>"

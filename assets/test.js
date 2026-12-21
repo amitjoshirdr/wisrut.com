@@ -130,7 +130,8 @@
   }
   function activeMs(now) { return st.activeMs + (st.runSince ? Math.max(0, now - st.runSince) : 0); }
   function overallLimitMinutes(testMinutes) {
-    return Math.max(testMinutes + 1, Math.floor(testMinutes * 1.67 + 0.5));
+    var rounded = Math.round(testMinutes * 1.67 / 30) * 30;
+    return rounded > testMinutes ? rounded : (Math.floor(testMinutes / 30) + 1) * 30;
   }
   function capMs() {
     var testMinutes = st && st.mins ? st.mins : cfg.minutes;
