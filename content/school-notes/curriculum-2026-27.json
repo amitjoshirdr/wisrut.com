@@ -290,13 +290,57 @@
             "slug": "perfect-competition-price",
             "file": "class-11/economics/notes/perfect-competition-price.html"
           }
+        ],
+        "12": [
+          {
+            "unit": "National Income and Related Aggregates",
+            "slug": "national-income",
+            "file": "class-12/economics/notes/national-income.html"
+          },
+          {
+            "unit": "Money and Banking",
+            "slug": "money-banking",
+            "file": "class-12/economics/notes/money-banking.html"
+          },
+          {
+            "unit": "Determination of Income and Employment",
+            "slug": "income-employment",
+            "file": "class-12/economics/notes/income-employment.html"
+          },
+          {
+            "unit": "Government Budget and the Economy",
+            "slug": "government-budget",
+            "file": "class-12/economics/notes/government-budget.html"
+          },
+          {
+            "unit": "Balance of Payments",
+            "slug": "balance-payments",
+            "file": "class-12/economics/notes/balance-payments.html"
+          },
+          {
+            "unit": "Development Experience (1947-90) and Economic Reforms since 1991",
+            "slug": "development-reforms",
+            "file": "class-12/economics/notes/development-reforms.html"
+          },
+          {
+            "unit": "Current Challenges Facing the Indian Economy",
+            "slug": "current-challenges",
+            "file": "class-12/economics/notes/current-challenges.html"
+          },
+          {
+            "unit": "Development Experience of India: A Comparison with Neighbours",
+            "slug": "development-neighbours",
+            "file": "class-12/economics/notes/development-neighbours.html"
+          }
         ]
       },
       "test_urls": {
-        "11": "/tests/cbse-class-11-economics/concept-check/"
+        "11": "/tests/cbse-class-11-economics/concept-check/",
+        "12": "/tests/cbse-class-12-economics/concept-check/"
       },
       "test_attempts": {
-        "11": 20
+        "11": 20,
+        "12": 20
       }
     },
     {
