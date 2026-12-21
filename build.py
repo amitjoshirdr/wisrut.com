@@ -42,9 +42,6 @@ ANALYTICS = (
 RAZORPAY_ID = "pl_T1cW8snj5ecBYS"
 
 NAV = [
-    ("University notes", "/notes/"),
-    ("Current affairs", "/current-affairs/"),
-    ("Search", "/search/"),
     ("Support", "/support/"),
 ]
 FOOT = [
@@ -167,6 +164,14 @@ def shell(title, desc, body, path, active="", wide=False, app=False,
     out += "<body%s>\n" % body_class
     out += '<header class="top">\n'
     out += '<a class="brand" href="/">Wisrut</a>\n'
+    out += (
+        '<form class="top-search" action="/search/" method="get" role="search">'
+        '<label class="visually-hidden" for="top-search-input">Search Wisrut</label>'
+        '<input id="top-search-input" type="search" name="q" '
+        'placeholder="Search…" required>'
+        '<button type="submit">Search</button>'
+        '</form>\n'
+    )
     out += "<nav>%s</nav>\n" % nav
     out += "</header>\n"
     out += "<main%s>\n%s\n</main>\n" % (main_class, body)

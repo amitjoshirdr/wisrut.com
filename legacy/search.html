@@ -657,7 +657,18 @@ Do not use raw URLs unless necessary. Keep the tone analytical, clear, and suita
     // Search buttons
     document.getElementById("btn-search-run").addEventListener("click", handleSearchRun);
     document.getElementById("btn-search-reset").addEventListener("click", handleSearchReset);
-    initSearchFromStorage();
+    const initialQuery = (new URLSearchParams(window.location.search).get("q") || "").trim();
+    if (initialQuery) {
+      localStorage.removeItem(LSKEYS.searchS0);
+      localStorage.removeItem(LSKEYS.searchS1);
+      localStorage.removeItem(LSKEYS.searchAnswer);
+      initSearchFromStorage();
+      document.getElementById("search-input").value = initialQuery;
+      window.history.replaceState(null, "", window.location.pathname);
+      handleSearchRun();
+    } else {
+      initSearchFromStorage();
+    }
 
     // ============================
     // Support buttons → scroll to Razorpay Payment Button

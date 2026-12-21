@@ -7,7 +7,7 @@
 <meta name="description" content="Ask a question and get an article-style AI answer.">
 <meta name="google-adsense-account" content="ca-pub-8690358052933130">
 <link rel="canonical" href="https://wisrut.com/search/">
-<link rel="stylesheet" href="/site.css?v=88111faa">
+<link rel="stylesheet" href="/site.css?v=786b9f97">
 <style>
 
     .support-actions {
@@ -199,7 +199,8 @@
 <body class="app">
 <header class="top">
 <a class="brand" href="/">Wisrut</a>
-<nav><a href="/notes/">University notes</a><a href="/current-affairs/">Current affairs</a><a href="/search/" aria-current="page">Search</a><a href="/support/">Support</a></nav>
+<form class="top-search" action="/search/" method="get" role="search"><label class="visually-hidden" for="top-search-input">Search Wisrut</label><input id="top-search-input" type="search" name="q" placeholder="Search…" required><button type="submit">Search</button></form>
+<nav><a href="/support/">Support</a></nav>
 </header>
 <main class="wide">
 <h1>Margo – Search</h1>
@@ -614,7 +615,18 @@ Do not use raw URLs unless necessary. Keep the tone analytical, clear, and suita
     // Search buttons
     document.getElementById("btn-search-run").addEventListener("click", handleSearchRun);
     document.getElementById("btn-search-reset").addEventListener("click", handleSearchReset);
-    initSearchFromStorage();
+    const initialQuery = (new URLSearchParams(window.location.search).get("q") || "").trim();
+    if (initialQuery) {
+      localStorage.removeItem(LSKEYS.searchS0);
+      localStorage.removeItem(LSKEYS.searchS1);
+      localStorage.removeItem(LSKEYS.searchAnswer);
+      initSearchFromStorage();
+      document.getElementById("search-input").value = initialQuery;
+      window.history.replaceState(null, "", window.location.pathname);
+      handleSearchRun();
+    } else {
+      initSearchFromStorage();
+    }
 
     // ============================
     // Support buttons → scroll to Razorpay Payment Button
