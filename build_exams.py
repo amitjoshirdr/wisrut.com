@@ -224,7 +224,8 @@ def build(h, drafts):
     # ------------------------------------------------------------------ Exam notes
     groups = {}
     for ex in exams:
-        groups.setdefault(ex["category"], []).append(ex)
+        if ex.get("show_exam_notes", True):
+            groups.setdefault(ex["category"], []).append(ex)
 
     body = "<h1>Exam notes</h1>"
     body += '<p class="lead">The syllabus, short notes and practice for competitive exams, arranged paper by paper and unit by unit.</p>'
@@ -246,6 +247,8 @@ def build(h, drafts):
     urls.append("/exam-notes/")
 
     for ex in exams:
+        if not ex.get("show_exam_notes", True):
+            continue
         base = "/exam-notes/%s/" % ex["id"]
         note_rows = [r for r in ex["syllabus"] if r.get("note")]
         # Paths for notes, in syllabus order
@@ -351,7 +354,7 @@ def build(h, drafts):
 
     # ------------------------------------------------------------------ Tests
     tb = "<h1>Test yourself</h1>"
-    tb += '<p class="lead">Free practice tests for competitive exams, with a score, a unit-wise breakdown and an explanation for every answer.</p>'
+    tb += '<p class="lead">Practice tests for competitive exams and school subjects, with a score, a unit-wise breakdown and answer explanations.</p>'
     tb += preview_note
     tb += '<div class="sum"><h2>How the tests work</h2><ul>'
     tb += "<li>Each test has a <strong>test clock</strong> that stops when you pause, and an <strong>overall limit</strong> of 1.67 times that clock (rounded to the nearest half hour, and always longer) that keeps running.</li>"

@@ -20,6 +20,31 @@
       },
       "notes": {
         "12": "CBSE offers Computerised Accounting as an alternative Part B course to Financial Statement Analysis and the Cash Flow Statement."
+      },
+      "lesson_pages": {
+        "11": [
+          {
+            "unit": "Theoretical Framework",
+            "slug": "theoretical-framework",
+            "file": "class-11/accountancy/notes/theoretical-framework.html"
+          },
+          {
+            "unit": "Accounting Process",
+            "slug": "accounting-process",
+            "file": "class-11/accountancy/notes/accounting-process.html"
+          },
+          {
+            "unit": "Financial Statements of Sole Proprietorship",
+            "slug": "financial-statements",
+            "file": "class-11/accountancy/notes/financial-statements.html"
+          }
+        ]
+      },
+      "test_urls": {
+        "11": "/tests/cbse-class-11-accountancy/concept-check/"
+      },
+      "test_attempts": {
+        "11": 20
       }
     },
     {

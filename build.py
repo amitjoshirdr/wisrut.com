@@ -772,21 +772,58 @@ def build_school_notes():
             subject_path = "%s%s/" % (grade_path, subject["slug"])
             subject_name = subject["name"]
             units = subject["units"][str(grade)]
+            lesson_pages = subject.get("lesson_pages", {}).get(str(grade), [])
+            lessons_by_unit = {lesson["unit"]: lesson for lesson in lesson_pages}
             body = "<h1>Class %d %s</h1>" % (grade, e(subject_name))
             body += '<p class="lead">Official CBSE unit outline for the %s academic session.</p>' % e(session)
             body += "<h2>Syllabus units</h2><ol>"
             for unit in units:
-                body += "<li>%s</li>" % e(unit)
+                lesson = lessons_by_unit.get(unit)
+                if lesson:
+                    lesson_url = subject_path + lesson["slug"] + "/"
+                    body += '<li><a href="%s">%s</a></li>' % (e(lesson_url), e(unit))
+                else:
+                    body += "<li>%s</li>" % e(unit)
             body += "</ol>"
             note = subject.get("notes", {}).get(str(grade))
             if note:
                 body += "<p>%s</p>" % e(note)
-            body += '<p>Topic-wise explanations, worked examples and numericals, and concept tests will be added next.</p>'
+            test_url = subject.get("test_urls", {}).get(str(grade))
+            if test_url:
+                body += '<p><a class="btn" href="%s">Take the %d-question concept test</a></p>' % (
+                    e(test_url), int(subject["test_attempts"][str(grade)]))
+            if lesson_pages:
+                body += '<p class="notice warn"><strong>Draft notes.</strong> These notes and the question bank are available for practice but have not yet been reviewed.</p>'
+            else:
+                body += '<p>Topic-wise explanations, worked examples and numericals, and concept tests will be added next.</p>'
             body += '<p><a href="%s">View the official CBSE syllabus (PDF)</a></p>' % e(subject["source_url"])
             write(subject_path, shell(
                 "CBSE Class %d %s %s Wisrut" % (grade, subject_name, MIDDOT),
                 "CBSE Class %d %s syllabus units for academic session %s." % (grade, subject_name, session),
                 body, subject_path, index=False))
+
+            for lesson in lesson_pages:
+                lesson_path = subject_path + lesson["slug"] + "/"
+                lesson_file = os.path.join(ROOT, "content", "school-notes", lesson["file"])
+                with open(lesson_file, encoding="utf-8") as f:
+                    lesson_body = f.read()
+                b = crumbs([
+                    ("School notes", "/school-notes/"),
+                    ("Class %d" % grade, grade_path),
+                    (subject_name, subject_path),
+                    (lesson["unit"], None),
+                ])
+                b += "<h1>%s</h1>" % e(lesson["unit"])
+                b += '<p class="meta">CBSE Class %d %s %s Academic session %s</p>' % (
+                    grade, e(subject_name), MIDDOT, e(session))
+                b += '<p class="notice warn"><strong>Draft note.</strong> Compare with the official syllabus and prescribed textbook.</p>'
+                b += '<div class="body">%s</div>' % lesson_body
+                b += '<p><a href="%s">View the official CBSE syllabus (PDF)</a></p>' % e(subject["source_url"])
+                write(lesson_path, shell(
+                    "%s %s CBSE Class %d %s Wisrut" % (lesson["unit"], MIDDOT, grade, subject_name),
+                    "%s: CBSE Class %d %s notes for academic session %s." % (
+                        lesson["unit"], grade, subject_name, session),
+                    b, lesson_path, index=False))
 
 
 def build_developers():
