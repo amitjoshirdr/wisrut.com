@@ -721,7 +721,7 @@ def build_notes(notes, tree, urls):
 # ---------------------------------------------------------------------------
 def build_home(notes):
     body = "<h1>Ace your Exams</h1>"
-    body += '<p class="lead">Teacher-written notes that follow your syllabus, AI answers for your doubts, and daily current affairs for your exams.</p>'
+    body += '<p class="lead">Study, practise, and stay current—all in one place.</p>'
     body += '<div class="cards">'
     body += '<a class="card" href="/tests/"><strong>Test yourself</strong><span>Timed practice tests with explanations</span></a>'
     body += '<a class="card" href="/exam-notes/"><strong>Exam notes</strong><span>UGC NET, UPSC and more</span></a>'
