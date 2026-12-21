@@ -725,6 +725,7 @@ def build_home(notes):
     body += '<div class="cards">'
     body += '<a class="card" href="/tests/"><strong>Test yourself</strong><span>Timed practice tests with explanations</span></a>'
     body += '<a class="card" href="/exam-notes/"><strong>Exam notes</strong><span>UGC NET, UPSC and more</span></a>'
+    body += '<a class="card" href="/school-notes/"><strong>School notes</strong><span>CBSE Class 11 &amp; 12 notes and practice</span></a>'
     body += '<a class="card" href="/current-affairs/"><strong>Current affairs</strong><span>Daily brief for exam preparation</span></a>'
     body += '<a class="card" href="/search/"><strong>Search</strong><span>Ask a question, get an AI answer</span></a>'
     body += '<a class="card" href="/notes/"><strong>University notes</strong><span>Semester-wise guides for your course</span></a>'
@@ -732,6 +733,15 @@ def build_home(notes):
     write("/", shell("Wisrut %s Ace your Exams" % MIDDOT,
                      "Free exam notes and guides that follow your syllabus, AI answers for your doubts, and daily current affairs, for college students in India.",
                      body, "/"))
+
+
+def build_school_notes():
+    body = "<h1>CBSE School Notes</h1>"
+    body += '<p class="lead">Class 11 and 12 subject-wise notes and practice tests are being prepared.</p>'
+    write("/school-notes/", shell(
+        "CBSE School Notes %s Wisrut" % MIDDOT,
+        "CBSE-based subject notes and practice tests for Class 11 and 12.",
+        body, "/school-notes/", index=False))
 
 
 def build_developers():
@@ -900,6 +910,7 @@ def main():
     urls = []
 
     build_home(notes)
+    build_school_notes()
     convert_app("margo.html", "Current affairs for exams %s Margo on Wisrut" % MIDDOT,
                 "Daily exam-focused current affairs for competitive exams, in one quick scroll.",
                 "/current-affairs/", "/current-affairs/", True)
