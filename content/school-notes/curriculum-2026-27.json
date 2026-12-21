@@ -155,13 +155,77 @@
             "slug": "international-trade",
             "file": "class-11/business-studies/notes/international-trade.html"
           }
+        ],
+        "12": [
+          {
+            "unit": "Nature and Significance of Management",
+            "slug": "nature-management",
+            "file": "class-12/business-studies/notes/nature-management.html"
+          },
+          {
+            "unit": "Principles of Management",
+            "slug": "principles-management",
+            "file": "class-12/business-studies/notes/principles-management.html"
+          },
+          {
+            "unit": "Business Environment",
+            "slug": "business-environment",
+            "file": "class-12/business-studies/notes/business-environment.html"
+          },
+          {
+            "unit": "Planning",
+            "slug": "planning",
+            "file": "class-12/business-studies/notes/planning.html"
+          },
+          {
+            "unit": "Organising",
+            "slug": "organising",
+            "file": "class-12/business-studies/notes/organising.html"
+          },
+          {
+            "unit": "Staffing",
+            "slug": "staffing",
+            "file": "class-12/business-studies/notes/staffing.html"
+          },
+          {
+            "unit": "Directing",
+            "slug": "directing",
+            "file": "class-12/business-studies/notes/directing.html"
+          },
+          {
+            "unit": "Controlling",
+            "slug": "controlling",
+            "file": "class-12/business-studies/notes/controlling.html"
+          },
+          {
+            "unit": "Financial Management",
+            "slug": "financial-management",
+            "file": "class-12/business-studies/notes/financial-management.html"
+          },
+          {
+            "unit": "Financial Markets",
+            "slug": "financial-markets",
+            "file": "class-12/business-studies/notes/financial-markets.html"
+          },
+          {
+            "unit": "Marketing",
+            "slug": "marketing",
+            "file": "class-12/business-studies/notes/marketing.html"
+          },
+          {
+            "unit": "Consumer Protection",
+            "slug": "consumer-protection",
+            "file": "class-12/business-studies/notes/consumer-protection.html"
+          }
         ]
       },
       "test_urls": {
-        "11": "/tests/cbse-class-11-business-studies/concept-check/"
+        "11": "/tests/cbse-class-11-business-studies/concept-check/",
+        "12": "/tests/cbse-class-12-business-studies/concept-check/"
       },
       "test_attempts": {
-        "11": 20
+        "11": 20,
+        "12": 20
       }
     },
     {
