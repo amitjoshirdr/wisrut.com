@@ -1029,7 +1029,7 @@ def build_exam_pages():
     build_exams.print = print  # so its warnings appear in the final list
     helpers = types.SimpleNamespace(
         e=e, write=write, shell=shell, crumbs=crumbs, slug=slug, MIDDOT=MIDDOT,
-        mailto=mailto, ROOT=ROOT, SITE=SITE)
+        mailto=mailto, ROOT=ROOT, SITE=SITE, WORKER_URL=WORKER_URL)
     return build_exams.build(helpers, DRAFTS)
 
 

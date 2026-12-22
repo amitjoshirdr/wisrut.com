@@ -205,6 +205,39 @@ def _json_in_script(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
+def _answer_upload_markup(e, topic, require_topic=False):
+    required = ' data-topic-required="true"' if require_topic else ""
+    marker = '<section class="answer-upload" data-topic="%s"%s>' % (e(topic), required)
+    marker += '<h2>Write on paper and send to the teacher</h2>'
+    marker += '<ol class="answer-upload-steps">'
+    marker += "<li>Write your essay by hand on paper.</li>"
+    marker += "<li>Take clear photos of each page, in order.</li>"
+    marker += '<li>Add them here, make the PDF and share it on WhatsApp to +91 83848 49799 (Mr Amit Joshi).</li>'
+    marker += "<li>The reviewer replies on WhatsApp. Quote your reference code.</li>"
+    marker += "</ol>"
+    marker += ('<p class="notice">Your photos stay on your phone until you share them. Wisrut does not '
+               'receive or store them. Reply time is not guaranteed. This is free practice feedback, '
+               'not an official evaluation.</p>')
+    marker += '<p class="answer-upload-topic">Selected topic: %s</p>' % e(topic or "None")
+    marker += '<div class="answer-upload-controls">'
+    marker += '<input class="answer-upload-input" id="answer-upload-files" type="file" accept="image/*" multiple>'
+    marker += '<label class="btn answer-upload-add" for="answer-upload-files">Add page photos</label>'
+    marker += '<ol class="answer-upload-pages" aria-label="Added essay pages"></ol>'
+    marker += '<button class="btn answer-upload-make" type="button" disabled>Make PDF</button>'
+    marker += '<p class="answer-upload-limit" aria-live="polite"></p>'
+    marker += '<div class="answer-upload-result" hidden>'
+    marker += '<p class="answer-upload-summary"></p>'
+    marker += '<p class="answer-upload-large notice warn" hidden></p>'
+    marker += '<button class="btn answer-upload-share" type="button">Share on WhatsApp</button>'
+    marker += '<button class="btn ghost answer-upload-download" type="button">Download PDF</button>'
+    marker += '<div class="answer-upload-fallback" hidden>'
+    marker += '<p>Download the PDF, then attach it in WhatsApp using the paperclip icon.</p>'
+    marker += '<a class="answer-upload-chat" target="_blank" rel="noopener">Open WhatsApp chat</a>'
+    marker += "</div></div></div>"
+    marker += '<p class="answer-upload-status" role="status" aria-live="polite"></p></section>'
+    return marker
+
+
 def build(h, drafts):
     """Write /exam-notes/, /tests/ and the data files. Returns the list of public paths."""
     e, write, shell, crumbs, slug, mid = h.e, h.write, h.shell, h.crumbs, h.slug, h.MIDDOT
@@ -220,8 +253,8 @@ def build(h, drafts):
 
     preview_note = ""
     if drafts:
-        preview_note = ('<p class="notice warn"><strong>Preview build.</strong> Draft questions are included. '
-                        'Do not publish this build.</p>')
+        preview_note = ('<p class="notice warn"><strong>Preview build.</strong> This build is for checking the site. '
+                        'Do not publish it.</p>')
     robots = '<meta name="robots" content="noindex">' if drafts else ""
 
     def shell_page(title, desc, body, path, active):
@@ -294,6 +327,19 @@ def build(h, drafts):
                 b += '<p class="small">%s</p>' % e(ex["pattern_note"])
         if ex["tests"]:
             b += '<p><a class="btn" href="/tests/#%s">Take a practice test</a></p>' % e(ex["id"])
+        if ex["id"] == "upsc-mains":
+            b += '<section class="essay-mock" data-essay-mock data-endpoint="%s">' % e(h.WORKER_URL.rstrip("/") + "/api/generate")
+            b += "<h2>AI-generated mock essay topics</h2>"
+            b += ('<p>Generate four mock topics for each essay section. These are not official UPSC questions. '
+                  'The request sends a fixed prompt to Wisrut’s AI service; no answers or photos are sent, '
+                  'and generated topics are not saved.</p>')
+            b += '<button class="btn essay-mock-generate" type="button">Generate mock topics</button>'
+            b += '<p class="essay-mock-status" role="status" aria-live="polite">Choose the button to request mock topics.</p>'
+            b += '<div class="essay-mock-results" hidden>'
+            b += '<h3>Section A</h3><ul class="essay-mock-section-a"></ul>'
+            b += '<h3>Section B</h3><ul class="essay-mock-section-b"></ul>'
+            b += "</div></section>"
+            b += _answer_upload_markup(e, "", require_topic=True)
 
         b += "<h2>Syllabus</h2>"
         if ex.get("syllabus_note"):
@@ -333,9 +379,17 @@ def build(h, drafts):
         b += ('<p class="small">The unit grouping here is Wisrut\'s own summary of the official syllabus. '
               'The official wording and any change in pattern are on the official site.</p>')
         b += '<p><a href="%s">Report a problem with this page</a></p>' % e(h.mailto("Report: " + ex["name"]))
+        page_scripts = ""
+        if ex["id"] == "upsc-mains":
+            asset_path = os.path.join(h.ROOT, "assets", "answer-upload.js")
+            with open(asset_path, "rb") as f:
+                asset = f.read()
+            version = hashlib.md5(asset).hexdigest()[:8]
+            write("/answer-upload.js", asset.decode("utf-8"))
+            page_scripts += '<script src="/answer-upload.js?v=%s" defer></script>' % version
         write(base, shell_page("%s %s Exam notes %s Wisrut" % (ex["name"], mid, mid),
               "%s: exam pattern, syllabus and short notes, with practice tests." % ex["name"],
-              b, base, "/exam-notes/"))
+              b + page_scripts, base, "/exam-notes/"))
         urls.append(base)
 
         # Topic notes
@@ -355,34 +409,8 @@ def build(h, drafts):
                 nb += '<p class="notice"><strong>Draft.</strong> This note has not been checked yet. Compare it with the official syllabus and your textbook.</p>'
             has_upload = "<!--answer-upload-->" in inner
             if has_upload:
-                marker = '<section class="answer-upload" data-topic="%s">' % e(r["topic"])
-                marker += '<h2>Write on paper and send to the teacher</h2>'
-                marker += '<ol class="answer-upload-steps">'
-                marker += "<li>Write your essay by hand on paper.</li>"
-                marker += "<li>Take clear photos of each page, in order.</li>"
-                marker += '<li>Add them here, make the PDF and share it on WhatsApp to +91 83848 49799 (Mr Amit Joshi).</li>'
-                marker += "<li>The reviewer replies on WhatsApp. Quote your reference code.</li>"
-                marker += "</ol>"
-                marker += ('<p class="notice">Your photos stay on your phone until you share them. Wisrut does not '
-                           'receive or store them. Reply time is not guaranteed. This is free practice feedback, '
-                           'not an official evaluation.</p>')
-                marker += '<div class="answer-upload-controls">'
-                marker += '<input class="answer-upload-input" id="answer-upload-files" type="file" accept="image/*" multiple>'
-                marker += '<label class="btn answer-upload-add" for="answer-upload-files">Add page photos</label>'
-                marker += '<ol class="answer-upload-pages" aria-label="Added essay pages"></ol>'
-                marker += '<button class="btn answer-upload-make" type="button" disabled>Make PDF</button>'
-                marker += '<p class="answer-upload-limit" aria-live="polite"></p>'
-                marker += '<div class="answer-upload-result" hidden>'
-                marker += '<p class="answer-upload-summary"></p>'
-                marker += '<p class="answer-upload-large notice warn" hidden></p>'
-                marker += '<button class="btn answer-upload-share" type="button">Share on WhatsApp</button>'
-                marker += '<button class="btn ghost answer-upload-download" type="button">Download PDF</button>'
-                marker += '<div class="answer-upload-fallback" hidden>'
-                marker += '<p>Download the PDF, then attach it in WhatsApp using the paperclip icon.</p>'
-                marker += '<a class="answer-upload-chat" target="_blank" rel="noopener">Open WhatsApp chat</a>'
-                marker += "</div></div></div>"
-                marker += '<p class="answer-upload-status" role="status" aria-live="polite"></p></section>'
-                inner = inner.replace("<!--answer-upload-->", marker, 1)
+                inner = inner.replace("<!--answer-upload-->",
+                                      _answer_upload_markup(e, r["topic"]), 1)
             nb += '<div class="body">%s</div>' % inner
             if ex["tests"]:
                 nb += '<p><a class="btn" href="/tests/#%s">Practise with a test</a></p>' % e(ex["id"])

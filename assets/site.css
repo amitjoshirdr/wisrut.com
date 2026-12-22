@@ -604,3 +604,34 @@ h4 { font-size: 0.98rem; margin: 0.9rem 0 0.2rem; color: var(--soft); }
 .test-category-content > h3 { margin-top: 1rem; }
 .test-category-content > h3:first-child { margin-top: 0.75rem; }
 .test-category-content h4 { margin-top: 0.75rem; }
+
+.essay-mock {
+  min-width: 0;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+.essay-mock h2 { margin-top: 0; }
+.essay-mock-generate { min-height: 44px; }
+.essay-mock-results { margin-top: 1rem; }
+.essay-mock-section-a,
+.essay-mock-section-b { display: grid; gap: 0.6rem; padding-left: 1.4rem; }
+.essay-mock-topic {
+  min-width: 0;
+  padding: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--tint);
+  overflow-wrap: anywhere;
+}
+.essay-mock-topic p { margin: 0 0 0.5rem; }
+.essay-mock-select { min-height: 44px; }
+.essay-mock-status,
+.answer-upload-topic { overflow-wrap: anywhere; }
+.answer-upload-topic { font-weight: 600; }
+@media (min-width: 700px) {
+  .essay-mock-section-a,
+  .essay-mock-section-b { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

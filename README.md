@@ -123,7 +123,7 @@ Everything lives in `content/exams/<exam-id>/` and is built by `build_exams.py` 
 | `questions.csv` | The question bank: `id, paper, unit_code, topic, question, a, b, c, d, answer, explanation, difficulty, status`. |
 | `notes/*.html` | One short note per topic, named in `syllabus.csv`. Plain HTML (h2, p, ul, table). |
 
-`content/exams/upsc-mains/` holds the UPSC Civil Services Mains Essay paper notes. In a note fragment, the exact marker `<!--answer-upload-->` adds the handwritten answer tool. It makes a PDF in the browser with a reference code in the form `ESS-YYMMDD-XXXX`; the student shares it with the teacher on WhatsApp. Photos and PDFs are not sent to or stored by Wisrut. Keep new exam notes marked `draft` until their content has been checked.
+`content/exams/upsc-mains/` holds the UPSC Civil Services Mains Essay paper notes. Its exam page can request AI-generated mock topics; only a fixed generation prompt is sent, and results are not saved. In a note fragment, the exact marker `<!--answer-upload-->` adds the handwritten answer tool. It makes a PDF in the browser with a reference code in the form `ESS-YYMMDD-XXXX`; the student shares it with the teacher on WhatsApp. Photos and PDFs are not sent to or stored by Wisrut. Keep new exam notes marked `draft` until their content has been checked.
 
 Use the category `UPSC Civil Services` for every exam related to the UPSC Civil Services Examination, including Prelims and all Mains papers and optional subjects. Use `Class 11 Exams` for all CBSE Class 11 exams and `Class 12 Exams` for all CBSE Class 12 exams.
 
