@@ -6,6 +6,7 @@
   --tint: #eef4f5;
   --accent: #0f5c63;
   --bg: #ffffff;
+  --tile-bg: #f1f4f6;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -22,6 +23,7 @@ body {
 }
 
 body.app { background: #f7f7f7; }
+body.tile-page { background: var(--tile-bg); }
 
 main {
   max-width: 46rem;
@@ -146,6 +148,10 @@ h2 { font-size: 1.15rem; line-height: 1.3; margin: 1.5rem 0 0.5rem; }
 .card:hover { background: var(--tint); }
 .card strong { display: block; font-size: 1.05rem; margin-bottom: 0.25rem; }
 .card span { color: var(--soft); font-size: 0.9rem; }
+.tile-page .card:hover,
+.tile-page .card:focus-visible,
+.tile-page .test-tile:hover,
+.tile-page .test-tile:focus-within { background: #eaf1f3; }
 
 @media (min-width: 700px) {
   .cards { grid-template-columns: repeat(3, 1fr); }

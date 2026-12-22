@@ -163,7 +163,8 @@ def shell(title, desc, body, path, active="", wide=False, app=False,
         head += head_extra + "\n"
     head += "</head>\n"
 
-    body_class = ' class="app"' if app else ""
+    body_class = ' class="app"' if app else (
+        ' class="tile-page"' if path in ("/", "/notes/", "/tests/") else "")
     main_class = ' class="wide"' if wide else ""
     out = head
     out += "<body%s>\n" % body_class
