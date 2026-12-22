@@ -524,6 +524,7 @@ def build(h, drafts):
             cfg = {
                 "id": "%s/%s" % (ex["id"], t["id"]),
                 "exam": ex["name"], "name": t["name"], "data": dpath + "?v=" + dver,
+                "aiEndpoint": h.WORKER_URL.rstrip("/") + "/api/generate",
                 "minutes": int(t["minutes"]), "neg": t["neg"],
                 "negText": (t.get("negative") or "0"),
                 "official": bool(t.get("official")),

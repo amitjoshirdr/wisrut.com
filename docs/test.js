@@ -1,4 +1,4 @@
-/* Wisrut practice tests. Plain JavaScript, no libraries, no network calls except the question file.
+/* Wisrut practice tests. Plain JavaScript, with calls for the question file and AI variations.
    Two clocks: the test clock counts only while the test runs and stops on pause;
    the overall limit is 1.67 times the test clock and never stops.
    Progress and results stay in this browser (localStorage). Nothing is sent anywhere. */
@@ -165,6 +165,143 @@
     return qs;
   }
 
+  function variationPlan(qs) {
+    var slots = [];
+    for (var i = 0; i < qs.length; i++) slots.push(i);
+    shuffle(slots);
+    var currentCount = Math.round(qs.length * 0.15);
+    var paraphraseCount = Math.min(Math.round(qs.length * 0.4), qs.length - currentCount);
+    return {
+      current: slots.slice(0, currentCount),
+      paraphrase: slots.slice(currentCount, currentCount + paraphraseCount)
+    };
+  }
+
+  function parseVariations(raw, currentCount, paraphraseQs) {
+    var first = raw.indexOf("{"), last = raw.lastIndexOf("}");
+    if (first < 0 || last <= first) throw new Error("The AI returned an unexpected format.");
+    var data;
+    try { data = JSON.parse(raw.slice(first, last + 1)); }
+    catch (err) { throw new Error("The AI returned invalid JSON."); }
+    if (!data || !Array.isArray(data.currentQuestions) || data.currentQuestions.length !== currentCount ||
+        !Array.isArray(data.paraphrases) || data.paraphrases.length !== paraphraseQs.length) {
+      throw new Error("The AI did not return the requested number of questions.");
+    }
+
+    var allowedSources = ["gov.in", "nic.in", "rbi.org.in", "isro.gov.in", "eci.gov.in", "pib.gov.in"];
+    var minDate = Date.now() - 90 * 24 * 60 * 60 * 1000;
+    var current = data.currentQuestions.map(function (item) {
+      if (!item || typeof item.question !== "string" || !item.question.trim() || item.question.length > 500 ||
+          !Array.isArray(item.options) || item.options.length !== 4 ||
+          item.options.some(function (option) { return typeof option !== "string" || !option.trim() || option.length > 300; }) ||
+          !/^[ABCD]$/.test(item.answer || "") ||
+          typeof item.explanation !== "string" || !item.explanation.trim() || item.explanation.length > 1200 ||
+          typeof item.sourceTitle !== "string" || !item.sourceTitle.trim() || item.sourceTitle.length > 200 ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(item.sourceDate || "")) {
+        throw new Error("The AI returned an incomplete current-affairs question.");
+      }
+      var sourceDate = Date.parse(item.sourceDate + "T00:00:00Z");
+      if (isNaN(sourceDate) || sourceDate < minDate || sourceDate > Date.now() + 24 * 60 * 60 * 1000) {
+        throw new Error("The AI did not provide a recent source date.");
+      }
+      var sourceUrl;
+      try { sourceUrl = new URL(item.sourceUrl); }
+      catch (err) { throw new Error("The AI returned an invalid source link."); }
+      var trustedHost = allowedSources.some(function (domain) {
+        return sourceUrl.hostname === domain || sourceUrl.hostname.slice(-(domain.length + 1)) === "." + domain;
+      });
+      if (sourceUrl.protocol !== "https:" || !trustedHost) {
+        throw new Error("The AI source link must be from an official Indian government source.");
+      }
+      return {
+        q: item.question.trim(), o: item.options.map(function (option) { return option.trim(); }),
+        a: "ABCD".indexOf(item.answer), e: item.explanation.trim(),
+        src: sourceUrl.href, srcTitle: item.sourceTitle.trim(), srcDate: item.sourceDate
+      };
+    });
+
+    var expected = {};
+    paraphraseQs.forEach(function (q) { expected[q.i] = q; });
+    var seen = {};
+    var paraphrases = data.paraphrases.map(function (item) {
+      var original = item && expected[item.id];
+      if (!original || seen[item.id] || typeof item.question !== "string" ||
+          !item.question.trim() || item.question.length > 500 ||
+          item.question.trim().toLowerCase() === original.q.trim().toLowerCase()) {
+        throw new Error("The AI returned an invalid or unchanged paraphrase.");
+      }
+      seen[item.id] = true;
+      return { id: item.id, q: item.question.trim() };
+    });
+    if (paraphrases.length !== paraphraseQs.length) throw new Error("The AI missed a requested paraphrase.");
+    return { current: current, paraphrases: paraphrases };
+  }
+
+  function addVariations(qs) {
+    var slots = variationPlan(qs);
+    var currentCount = slots.current.length;
+    var paraphraseQs = slots.paraphrase.map(function (idx) { return qs[idx]; });
+    if (!currentCount && !paraphraseQs.length) return Promise.resolve(qs);
+    if (!cfg.aiEndpoint) return Promise.reject(new Error("The AI question service is not configured."));
+
+    var prompt = {
+      asOf: new Date().toISOString().slice(0, 10),
+      currentQuestionCount: currentCount,
+      paraphraseCount: paraphraseQs.length,
+      paraphraseQuestions: paraphraseQs.map(function (q) {
+        return { id: q.i, topic: q.t, unit: q.u, question: q.q };
+      })
+    };
+    var requestText = "Create exactly " + currentCount + " multiple-choice questions about important events in India " +
+      "from the last 90 days that a civil servant or student should know. Use only verifiable official Indian sources " +
+      "(government, PIB, RBI, ISRO or Election Commission pages). Each question must have exactly four concise options, " +
+      "one unambiguous correct answer, and a short factual explanation. Do not invent dates, outcomes or statistics. " +
+      "Include the official source title, HTTPS URL and publication date (YYYY-MM-DD) for each question. " +
+      "Also paraphrase each supplied question stem only: preserve its exact meaning, facts and difficulty; do not answer it, " +
+      "add facts, or change options. Return only JSON with this shape: " +
+      "{\"currentQuestions\":[{\"question\":\"...\",\"options\":[\"...\",\"...\",\"...\",\"...\"],\"answer\":\"A\"," +
+      "\"explanation\":\"...\",\"sourceTitle\":\"...\",\"sourceUrl\":\"https://...\",\"sourceDate\":\"YYYY-MM-DD\"}]," +
+      "\"paraphrases\":[{\"id\":\"...\",\"question\":\"...\"}]}. " +
+      "Use the supplied data and do not include any extra fields: " + JSON.stringify(prompt);
+    var controller = new AbortController();
+    var timeout = window.setTimeout(function () { controller.abort(); }, 90000);
+    return fetch(cfg.aiEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "auto",
+        prompt: requestText,
+        max_tokens: Math.min(6000, 500 + currentCount * 300 + paraphraseQs.length * 100),
+        stream: false
+      }),
+      signal: controller.signal
+    }).then(function (response) {
+      if (!response.ok) throw new Error("The AI service returned status " + response.status + ".");
+      return response.json();
+    }).then(function (data) {
+      if (!data || typeof data.response !== "string") throw new Error("The AI service returned an unexpected response.");
+      var variations = parseVariations(data.response, currentCount, paraphraseQs);
+      var result = qs.map(function (q) {
+        return { i: q.i, p: q.p, pn: q.pn, u: q.u, t: q.t, q: q.q, o: q.o.slice(), a: q.a, e: q.e, m: q.m, s: q.s };
+      });
+      variations.paraphrases.forEach(function (variation) {
+        var idx = result.findIndex(function (q) { return q.i === variation.id; });
+        result[idx].q = variation.q;
+        result[idx].v = "AI-reworded";
+      });
+      variations.current.forEach(function (question, index) {
+        var slot = slots.current[index], original = result[slot];
+        result[slot] = {
+          i: "ai-current-" + Date.now().toString(36) + "-" + index,
+          p: original.p, pn: original.pn, u: "Current affairs", t: "India",
+          q: question.q, o: question.o, a: question.a, e: question.e, m: original.m, s: "ai",
+          v: "AI current affairs", src: question.src, srcTitle: question.srcTitle, srcDate: question.srcDate
+        };
+      });
+      return result;
+    }).finally(function () { window.clearTimeout(timeout); });
+  }
+
   function scaledMinutes(n) {
     return Math.max(1, Math.ceil(cfg.minutes * n / cfg.officialQuestions));
   }
@@ -196,6 +333,11 @@
     var mk = "Each correct answer earns " + uniq.join(" or ") + " marks";
     var neg = cfg.neg > 0 ? " Each wrong answer loses " + cfg.negText + " of that question\u2019s marks. Unattempted questions lose nothing." : " There is no negative marking.";
     ul.appendChild(el("li", null, mk + "." + neg));
+    var variations = variationPlan(qs);
+    ul.appendChild(el("li", null, "For this attempt, " + variations.current.length +
+      " AI-generated current-affairs question(s) and " + variations.paraphrase.length +
+      " AI-reworded question(s) will be prepared. AI questions include official-source links in the answer review; verify current-affairs details."));
+    ul.appendChild(el("li", null, "The AI request sends selected question text to Wisrut\u2019s AI service. Your answers and results are not sent."));
     var t4 = el("li");
     t4.appendChild(el("strong", null, "Your progress stays in this browser only. "));
     t4.appendChild(document.createTextNode("Every answer is saved as you tap it. You can pause or close the page and continue later on this same phone or computer, in the same browser. If you clear site data, use a private window or switch device, a test in progress is lost. Wisrut does not keep your answers or results."));
@@ -206,17 +348,40 @@
     if (!store()) app.appendChild(el("p", "notice warn", "Your browser is blocking saved data. You can still take the test, but you cannot pause and come back after closing the page."));
     var go = el("button", "btn", "Start the test");
     go.type = "button";
-    go.addEventListener("click", function () { begin(qs, mins); });
+    var status = el("p", "notice warn", "");
+    status.hidden = true;
+    var fallback = null;
+    go.addEventListener("click", function () {
+      go.disabled = true;
+      go.textContent = "Preparing AI questions\u2026";
+      status.hidden = false;
+      status.textContent = "Preparing the current-affairs questions and paraphrases. This may take a little while.";
+      addVariations(qs).then(function (varied) {
+        begin(varied, mins, true);
+      }).catch(function (err) {
+        go.disabled = false;
+        go.textContent = "Retry AI variation";
+        status.textContent = "Could not prepare AI variations: " +
+          (err && err.name === "AbortError" ? "The request timed out." : (err && err.message) || "Please try again.");
+        if (!fallback) {
+          fallback = el("button", "btn ghost", "Start with bank questions only");
+          fallback.type = "button";
+          fallback.addEventListener("click", function () { begin(qs, mins, false); });
+          app.insertBefore(fallback, status);
+        }
+      });
+    });
     app.appendChild(go);
+    app.appendChild(status);
   }
 
-  function begin(qs, mins) {
+  function begin(qs, mins, aiVariationApplied) {
     var now = Date.now();
     st = {
       v: 1, id: cfg.id, exam: cfg.exam, name: cfg.name, status: "running",
       startedAt: now, activeMs: 0, runSince: now, lastSeen: now,
       limitMs: mins * 60000, cur: 0, ans: {}, mark: {}, neg: cfg.neg, negText: cfg.negText,
-      qualifying: cfg.qualifying, qs: qs, mins: mins
+      qualifying: cfg.qualifying, qs: qs, mins: mins, aiVariationApplied: aiVariationApplied
     };
     save(QKEY, qs);
     persist();
@@ -342,6 +507,7 @@
     var multi = cfg.sections.length > 1;
     var meta = "Question " + (st.cur + 1) + " of " + st.qs.length + " \u00b7 " + (multi ? q.pn + " \u00b7 " : "") + q.u;
     main.appendChild(el("p", "meta", meta));
+    if (q.v) main.appendChild(el("p", "small", q.v));
     main.appendChild(el("p", "t-text", q.q));
     var group = el("div", "t-opts");
     group.setAttribute("role", "radiogroup");
@@ -542,6 +708,9 @@
     clear(app);
     var multi = cfg.sections.length > 1;
     app.appendChild(el("h2", null, "Your result"));
+    if (!st.aiVariationApplied) {
+      app.appendChild(el("p", "notice warn", "AI variation was unavailable for this attempt; the test used questions from the published bank."));
+    }
     var why = { time: "Your test clock ran out, so the test was submitted with your saved answers.",
                 window: "The overall time limit ended, so the test was submitted with your saved answers." }[st.endReason];
     if (why) app.appendChild(el("p", "notice", why));
@@ -600,7 +769,8 @@
         if (current === "ok" && state !== "ok") return;
         shown++;
         var item = el("div", "t-rev " + state);
-        item.appendChild(el("p", "meta", "Question " + (idx + 1) + " \u00b7 " + (multi ? q.pn + " \u00b7 " : "") + q.u + " \u00b7 " + q.i));
+        item.appendChild(el("p", "meta", "Question " + (idx + 1) + " \u00b7 " + (multi ? q.pn + " \u00b7 " : "") +
+          q.u + " \u00b7 " + q.i + (q.v ? " \u00b7 " + q.v : "")));
         item.appendChild(el("p", "t-text", q.q));
         var ul = el("ul", "t-revopts");
         q.o.forEach(function (txt, k) {
@@ -615,6 +785,13 @@
         var res = state === "ok" ? "Right: +" + num(q.m) + " marks." : (state === "wrong" ? "Wrong: " + (st.neg ? "\u2212" + num(q.m * st.neg) + " marks." : "no marks lost.") : "Not attempted: no marks.");
         item.appendChild(el("p", "small", res));
         if (q.e) item.appendChild(el("p", "t-exp", "Explanation: " + q.e));
+        if (q.src) {
+          var source = el("a", "small", "Official source: " + q.srcTitle + " (" + q.srcDate + ")");
+          source.href = q.src;
+          source.target = "_blank";
+          source.rel = "noopener";
+          item.appendChild(source);
+        }
         list.appendChild(item);
       });
       if (!shown) list.appendChild(el("p", null, current === "ok" ? "No right answers to show." : "Nothing to review here. Well done."));
