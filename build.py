@@ -42,6 +42,7 @@ ANALYTICS = (
 RAZORPAY_ID = "pl_T1cW8snj5ecBYS"
 
 NAV = [
+    ("Notes", "/notes/"),
     ("Support", "/support/"),
 ]
 FOOT = [
@@ -52,6 +53,7 @@ FOOT = [
     ("For businesses", "/for-business/"),
     ("Developers", "/developers/"),
 ]
+WHATSAPP_FEEDBACK = "https://wa.me/918384849799?text=Feedback%20on%20Wisrut%3A%20"
 REDIRECTS = [
     ("/margo.html", "/current-affairs/"),
     ("/search.html", "/search/"),
@@ -139,6 +141,9 @@ def shell(title, desc, body, path, active="", wide=False, app=False,
         nav += '<a href="%s"%s>%s</a>' % (url, cur, e(label))
     foot = ""
     for label, url in FOOT:
+        if label == "Developers":
+            foot += ('<a href="%s" target="_blank" rel="noopener">Send feedback on WhatsApp</a>'
+                     % e(WHATSAPP_FEEDBACK))
         foot += '<a href="%s">%s</a>' % (url, e(label))
 
     head = "<!doctype html>\n"
@@ -274,6 +279,8 @@ PRIVACY_EXTRA = (
     "<p>We use Cloudflare Web Analytics to count visits and see which pages are read. "
     "It does not use cookies and does not track individual people across websites. "
     "It records page views, the country, the type of device and the page that sent the visitor.</p>"
+    "<p>If you choose to message us on WhatsApp, WhatsApp and Meta handle that message under their own policies, "
+    "and we see your number and your message.</p>"
 )
 
 
@@ -405,8 +412,8 @@ def scope_css(css):
     """Limit a page's own CSS to the note body, so it cannot restyle the site.
 
     Rules for html, body and :root keep only custom properties (--name).
-    Dark-mode rules, animations, transitions, @import and @font-face are dropped,
-    because the site has one light theme and no web fonts.
+    Dark-mode rules, gradients, animations, transitions, @import and @font-face
+    are dropped, because the site has one light theme and no web fonts.
     """
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     css = re.sub(r"@(?:import|charset)[^;]*;", "", css)
@@ -421,6 +428,7 @@ def scope_css(css):
             continue
         decls = [d.strip() for d in block.split(";") if d.strip()]
         decls = [d for d in decls if not re.match(r"(animation|transition)", d, re.I)]
+        decls = [d for d in decls if not re.search(r"gradient\s*\(", d, re.I)]
         sels = []
         for sel in prelude.split(","):
             sel = sel.strip()
@@ -460,6 +468,7 @@ def clean_body(raw, name):
     body = m.group(1) if m else raw
     body = re.sub(r"<style\b.*?</style>", "", body, flags=re.S | re.I)
     body = re.sub(r"<h1\b([^>]*)>(.*?)</h1>", r'<h2 class="guide-title"\1>\2</h2>', body, count=1, flags=re.S | re.I)
+    body = body.replace("Advertisement, campus recruitment", "Job posting, campus recruitment")
     for src in re.findall(r"<script\b[^>]*\bsrc\s*=\s*[\"']?(https?:[^\"' >]+)", body, re.I):
         print("WARNING: %s loads a script from %s. The site rules ask for no external JavaScript." % (name, src))
     mb = re.search(r"<body\b", raw, re.I)
@@ -559,7 +568,8 @@ def publish_assets(body, folder, note_title):
 def note_page(n, sem_path, subj_path, siblings, idx, urls):
     uni, course, sem, subj = n["university"], n["course"], n["semester"], n["subject"]
     parts = [crumbs([
-        ("University notes", "/notes/"), (uni, None), (course, None),
+        ("Home", "/"), ("Notes", "/notes/"),
+        ("University notes", "/notes/university/"), (uni, None), (course, None),
         (sem, sem_path), (subj, subj_path), (n["title"], None),
     ])]
     parts.append("<h1>%s</h1>" % e(n["title"]))
@@ -665,7 +675,11 @@ def build_notes(notes, tree, urls):
                              % (e(sem_path), e(c["name"]), MIDDOT, e(s["name"]), e(u["name"])))
 
                 # Semester page
-                body = crumbs([("University notes", "/notes/"), (u["name"], None), (c["name"], None), (s["name"], None)])
+                body = crumbs([
+                    ("Home", "/"), ("Notes", "/notes/"),
+                    ("University notes", "/notes/university/"),
+                    (u["name"], None), (c["name"], None), (s["name"], None),
+                ])
                 body += "<h1>%s %s %s</h1>" % (e(c["name"]), MIDDOT, e(s["name"]))
                 body += '<p class="lead">%s</p>' % e(u["name"])
                 rows = ""
@@ -682,8 +696,12 @@ def build_notes(notes, tree, urls):
                 for sub in s["kids"].values():
                     sub_path = sem_path + sub["slug"] + "/"
                     # Subject page
-                    body = crumbs([("University notes", "/notes/"), (u["name"], None), (c["name"], None),
-                                   (s["name"], sem_path), (sub["name"], None)])
+                    body = crumbs([
+                        ("Home", "/"), ("Notes", "/notes/"),
+                        ("University notes", "/notes/university/"),
+                        (u["name"], None), (c["name"], None),
+                        (s["name"], sem_path), (sub["name"], None),
+                    ])
                     body += "<h1>%s</h1>" % e(sub["name"])
                     body += '<p class="lead">%s %s %s %s %s</p>' % (
                         e(c["name"]), MIDDOT, e(s["name"]), MIDDOT, e(u["name"]))
@@ -701,8 +719,12 @@ def build_notes(notes, tree, urls):
                     for idx, n in enumerate(sub["notes"]):
                         note_page(n, sem_path, sub_path, sub["notes"], idx, urls)
 
-    # Hub
-    body = "<h1>University notes</h1>"
+    # University notes selector and semester list
+    body = crumbs([
+        ("Home", "/"), ("Notes", "/notes/"),
+        ("University notes", "/notes/university/"),
+    ])
+    body += "<h1>University notes</h1>"
     body += '<p class="lead">Pick your university, course and semester.</p>'
     if notes:
         body += ('<form class="pick" id="pick" hidden>'
@@ -716,9 +738,20 @@ def build_notes(notes, tree, urls):
         body += "<script>\n%s\n</script>" % HUB_JS.replace("__TREE__", tree_json)
     else:
         body += "<p>No notes have been added yet.</p>"
-    write("/notes/", shell("University notes %s Wisrut" % MIDDOT,
-                           "Pick your university, course and semester to find free university notes.",
-                           body, "/notes/", active="/notes/"))
+    write("/notes/university/", shell("University notes %s Wisrut" % MIDDOT,
+                                      "Pick your university, course and semester to find free university notes.",
+                                      body, "/notes/university/", active="/notes/"))
+
+    hub = "<h1>Notes</h1>"
+    hub += '<p class="lead">Browse notes for competitive exams, universities and schools.</p>'
+    hub += '<div class="cards">'
+    hub += '<a class="card" href="/exam-notes/"><strong>Exam notes</strong><span>UGC NET, UPSC and more</span></a>'
+    hub += '<a class="card" href="/notes/university/"><strong>University notes</strong><span>Semester-wise guides for your course</span></a>'
+    hub += '<a class="card" href="/school-notes/"><strong>School notes</strong><span>CBSE Class 11 &amp; 12 notes and practice</span></a>'
+    hub += "</div>"
+    write("/notes/", shell("Notes %s Wisrut" % MIDDOT,
+                           "Exam, university and school notes.",
+                           hub, "/notes/", active="/notes/"))
 
 
 # ---------------------------------------------------------------------------
@@ -728,12 +761,10 @@ def build_home(notes):
     body = "<h1>Ace your Exams</h1>"
     body += '<p class="lead">Study, practise, and stay current—all in one place.</p>'
     body += '<div class="cards">'
+    body += '<a class="card" href="/notes/"><strong>Notes</strong><span>Exam, university and school notes</span></a>'
     body += '<a class="card" href="/tests/"><strong>Test yourself</strong><span>Timed practice tests with explanations</span></a>'
-    body += '<a class="card" href="/exam-notes/"><strong>Exam notes</strong><span>UGC NET, UPSC and more</span></a>'
-    body += '<a class="card" href="/school-notes/"><strong>School notes</strong><span>CBSE Class 11 &amp; 12 notes and practice</span></a>'
     body += '<a class="card" href="/current-affairs/"><strong>Current affairs</strong><span>Daily brief for exam preparation</span></a>'
     body += '<a class="card" href="/search/"><strong>Search</strong><span>Ask a question, get an AI answer</span></a>'
-    body += '<a class="card" href="/notes/"><strong>University notes</strong><span>Semester-wise guides for your course</span></a>'
     body += "</div>"
     write("/", shell("Wisrut %s Ace your Exams" % MIDDOT,
                      "Free exam notes and guides that follow your syllabus, AI answers for your doubts, and daily current affairs, for college students in India.",
@@ -935,8 +966,9 @@ def redirect_page(new):
         '<meta http-equiv="refresh" content="0; url=%s">\n'
         "</head>\n<body>\n"
         '<p>This page has moved to <a href="%s">%s</a>.</p>\n'
+        '<footer class="site"><a href="%s" target="_blank" rel="noopener">Send feedback on WhatsApp</a></footer>\n'
         "</body>\n</html>\n"
-        % (ADSENSE, e(SITE + new), e(new), e(new), e(new))
+        % (ADSENSE, e(SITE + new), e(new), e(new), e(new), e(WHATSAPP_FEEDBACK))
     )
 
 
@@ -957,7 +989,7 @@ def write_support_files(urls):
 
     write("/robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE)
 
-    fixed = ["/", "/notes/", "/current-affairs/", "/search/", "/support/", "/about/",
+    fixed = ["/", "/notes/", "/notes/university/", "/current-affairs/", "/search/", "/support/", "/about/",
              "/contact/", "/report/", "/privacy/", "/terms/", "/for-business/",
              "/exam-notes/", "/tests/"]
     seen = set()

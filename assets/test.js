@@ -56,58 +56,53 @@
   // ---------------------------------------------------------------- history list on /tests/
   function renderHistory(box) {
     var hist = load(HIST_KEY) || [];
-    var s = store();
-    var running = [];
-    if (s) {
-      for (var i = 0; i < s.length; i++) {
-        var k = s.key(i);
-        if (k && k.indexOf(PREFIX) === 0) {
-          var st = load(k);
-          if (st && (st.status === "running" || st.status === "paused")) running.push(st);
-        }
-      }
-    }
-    if (!hist.length && !running.length) return;
+    if (!hist.length) return;
     clear(box);
     box.hidden = false;
-    if (running.length) {
-      box.appendChild(el("h2", null, "Continue your test"));
-      var ul = el("ul", "list tests");
-      running.forEach(function (st) {
-        var li = el("li");
-        var a = el("a");
-        a.href = "/tests/" + st.id + "/";
-        a.appendChild(el("span", null, st.exam + ": " + st.name));
-        a.appendChild(el("span", "small", "In progress"));
-        li.appendChild(a);
-        ul.appendChild(li);
-      });
-      box.appendChild(ul);
-    }
-    if (hist.length) {
-      box.appendChild(el("h2", null, "Your recent results"));
-      box.appendChild(el("p", "small", "Saved in this browser only."));
-      var ul2 = el("ul", "list tests");
-      hist.slice(0, 10).forEach(function (r) {
-        var li = el("li");
-        var a = el("a");
-        a.href = "/tests/" + r.id + "/";
-        a.appendChild(el("span", null, r.exam + ": " + r.name));
-        var d = new Date(r.at);
-        a.appendChild(el("span", "small", num(r.score) + " / " + num(r.max) + " \u00b7 " + d.toLocaleDateString()));
-        li.appendChild(a);
-        ul2.appendChild(li);
-      });
-      box.appendChild(ul2);
-      var clr = el("button", "btn ghost", "Clear this list");
-      clr.type = "button";
-      clr.addEventListener("click", function () { drop(HIST_KEY); box.hidden = true; });
-      box.appendChild(clr);
+    box.appendChild(el("h2", null, "Your recent results"));
+    box.appendChild(el("p", "small", "Saved in this browser only."));
+    var ul = el("ul", "list tests");
+    hist.slice(0, 10).forEach(function (r) {
+      var li = el("li");
+      var a = el("a");
+      a.href = "/tests/" + r.id + "/";
+      a.appendChild(el("span", null, r.exam + ": " + r.name));
+      var d = new Date(r.at);
+      a.appendChild(el("span", "small", num(r.score) + " / " + num(r.max) + " \u00b7 " + d.toLocaleDateString()));
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    var clr = el("button", "btn ghost", "Clear this list");
+    clr.type = "button";
+    clr.addEventListener("click", function () { drop(HIST_KEY); box.hidden = true; });
+    box.appendChild(clr);
+  }
+
+  function markInProgressTiles() {
+    var s = store();
+    if (!s) return;
+    var tiles = document.getElementsByClassName("test-tile");
+    for (var i = 0; i < s.length; i++) {
+      var key = s.key(i);
+      if (!key || key.indexOf(PREFIX) !== 0) continue;
+      var state = load(key);
+      if (!state || (state.status !== "running" && state.status !== "paused")) continue;
+      for (var j = 0; j < tiles.length; j++) {
+        if (tiles[j].getAttribute("data-test-id") !== state.id) continue;
+        var heading = tiles[j].getElementsByTagName("h3")[0];
+        var link = tiles[j].getElementsByClassName("test-start")[0];
+        if (heading && link) {
+          tiles[j].insertBefore(el("span", "tag test-progress", "In progress"), heading.nextSibling);
+          link.textContent = "Resume";
+        }
+      }
     }
   }
 
   var hbox = document.getElementById("test-history");
   if (hbox) renderHistory(hbox);
+  markInProgressTiles();
 
   var app = document.getElementById("test-app");
   var cfgEl = document.getElementById("test-config");
@@ -646,6 +641,11 @@
     again.addEventListener("click", function () { drop(KEY); drop(QKEY); st = null; showStart(); window.scrollTo(0, 0); });
     app.appendChild(again);
     app.appendChild(el("p", "small", "Starting a new test removes this result from this page. Your score stays in the recent results list on the Tests page."));
+    var feedback = el("a", "btn ghost", "Send feedback on WhatsApp");
+    feedback.href = "https://wa.me/918384849799?text=Feedback%20on%20Wisrut%3A%20";
+    feedback.target = "_blank";
+    feedback.rel = "noopener";
+    app.appendChild(feedback);
     window.scrollTo(0, 0);
   }
 

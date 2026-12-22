@@ -360,32 +360,39 @@ def build(h, drafts):
 
     # ------------------------------------------------------------------ Tests
     tb = "<h1>Test yourself</h1>"
-    tb += '<p class="lead">Practice tests for competitive exams and school subjects, with a score, a unit-wise breakdown and answer explanations.</p>'
+    tb += '<p class="lead">Practice tests for competitive exams, with a score, a unit-wise breakdown and answer explanations.</p>'
     tb += preview_note
     tb += '<div class="sum"><h2>How the tests work</h2><ul>'
-    tb += "<li>Each test has a <strong>test clock</strong> that stops when you pause, and an <strong>overall limit</strong> of 1.67 times that clock (rounded to the nearest half hour, and always longer) that keeps running.</li>"
-    tb += "<li>Your progress and results are saved <strong>in this browser only</strong>. Wisrut does not keep them. Use the same browser and do not clear site data until you finish.</li>"
+    tb += "<li>Each test has a test clock. You can pause it. A longer overall limit keeps running, so finish the test in one sitting.</li>"
+    tb += "<li>Your progress and results are saved in this browser only. Wisrut does not keep them. Use the same browser and do not clear site data until you finish.</li>"
     tb += "<li>Questions may still be under teacher review. These are practice tests, not official papers.</li>"
     tb += "</ul></div>"
     tb += '<p class="small">Objective tests only for now. Written (subjective) tests, marked against a rubric, are coming.</p>'
-    tb += '<div id="test-history" class="history" hidden></div>'
     for ex in exams:
         if not ex["tests"]:
             continue
         tb += '<h2 id="%s">%s</h2>' % (e(ex["id"]), e(ex["name"]))
-        tb += '<ul class="list tests">'
+        tb += '<div class="test-grid">'
         for t in ex["tests"]:
             tpath = "/tests/%s/%s/" % (ex["id"], t["id"])
+            test_id = "%s/%s" % (ex["id"], t["id"])
+            tb += '<article class="test-tile" data-test-id="%s">' % e(test_id)
+            tb += "<h3>%s</h3>" % e(t["name"])
             if t["available"] > 0:
-                tb += ('<li><a href="%s"><span>%s</span><span class="small">%d questions %s %s</span></a></li>' % (
-                    e(tpath), e(t["name"]), t["available"], mid,
-                    e(_minutes_text(max(1, -(-int(t["minutes"]) * t["available"] // t["official_questions"]))))))
+                minutes = max(1, -(-int(t["minutes"]) * t["available"] // t["official_questions"]))
+                tb += '<p class="test-meta">%d questions %s %s</p>' % (
+                    t["available"], mid, e(_minutes_text(minutes)))
+                tb += '<a class="btn test-start" href="%s">Start</a>' % e(tpath)
             else:
-                tb += ('<li><span class="soon"><span>%s</span><span class="small">Questions are being reviewed</span></span></li>'
-                       % e(t["name"]))
-        tb += "</ul>"
+                tb += '<p class="test-meta">Questions are being reviewed</p>'
+                tb += '<button class="btn test-start" type="button" disabled>Coming soon</button>'
+            tb += "</article>"
+        tb += "</div>"
     if not exams:
         tb += "<p>Tests are being prepared.</p>"
+    tb += '<div id="test-history" class="history" hidden></div>'
+    tb += ('<p class="test-feedback"><a href="https://wa.me/918384849799?text=Feedback%20on%20Wisrut%3A%20" '
+           'target="_blank" rel="noopener">Send feedback on WhatsApp</a></p>')
     write("/tests/", shell_page("Test yourself %s Wisrut" % mid,
           "Free timed practice tests for UGC NET and UPSC with pause and resume, scores and explanations.",
           tb + '<script src="/test.js?v=%s" defer></script>' % jsver, "/tests/", "/tests/"))

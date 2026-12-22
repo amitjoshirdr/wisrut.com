@@ -70,6 +70,21 @@ DNS stays as it is in Cloudflare: four `A` records to GitHub's addresses and a `
 
 GitHub Pages does not read `_redirects`. For each old address (`/margo.html`, `/search.html`, `/privacy.html`, `/terms.html`) the build writes a small page that sends visitors to the new address. The `REDIRECTS` list in `build.py` controls this.
 
+## Pages and addresses
+
+| Page | Address |
+|---|---|
+| Home | `/` |
+| Notes hub | `/notes/` |
+| Exam notes | `/exam-notes/` |
+| University notes and semester selector | `/notes/university/` |
+| School notes | `/school-notes/` |
+| Test yourself | `/tests/` |
+| Current affairs | `/current-affairs/` |
+| Search | `/search/` |
+
+Individual university notes keep their existing addresses under `/notes/college/`.
+
 ## Rules
 
 - Never edit anything in `docs/`. It is wiped on every build.
