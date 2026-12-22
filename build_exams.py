@@ -282,6 +282,16 @@ def build(h, drafts):
             b += "</tbody></table></div>"
             if ex.get("pattern_note"):
                 b += '<p class="small">%s</p>' % e(ex["pattern_note"])
+        elif ex.get("pattern_table"):
+            b += "<h2>Exam pattern</h2>"
+            b += '<div class="tablewrap"><table class="plain"><thead><tr><th>Paper</th><th>Pattern</th><th>Marks</th><th>Time</th></tr></thead><tbody>'
+            for row in ex["pattern_table"]:
+                b += "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+                    e(row.get("paper", "")), e(row.get("pattern", "")),
+                    e(row.get("marks", "")), e(row.get("time", "")))
+            b += "</tbody></table></div>"
+            if ex.get("pattern_note"):
+                b += '<p class="small">%s</p>' % e(ex["pattern_note"])
         if ex["tests"]:
             b += '<p><a class="btn" href="/tests/#%s">Take a practice test</a></p>' % e(ex["id"])
 
@@ -343,8 +353,39 @@ def build(h, drafts):
             nb += '<p class="meta">%s %s %s</p>' % (e(ex["papers"].get(r["paper"], r["paper"])), mid, e(unit_name))
             if r.get("note_status", "").lower() != "reviewed":
                 nb += '<p class="notice"><strong>Draft.</strong> This note has not been checked yet. Compare it with the official syllabus and your textbook.</p>'
+            has_upload = "<!--answer-upload-->" in inner
+            if has_upload:
+                marker = '<section class="answer-upload" data-topic="%s">' % e(r["topic"])
+                marker += '<h2>Write on paper and send to the teacher</h2>'
+                marker += '<ol class="answer-upload-steps">'
+                marker += "<li>Write your essay by hand on paper.</li>"
+                marker += "<li>Take clear photos of each page, in order.</li>"
+                marker += '<li>Add them here, make the PDF and share it on WhatsApp to +91 83848 49799 (Mr Amit Joshi).</li>'
+                marker += "<li>The reviewer replies on WhatsApp. Quote your reference code.</li>"
+                marker += "</ol>"
+                marker += ('<p class="notice">Your photos stay on your phone until you share them. Wisrut does not '
+                           'receive or store them. Reply time is not guaranteed. This is free practice feedback, '
+                           'not an official evaluation.</p>')
+                marker += '<div class="answer-upload-controls">'
+                marker += '<input class="answer-upload-input" id="answer-upload-files" type="file" accept="image/*" multiple>'
+                marker += '<label class="btn answer-upload-add" for="answer-upload-files">Add page photos</label>'
+                marker += '<ol class="answer-upload-pages" aria-label="Added essay pages"></ol>'
+                marker += '<button class="btn answer-upload-make" type="button" disabled>Make PDF</button>'
+                marker += '<p class="answer-upload-limit" aria-live="polite"></p>'
+                marker += '<div class="answer-upload-result" hidden>'
+                marker += '<p class="answer-upload-summary"></p>'
+                marker += '<p class="answer-upload-large notice warn" hidden></p>'
+                marker += '<button class="btn answer-upload-share" type="button">Share on WhatsApp</button>'
+                marker += '<button class="btn ghost answer-upload-download" type="button">Download PDF</button>'
+                marker += '<div class="answer-upload-fallback" hidden>'
+                marker += '<p>Download the PDF, then attach it in WhatsApp using the paperclip icon.</p>'
+                marker += '<a class="answer-upload-chat" target="_blank" rel="noopener">Open WhatsApp chat</a>'
+                marker += "</div></div></div>"
+                marker += '<p class="answer-upload-status" role="status" aria-live="polite"></p></section>'
+                inner = inner.replace("<!--answer-upload-->", marker, 1)
             nb += '<div class="body">%s</div>' % inner
-            nb += '<p><a class="btn" href="/tests/#%s">Practise with a test</a></p>' % e(ex["id"])
+            if ex["tests"]:
+                nb += '<p><a class="btn" href="/tests/#%s">Practise with a test</a></p>' % e(ex["id"])
             nb += '<p><a href="%s">Report a problem with this note</a></p>' % e(h.mailto("Report: " + r["topic"]))
             prev_html = next_html = "<span></span>"
             if i > 0:
@@ -354,6 +395,13 @@ def build(h, drafts):
                 nx = note_rows[i + 1]
                 next_html = '<a href="%s">Next: %s &rarr;</a>' % (e(paths[id(nx)]), e(nx["topic"]))
             nb += '<nav class="pn" aria-label="Previous and next notes">%s%s</nav>' % (prev_html, next_html)
+            if has_upload:
+                apath = os.path.join(h.ROOT, "assets", "answer-upload.js")
+                with open(apath, "rb") as f:
+                    answer_js = f.read()
+                answer_ver = hashlib.md5(answer_js).hexdigest()[:8]
+                write("/answer-upload.js", answer_js.decode("utf-8"))
+                nb += '<script src="/answer-upload.js?v=%s" defer></script>' % answer_ver
             write(p, shell_page("%s %s %s %s Wisrut" % (r["topic"], mid, ex["name"], mid),
                   "%s: short notes for %s." % (r["topic"], ex["name"]), nb, p, "/exam-notes/"))
             urls.append(p)
@@ -367,7 +415,7 @@ def build(h, drafts):
     tb += "<li>Your progress and results are saved in this browser only. Wisrut does not keep them. Use the same browser and do not clear site data until you finish.</li>"
     tb += "<li>Questions may still be under teacher review. These are practice tests, not official papers.</li>"
     tb += "</ul></div>"
-    tb += '<p class="small">Objective tests only for now. Written (subjective) tests, marked against a rubric, are coming.</p>'
+    tb += '<p class="small">Written practice is separate from the timed objective tests.</p>'
     for ex in exams:
         if not ex["tests"]:
             continue
@@ -388,6 +436,12 @@ def build(h, drafts):
                 tb += '<button class="btn test-start" type="button" disabled>Coming soon</button>'
             tb += "</article>"
         tb += "</div>"
+    tb += "<h2>Written practice</h2>"
+    tb += '<div class="test-grid"><article class="test-tile">'
+    tb += "<h3>UPSC Mains: Essay</h3>"
+    tb += "<p class=\"test-meta\">Write by hand, send your answer for review</p>"
+    tb += '<a class="btn test-start" href="/exam-notes/upsc-mains/">Open essay practice</a>'
+    tb += "</article></div>"
     if not exams:
         tb += "<p>Tests are being prepared.</p>"
     tb += '<div id="test-history" class="history" hidden></div>'

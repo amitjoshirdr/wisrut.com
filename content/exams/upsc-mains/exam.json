@@ -1,0 +1,30 @@
+{
+  "name": "UPSC Civil Services Mains",
+  "category": "Civil services",
+  "order": 4,
+  "about": "Essay paper preparation for the UPSC Civil Services Mains.",
+  "pattern_note": "The Essay paper has two sections, A and B, with four topics each. The candidate writes one essay from each section. Each essay carries 125 marks, 250 in total, with three hours for the paper. The usual guide is about 1,000 to 1,200 words per essay. Check the current UPSC notification before you rely on this.",
+  "syllabus_note": "The Essay paper has no fixed syllabus.",
+  "official_links": [
+    {
+      "label": "UPSC official website",
+      "url": "https://upsc.gov.in/"
+    },
+    {
+      "label": "UPSC active examinations and notifications",
+      "url": "https://upsc.gov.in/examinations/active-examinations"
+    }
+  ],
+  "papers": {
+    "Essay": "Essay"
+  },
+  "pattern_table": [
+    {
+      "paper": "Essay",
+      "pattern": "Two sections, A and B; one essay from each section",
+      "marks": "250 (125 per essay)",
+      "time": "3 hours"
+    }
+  ],
+  "tests": []
+}
