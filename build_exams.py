@@ -416,32 +416,61 @@ def build(h, drafts):
     tb += "<li>Questions may still be under teacher review. These are practice tests, not official papers.</li>"
     tb += "</ul></div>"
     tb += '<p class="small">Written practice is separate from the timed objective tests.</p>'
-    for ex in exams:
-        if not ex["tests"]:
-            continue
-        tb += '<h2 id="%s">%s</h2>' % (e(ex["id"]), e(ex["name"]))
-        tb += '<div class="test-grid">'
+
+    def test_exam_section(ex, heading):
+        test_heading = "h%d" % (int(heading[1]) + 1)
+        section = '<%s id="%s">%s</%s>' % (
+            heading, e(ex["id"]), e(ex["name"]), heading)
+        section += '<div class="test-grid">'
         for t in ex["tests"]:
             tpath = "/tests/%s/%s/" % (ex["id"], t["id"])
             test_id = "%s/%s" % (ex["id"], t["id"])
-            tb += '<article class="test-tile" data-test-id="%s">' % e(test_id)
-            tb += "<h3>%s</h3>" % e(t["name"])
+            section += '<article class="test-tile" data-test-id="%s">' % e(test_id)
+            section += "<%s>%s</%s>" % (test_heading, e(t["name"]), test_heading)
             if t["available"] > 0:
                 minutes = max(1, -(-int(t["minutes"]) * t["available"] // t["official_questions"]))
-                tb += '<p class="test-meta">%d questions %s %s</p>' % (
+                section += '<p class="test-meta">%d questions %s %s</p>' % (
                     t["available"], mid, e(_minutes_text(minutes)))
-                tb += '<a class="btn test-start" href="%s">Start</a>' % e(tpath)
+                section += '<a class="btn test-start" href="%s">Start</a>' % e(tpath)
             else:
-                tb += '<p class="test-meta">Questions are being reviewed</p>'
-                tb += '<button class="btn test-start" type="button" disabled>Coming soon</button>'
-            tb += "</article>"
-        tb += "</div>"
-    tb += "<h2>Written practice</h2>"
-    tb += '<div class="test-grid"><article class="test-tile">'
-    tb += "<h3>UPSC Mains: Essay</h3>"
-    tb += "<p class=\"test-meta\">Write by hand, send your answer for review</p>"
-    tb += '<a class="btn test-start" href="/exam-notes/upsc-mains/">Open essay practice</a>'
-    tb += "</article></div>"
+                section += '<p class="test-meta">Questions are being reviewed</p>'
+                section += '<button class="btn test-start" type="button" disabled>Coming soon</button>'
+            section += "</article>"
+        section += "</div>"
+        return section
+
+    grouped_categories = ("UPSC Civil Services", "Class 11 Exams", "Class 12 Exams")
+    for ex in exams:
+        if not ex["tests"] or ex["category"] in grouped_categories:
+            continue
+        tb += test_exam_section(ex, "h2")
+
+    upsc_exams = [ex for ex in exams if ex["category"] == "UPSC Civil Services" and ex["tests"]]
+    if upsc_exams:
+        tb += '<details class="test-category">'
+        tb += '<summary><h2>UPSC Civil Services</h2><span>Prelims, Mains optional tests and Essay written practice</span></summary>'
+        tb += '<div class="test-category-content">'
+        for ex in upsc_exams:
+            tb += test_exam_section(ex, "h3")
+        tb += "<h3>Written practice</h3>"
+        tb += '<div class="test-grid"><article class="test-tile">'
+        tb += "<h4>UPSC Mains: Essay</h4>"
+        tb += "<p class=\"test-meta\">Write by hand, send your answer for review</p>"
+        tb += '<a class="btn test-start" href="/exam-notes/upsc-mains/">Open essay practice</a>'
+        tb += "</article></div></div></details>"
+
+    cbse_exams = [ex for ex in exams if ex["category"] in ("Class 11 Exams", "Class 12 Exams") and ex["tests"]]
+    if cbse_exams:
+        tb += '<details class="test-category">'
+        tb += '<summary><h2>CBSE</h2><span>Class 11 and Class 12 practice tests</span></summary>'
+        tb += '<div class="test-category-content">'
+        for category in ("Class 11 Exams", "Class 12 Exams"):
+            class_exams = [ex for ex in cbse_exams if ex["category"] == category]
+            if class_exams:
+                tb += "<h3>%s</h3>" % e(category)
+                for ex in class_exams:
+                    tb += test_exam_section(ex, "h4")
+        tb += "</div></details>"
     if not exams:
         tb += "<p>Tests are being prepared.</p>"
     tb += '<div id="test-history" class="history" hidden></div>'

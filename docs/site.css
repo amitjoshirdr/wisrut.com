@@ -424,7 +424,7 @@ input:focus-visible, textarea:focus-visible {
 .tag { display: inline-block; padding: 0 0.4rem; margin-left: 0.3rem; font-size: 0.75rem; border: 1px solid #b45309; border-radius: 4px; color: #92400e; background: #fff7ed; vertical-align: middle; }
 .test-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin: 0.75rem 0 1.5rem; }
 .test-tile { min-width: 0; min-height: 9rem; padding: 1rem; border: 1px solid var(--line); border-radius: 8px; background: #ffffff; overflow-wrap: anywhere; }
-.test-tile h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.test-tile h3, .test-tile h4, .test-tile h5 { margin: 0 0 0.4rem; color: var(--ink); font-size: 1rem; }
 .test-meta { min-height: 1.5rem; margin: 0.25rem 0 0.75rem; color: var(--soft); font-size: 0.875rem; }
 .test-progress { display: table; margin: 0 0 0.5rem; font-size: 0.875rem; }
 .test-start { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; font-size: 1rem; }
@@ -583,3 +583,24 @@ h4 { font-size: 0.98rem; margin: 0.9rem 0 0.2rem; color: var(--soft); }
   .answer-upload-pages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .answer-upload-page-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.test-category {
+  margin: 0.75rem 0 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+.test-category > summary {
+  min-height: 3.5rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+.test-category > summary h2 { display: inline; margin: 0; }
+.test-category > summary span { display: block; color: var(--soft); font-size: 0.9rem; }
+.test-category-content {
+  padding: 0 1rem 1rem;
+  border-top: 1px solid var(--line);
+}
+.test-category-content > h3 { margin-top: 1rem; }
+.test-category-content > h3:first-child { margin-top: 0.75rem; }
+.test-category-content h4 { margin-top: 0.75rem; }
