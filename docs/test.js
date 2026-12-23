@@ -53,6 +53,250 @@
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
   var LETTERS = "ABCD";
 
+  // ---------------------------------------------------------------- marking
+  function isFiniteNum(x) { return typeof x === "number" && isFinite(x); }
+  function round2(x) { return Math.round(x * 100) / 100; }
+  function toNum(x) {
+    if (typeof x === "boolean") return null;
+    if (typeof x === "number") return isFinite(x) ? x : null;
+    if (typeof x === "string") {
+      var t = x.trim();
+      if (!t) return null;
+      var n = Number(t.replace(/,/g, ""));
+      return isFinite(n) ? n : null;
+    }
+    return null;
+  }
+  function normFill(s) {
+    var t = String(s == null ? "" : s);
+    try { t = t.normalize("NFC"); } catch (err) { /* ignore */ }
+    t = t.replace(/[\u200B\u200C\u200D\uFEFF]/g, "");
+    t = t.replace(/\s+/g, " ").trim();
+    t = t.toLowerCase();
+    if (t.charAt(t.length - 1) === ".") t = t.slice(0, -1);
+    return t;
+  }
+  function parseNumerical(s) {
+    var t = String(s == null ? "" : s).trim();
+    if (!t) return null;
+    t = t.replace(/\s/g, "");
+    if (t.indexOf(",") >= 0) {
+      // validate thousands grouping (Indian or international), then drop commas
+      var neg = t.charAt(0) === "-";
+      var body = neg ? t.slice(1) : t;
+      if (!/^\d{1,2}(,\d{2})*,\d{3}$/.test(body) && !/^\d{1,3}(,\d{3})+$/.test(body)) return null;
+      t = (neg ? "-" : "") + body.replace(/,/g, "");
+    }
+    if (!/^-?(\d+(\.\d+)?|\.\d+)$/.test(t)) return null;
+    var n = Number(t);
+    return isFinite(n) ? n : null;
+  }
+  function normMatchAnswer(a) {
+    var out = {};
+    if (!a || typeof a !== "object") return out;
+    for (var k in a) {
+      var lk = parseInt(k, 10);
+      var rv = a[k];
+      var ri = typeof rv === "number" ? rv : parseInt(rv, 10);
+      if (!isNaN(lk) && !isNaN(ri)) { out[lk] = ri; }
+    }
+    return out;
+  }
+  function normOrderAnswer(a, n) {
+    if (!Array.isArray(a)) return [];
+    var out = [];
+    for (var i = 0; i < a.length; i++) {
+      var v = a[i];
+      var x = typeof v === "number" ? v : parseInt(v, 10);
+      if (!isNaN(x)) out.push(x);
+    }
+    if (out.length !== n) return out;
+    // detect 1-based
+    var max = Math.max.apply(null, out);
+    if (max === n && out.indexOf(0) < 0) {
+      for (var i = 0; i < out.length; i++) out[i] -= 1;
+    }
+    return out;
+  }
+  function typeOf(q) { return (q && q.type) ? q.type : "mcq"; }
+  function attempted(q, a) {
+    var t = typeOf(q);
+    if (a === undefined || a === null) return false;
+    if (t === "mcq") {
+      if (typeof a === "string") return a.trim() !== "";
+      if (typeof a === "number") return true;
+      return false;
+    }
+    if (t === "mcq_multi") {
+      if (!Array.isArray(a)) return false;
+      return a.length > 0;
+    }
+    if (t === "true_false") {
+      return a === "t" || a === "f" || a === true || a === false;
+    }
+    if (t === "assertion_reason") {
+      return typeof a === "string" && a.trim() !== "";
+    }
+    if (t === "fill_blank") {
+      return String(a).trim() !== "";
+    }
+    if (t === "numerical") {
+      return String(a).trim() !== "";
+    }
+    if (t === "match") {
+      if (!a || typeof a !== "object") return false;
+      var any = false;
+      for (var k in a) { any = true; break; }
+      return any;
+    }
+    if (t === "ordering") {
+      return Array.isArray(a) && a.length > 0;
+    }
+    return false;
+  }
+  function markQuestion(q, a) {
+    var t = typeOf(q);
+    var max = (typeof q.m === "number") ? q.m : 1;
+    if (!isFinite(max) || max <= 0) max = 1;
+    if (!attempted(q, a)) {
+      return { attempted: false, score: 0, max: max, status: "skipped" };
+    }
+    var score = 0, status = "wrong";
+    if (t === "mcq") {
+      var idx = null;
+      if (typeof a === "number") idx = a;
+      else if (typeof a === "string") {
+        var c = a.trim().toLowerCase();
+        if (/^[a-f]$/.test(c)) idx = "abcdef".indexOf(c);
+        else { var n = parseInt(c, 10); if (!isNaN(n)) idx = n; }
+      }
+      var correct = q.a;
+      if (typeof correct === "string") {
+        var cc = correct.trim().toLowerCase();
+        if (/^[a-f]$/.test(cc)) correct = "abcdef".indexOf(cc);
+      }
+      if (idx === correct) { score = max; status = "right"; }
+      else { score = 0; status = "wrong"; }
+    } else if (t === "mcq_multi") {
+      var keys = Array.isArray(q.o) ? q.o.map(function (_, i) { return String.fromCharCode(97 + i); }) : Object.keys(q.options || {});
+      if (!Array.isArray(q.o) && q.options) keys = Object.keys(q.options);
+      var opts = Array.isArray(q.o) ? q.o : (function () { var arr = []; var ks = Object.keys(q.options || {}); ks.forEach(function (k) { arr.push(q.options[k]); }); return arr; })();
+      var correctKeys = Array.isArray(q.answers) ? q.answers.slice() : [];
+      // normalise correct to indexes
+      var correctIdx = [];
+      correctKeys.forEach(function (k) {
+        if (typeof k === "number") correctIdx.push(k);
+        else if (typeof k === "string") {
+          var ci = keys.indexOf(k.toLowerCase());
+          if (ci >= 0) correctIdx.push(ci);
+        }
+      });
+      var n = correctIdx.length;
+      // student
+      var studentIdx = [];
+      if (Array.isArray(a)) {
+        a.forEach(function (k) {
+          if (typeof k === "number") studentIdx.push(k);
+          else if (typeof k === "string") {
+            var si = keys.indexOf(k.toLowerCase());
+            if (si >= 0) studentIdx.push(si);
+          }
+        });
+      }
+      var cCount = 0, wCount = 0;
+      studentIdx.forEach(function (i) {
+        if (correctIdx.indexOf(i) >= 0) cCount++;
+        else wCount++;
+      });
+      var scoring = q.scoring || "partial";
+      if (scoring === "all") {
+        // exact set
+        var same = studentIdx.length === correctIdx.length &&
+          studentIdx.every(function (i) { return correctIdx.indexOf(i) >= 0; });
+        if (same) { score = max; status = "right"; }
+        else { score = 0; status = "wrong"; }
+      } else {
+        var raw = n > 0 ? (cCount - wCount) / n : 0;
+        if (raw < 0) raw = 0;
+        score = max * raw;
+        if (score >= max - 1e-9) status = "right";
+        else if (score > 0) status = "partly";
+        else status = "wrong";
+      }
+    } else if (t === "true_false") {
+      var correctBool = (q.answer === true || q.answer === "true" || q.answer === "t");
+      var studentBool = (a === true || a === "true" || a === "t");
+      if (studentBool === correctBool) { score = max; status = "right"; }
+      else { score = 0; status = "wrong"; }
+    } else if (t === "assertion_reason") {
+      var correctLetter = String(q.answer || "").toLowerCase();
+      var studentLetter = String(a || "").toLowerCase();
+      if (studentLetter === correctLetter) { score = max; status = "right"; }
+      else { score = 0; status = "wrong"; }
+    } else if (t === "fill_blank") {
+      var accepted = Array.isArray(q.accepted) ? q.accepted : [];
+      var typed = normFill(a);
+      var ok = accepted.some(function (acc) { return normFill(acc) === typed; });
+      if (ok) { score = max; status = "right"; }
+      else { score = 0; status = "wrong"; }
+    } else if (t === "numerical") {
+      var typedN = parseNumerical(a);
+      var ansN = q.answer;
+      if (typedN === null) { score = 0; status = "wrong"; }
+      else {
+        var tol = (typeof q.tolerance === "number") ? q.tolerance : 0;
+        var tt = q.tolerance_type || "abs";
+        var diff = Math.abs(typedN - ansN);
+        var limit = (tt === "percent") ? Math.abs(ansN) * tol / 100 : tol;
+        if (diff <= limit + 1e-9) { score = max; status = "right"; }
+        else { score = 0; status = "wrong"; }
+      }
+    } else if (t === "match") {
+      var left = Array.isArray(q.left) ? q.left : [];
+      var pairs = q.pairs || {};
+      var total = left.length;
+      var student = normMatchAnswer(a);
+      var correct = 0;
+      for (var i = 1; i <= total; i++) {
+        var expected = (typeof pairs[i] !== "undefined") ? parseInt(pairs[i], 10) : parseInt(pairs[String(i)], 10);
+        var got = student[i];
+        if (!isNaN(expected) && got === expected) correct++;
+      }
+      if (total > 0) {
+        score = max * (correct / total);
+        if (correct === total) status = "right";
+        else if (correct > 0) status = "partly";
+        else status = "wrong";
+      } else { score = 0; status = "wrong"; }
+    } else if (t === "ordering") {
+      var items = Array.isArray(q.items) ? q.items : [];
+      var n = items.length;
+      var studentOrder = normOrderAnswer(a, n);
+      var isRight = studentOrder.length === n;
+      if (isRight) {
+        for (var i = 0; i < n; i++) {
+          if (studentOrder[i] !== i) { isRight = false; break; }
+        }
+      }
+      if (isRight) { score = max; status = "right"; }
+      else { score = 0; status = "wrong"; }
+    }
+    score = round2(score);
+    if (!isFinite(score)) score = 0;
+    if (score < 0) score = 0;
+    return { attempted: true, score: score, max: max, status: status };
+  }
+  window.WisrutMarking = {
+    mark: markQuestion,
+    markQuestion: markQuestion,
+    grade: markQuestion,
+    score: markQuestion,
+    isAttempted: attempted,
+    attempted: attempted,
+    normFill: normFill,
+    parseNumerical: parseNumerical
+  };
+
   // ---------------------------------------------------------------- history list on /tests/
   function renderHistory(box) {
     var hist = load(HIST_KEY) || [];
@@ -159,7 +403,47 @@
       var take = Math.min(secs[i].questions, pool.length);
       for (j = 0; j < take; j++) {
         var q = pool[j];
-        qs.push({ i: q.i, p: q.p, pn: q.pn, u: q.u, t: q.t, q: q.q, o: q.o, a: q.a, e: q.e, m: secs[i].marks, s: q.s });
+        var marks = (typeof q.m === "number") ? q.m : secs[i].marks;
+        var item = { i: q.i, p: q.p, pn: q.pn, u: q.u, t: q.t, q: q.q, e: q.e, m: marks, s: q.s, type: q.type || "mcq" };
+        if (item.type === "mcq") {
+          item.o = q.o; item.a = q.a;
+        } else if (item.type === "mcq_multi") {
+          item.options = q.options; item.answers = q.answers; item.scoring = q.scoring || "partial";
+          // canonical arrays
+          var keys = Object.keys(q.options || {});
+          item.o = keys.map(function (k) { return q.options[k]; });
+          item.answerKeys = keys;
+          item.answerIdx = (q.answers || []).map(function (k) { return keys.indexOf(k); }).filter(function (x) { return x >= 0; });
+        } else if (item.type === "true_false") {
+          item.answer = q.answer;
+          item.o = ["True", "False"];
+        } else if (item.type === "assertion_reason") {
+          item.assertion = q.assertion; item.reason = q.reason; item.answer = q.answer;
+          item.o = [
+            "Both Assertion and Reason are true and the Reason is the correct explanation of the Assertion.",
+            "Both Assertion and Reason are true but the Reason is not the correct explanation of the Assertion.",
+            "Assertion is true but the Reason is false.",
+            "Assertion is false but the Reason is true."
+          ];
+        } else if (item.type === "fill_blank") {
+          item.accepted = q.accepted;
+        } else if (item.type === "numerical") {
+          item.answer = q.answer; item.tolerance = q.tolerance; item.tolerance_type = q.tolerance_type; item.unit = q.unit;
+        } else if (item.type === "match") {
+          item.left = q.left; item.right = q.right; item.pairs = q.pairs;
+        } else if (item.type === "ordering") {
+          item.items = q.items;
+          var idxs = [];
+          for (var k = 0; k < item.items.length; k++) idxs.push(k);
+          shuffle(idxs);
+          // ensure not identity
+          var identity = true;
+          for (var k = 0; k < idxs.length; k++) { if (idxs[k] !== k) { identity = false; break; } }
+          var tries = 0;
+          while (identity && tries < 10) { shuffle(idxs); identity = true; for (var k = 0; k < idxs.length; k++) { if (idxs[k] !== k) { identity = false; break; } } tries++; }
+          item.shuf = idxs;
+        }
+        qs.push(item);
       }
     }
     return qs;
@@ -167,10 +451,13 @@
 
   function variationPlan(qs) {
     var slots = [];
-    for (var i = 0; i < qs.length; i++) slots.push(i);
+    for (var i = 0; i < qs.length; i++) { if ((qs[i].type || "mcq") === "mcq") slots.push(i); }
     shuffle(slots);
     var currentCount = Math.round(qs.length * 0.15);
-    var paraphraseCount = Math.min(Math.round(qs.length * 0.4), qs.length - currentCount);
+    var paraphraseCount = Math.min(Math.round(qs.length * 0.4), slots.length - currentCount);
+    if (currentCount > slots.length) currentCount = slots.length;
+    if (paraphraseCount < 0) paraphraseCount = 0;
+    if (currentCount + paraphraseCount > slots.length) paraphraseCount = slots.length - currentCount;
     return {
       current: slots.slice(0, currentCount),
       paraphrase: slots.slice(currentCount, currentCount + paraphraseCount)
@@ -282,7 +569,12 @@
       if (!data || typeof data.response !== "string") throw new Error("The AI service returned an unexpected response.");
       var variations = parseVariations(data.response, currentCount, paraphraseQs);
       var result = qs.map(function (q) {
-        return { i: q.i, p: q.p, pn: q.pn, u: q.u, t: q.t, q: q.q, o: q.o.slice(), a: q.a, e: q.e, m: q.m, s: q.s };
+        var copy = {};
+        for (var k in q) copy[k] = q[k];
+        if (Array.isArray(q.o)) copy.o = q.o.slice();
+        if (Array.isArray(q.shuf)) copy.shuf = q.shuf.slice();
+        if (Array.isArray(q.items)) copy.items = q.items.slice();
+        return copy;
       });
       variations.paraphrases.forEach(function (variation) {
         var idx = result.findIndex(function (q) { return q.i === variation.id; });
@@ -477,7 +769,7 @@
   function counts() {
     var answered = 0, marked = 0, i;
     for (i = 0; i < st.qs.length; i++) {
-      if (st.ans[st.qs[i].i] !== undefined) answered++;
+      if (window.WisrutMarking.isAttempted(st.qs[i], st.ans[st.qs[i].i])) answered++;
       if (st.mark[st.qs[i].i]) marked++;
     }
     return { answered: answered, marked: marked, total: st.qs.length };
@@ -499,6 +791,90 @@
     els.submitBox.appendChild(box);
   }
 
+  var matchSel = 0;
+
+  function readableAnswer(qq, aa) {
+    var tt = qq.type || "mcq";
+    if (aa === undefined || aa === null) return "Not attempted";
+    if (tt === "mcq") {
+      var idx = (typeof aa === "number") ? aa : (typeof aa === "string" ? "abcdef".indexOf(aa.toLowerCase()) : -1);
+      return (idx >= 0 && Array.isArray(qq.o)) ? (String.fromCharCode(65 + idx) + ". " + qq.o[idx]) : String(aa);
+    }
+    if (tt === "mcq_multi") {
+      var arr = Array.isArray(aa) ? aa : [];
+      return arr.length ? arr.map(function (x) { return String(x).toUpperCase(); }).join(", ") : "None";
+    }
+    if (tt === "true_false") {
+      return (aa === "t" || aa === true) ? "True" : "False";
+    }
+    if (tt === "assertion_reason") {
+      return String(aa).toUpperCase();
+    }
+    if (tt === "fill_blank" || tt === "numerical") {
+      return String(aa);
+    }
+    if (tt === "match") {
+      var pairs = (aa && typeof aa === "object") ? aa : {};
+      var parts = [];
+      for (var li = 1; li <= (qq.left || []).length; li++) {
+        var v = pairs[li] || pairs[String(li)];
+        if (v) parts.push(li + " to " + String.fromCharCode(64 + (typeof v === "number" ? v : parseInt(v, 10))));
+      }
+      return parts.length ? parts.join(", ") : "No pairs";
+    }
+    if (tt === "ordering") {
+      var order = Array.isArray(aa) ? aa : [];
+      return order.map(function (idx) { return (qq.items || [])[idx]; }).filter(function (x) { return x; }).join(" \u2192 ");
+    }
+    return String(aa);
+  }
+  function readableCorrect(qq) {
+    var tt = qq.type || "mcq";
+    if (tt === "mcq") {
+      var idx = (typeof qq.a === "number") ? qq.a : (typeof qq.a === "string" ? "abcdef".indexOf(qq.a.toLowerCase()) : -1);
+      return (idx >= 0 && Array.isArray(qq.o)) ? (String.fromCharCode(65 + idx) + ". " + qq.o[idx]) : String(qq.a);
+    }
+    if (tt === "mcq_multi") {
+      return Array.isArray(qq.answers) ? qq.answers.map(function (x) { return String(x).toUpperCase(); }).join(", ") : "";
+    }
+    if (tt === "true_false") {
+      return qq.answer === true ? "True" : "False";
+    }
+    if (tt === "assertion_reason") {
+      return String(qq.answer).toUpperCase();
+    }
+    if (tt === "fill_blank") {
+      return (qq.accepted || []).join(" / ");
+    }
+    if (tt === "numerical") {
+      return String(qq.answer) + (qq.unit ? " " + qq.unit : "");
+    }
+    if (tt === "match") {
+      var pairs = qq.pairs || {};
+      var parts = [];
+      for (var li = 1; li <= (qq.left || []).length; li++) {
+        var v = pairs[li] || pairs[String(li)];
+        parts.push(li + " to " + String.fromCharCode(64 + (typeof v === "number" ? v : parseInt(v, 10))));
+      }
+      return parts.join(", ");
+    }
+    if (tt === "ordering") {
+      return (qq.items || []).join(" \u2192 ");
+    }
+    return "";
+  }
+    var t = q.type || "mcq";
+    if (t === "mcq") return "Choose one correct option";
+    if (t === "mcq_multi") return (q.scoring === "all") ? "Choose all that are correct (exact set)" : "Choose all that are correct";
+    if (t === "true_false") return "True or false";
+    if (t === "assertion_reason") return "Assertion and reason";
+    if (t === "fill_blank") return "Fill in the blank";
+    if (t === "numerical") return "Numerical answer";
+    if (t === "match") return "Match the following";
+    if (t === "ordering") return "Ordering";
+    return t;
+  }
+
   function renderQuestion() {
     var body = els.body;
     clear(body);
@@ -508,25 +884,300 @@
     var meta = "Question " + (st.cur + 1) + " of " + st.qs.length + " \u00b7 " + (multi ? q.pn + " \u00b7 " : "") + q.u;
     main.appendChild(el("p", "meta", meta));
     if (q.v) main.appendChild(el("p", "small", q.v));
-    main.appendChild(el("p", "t-text", q.q));
-    var group = el("div", "t-opts");
-    group.setAttribute("role", "radiogroup");
-    group.setAttribute("aria-label", "Answer choices");
-    q.o.forEach(function (txt, idx) {
-      var lab = el("label", "t-opt");
-      var inp = el("input");
-      inp.type = "radio"; inp.name = "ans"; inp.value = String(idx);
-      if (st.ans[q.i] === idx) { inp.checked = true; lab.className += " on"; }
-      inp.addEventListener("change", function () {
-        st.ans[q.i] = idx;
+    main.appendChild(el("p", "small", typeLabel(q)));
+    var t = q.type || "mcq";
+
+    if (t === "mcq") {
+      main.appendChild(el("p", "t-text", q.q));
+      var group = el("div", "t-opts");
+      group.setAttribute("role", "radiogroup");
+      group.setAttribute("aria-label", "Answer choices");
+      q.o.forEach(function (txt, idx) {
+        var lab = el("label", "t-opt");
+        var inp = el("input");
+        inp.type = "radio"; inp.name = "ans"; inp.value = String(idx);
+        if (st.ans[q.i] === idx || (typeof st.ans[q.i] === "string" && "abcdef".indexOf(st.ans[q.i].toLowerCase()) === idx)) { inp.checked = true; lab.className += " on"; }
+        inp.addEventListener("change", function () {
+          var letter = String.fromCharCode(97 + idx);
+          st.ans[q.i] = letter;
+          persist();
+          renderQuestion();
+        });
+        lab.appendChild(inp);
+        lab.appendChild(el("span", null, LETTERS.charAt(idx) + ". " + txt));
+        group.appendChild(lab);
+      });
+      main.appendChild(group);
+    } else if (t === "mcq_multi") {
+      main.appendChild(el("p", "t-text", q.q));
+      var hint = (q.scoring === "all")
+        ? "Choose all that are correct. You get marks only if you choose exactly the right set."
+        : "Choose all that are correct. Wrong ticks reduce your marks.";
+      main.appendChild(el("p", "small", hint));
+      var selected = Array.isArray(st.ans[q.i]) ? st.ans[q.i].slice() : [];
+      var group2 = el("div", "t-opts");
+      q.o.forEach(function (txt, idx) {
+        var letter = String.fromCharCode(97 + idx);
+        var lab = el("label", "t-opt");
+        var inp = el("input");
+        inp.type = "checkbox"; inp.value = letter;
+        if (selected.indexOf(letter) >= 0) { inp.checked = true; lab.className += " on"; }
+        inp.addEventListener("change", function () {
+          var cur = Array.isArray(st.ans[q.i]) ? st.ans[q.i].slice() : [];
+          if (inp.checked) { if (cur.indexOf(letter) < 0) cur.push(letter); }
+          else { cur = cur.filter(function (x) { return x !== letter; }); }
+          if (cur.length === 0) delete st.ans[q.i]; else st.ans[q.i] = cur;
+          persist();
+          renderQuestion();
+        });
+        lab.appendChild(inp);
+        lab.appendChild(el("span", null, letter.toUpperCase() + ". " + txt));
+        group2.appendChild(lab);
+      });
+      main.appendChild(group2);
+    } else if (t === "true_false") {
+      main.appendChild(el("p", "t-text", q.q));
+      var group3 = el("div", "t-opts");
+      ["True", "False"].forEach(function (label, idx) {
+        var val = (idx === 0) ? "t" : "f";
+        var lab = el("label", "t-opt");
+        var inp = el("input");
+        inp.type = "radio"; inp.name = "tf"; inp.value = val;
+        if (st.ans[q.i] === val) { inp.checked = true; lab.className += " on"; }
+        inp.addEventListener("change", function () {
+          st.ans[q.i] = val;
+          persist();
+          renderQuestion();
+        });
+        lab.appendChild(inp);
+        lab.appendChild(el("span", null, label));
+        group3.appendChild(lab);
+      });
+      main.appendChild(group3);
+    } else if (t === "assertion_reason") {
+      if (q.q) main.appendChild(el("p", "t-text", q.q));
+      var aBlock = el("div", "t-block");
+      aBlock.appendChild(el("strong", null, "Assertion (A): "));
+      aBlock.appendChild(document.createTextNode(q.assertion));
+      main.appendChild(aBlock);
+      var rBlock = el("div", "t-block");
+      rBlock.appendChild(el("strong", null, "Reason (R): "));
+      rBlock.appendChild(document.createTextNode(q.reason));
+      main.appendChild(rBlock);
+      var group4 = el("div", "t-opts");
+      group4.setAttribute("role", "radiogroup");
+      q.o.forEach(function (txt, idx) {
+        var letter = String.fromCharCode(97 + idx);
+        var lab = el("label", "t-opt");
+        var inp = el("input");
+        inp.type = "radio"; inp.name = "ar"; inp.value = letter;
+        if (st.ans[q.i] === letter) { inp.checked = true; lab.className += " on"; }
+        inp.addEventListener("change", function () {
+          st.ans[q.i] = letter;
+          persist();
+          renderQuestion();
+        });
+        lab.appendChild(inp);
+        lab.appendChild(el("span", null, "(" + letter + ") " + txt));
+        group4.appendChild(lab);
+      });
+      main.appendChild(group4);
+    } else if (t === "fill_blank") {
+      var qtext = q.q || "";
+      if (qtext.indexOf("___") >= 0) {
+        var parts = qtext.split("___");
+        var pEl = el("p", "t-text", "");
+        pEl.appendChild(document.createTextNode(parts[0]));
+        var blank = el("span", "t-blank", "___");
+        pEl.appendChild(blank);
+        if (parts.length > 1) pEl.appendChild(document.createTextNode(parts.slice(1).join("___")));
+        main.appendChild(pEl);
+      } else {
+        main.appendChild(el("p", "t-text", qtext));
+      }
+      var lbl = el("label", "t-fieldlabel", "Type your answer");
+      var inpF = el("input");
+      inpF.type = "text"; inpF.maxLength = 120; inpF.autocomplete = "off"; inpF.autocapitalize = "off"; inpF.autocorrect = "off"; inpF.spellcheck = false;
+      inpF.className = "t-input";
+      inpF.value = (typeof st.ans[q.i] === "string") ? st.ans[q.i] : "";
+      inpF.addEventListener("input", function () {
+        var v = inpF.value;
+        if (v.trim() === "") delete st.ans[q.i]; else st.ans[q.i] = v;
+        persist();
+      });
+      lbl.appendChild(inpF);
+      main.appendChild(lbl);
+    } else if (t === "numerical") {
+      main.appendChild(el("p", "t-text", q.q));
+      var lblN = el("label", "t-fieldlabel", "Type a number");
+      var inpN = el("input");
+      inpN.type = "text";
+      inpN.maxLength = 120;
+      inpN.autocomplete = "off"; inpN.autocapitalize = "off"; inpN.autocorrect = "off"; inpN.spellcheck = false;
+      inpN.className = "t-input";
+      if (q.answer < 0) inpN.inputMode = "text"; else inpN.inputMode = "decimal";
+      inpN.value = (typeof st.ans[q.i] === "string") ? st.ans[q.i] : "";
+      inpN.addEventListener("input", function () {
+        var v = inpN.value;
+        if (v.trim() === "") delete st.ans[q.i]; else st.ans[q.i] = v;
+        persist();
+      });
+      lblN.appendChild(inpN);
+      if (q.unit) {
+        var unitSpan = el("span", "t-unit", " " + q.unit);
+        lblN.appendChild(unitSpan);
+      }
+      main.appendChild(lblN);
+    } else if (t === "match") {
+      main.appendChild(el("p", "t-text", q.q));
+      // restore pairs
+      var pairs = {};
+      if (st.ans[q.i] && typeof st.ans[q.i] === "object") {
+        pairs = {};
+        for (var kk in st.ans[q.i]) pairs[kk] = st.ans[q.i][kk];
+      }
+      // selected left
+      if (matchSel === 0) matchSel = 0;
+      // pair line
+      var pairLine = el("p", "small", "");
+      var pairTexts = [];
+      for (var li = 1; li <= q.left.length; li++) {
+        if (pairs[li] || pairs[String(li)]) {
+          var ri = pairs[li] || pairs[String(li)];
+          var rightLetter = String.fromCharCode(64 + (typeof ri === "number" ? ri : parseInt(ri, 10)));
+          pairTexts.push(li + " to " + rightLetter);
+        }
+      }
+      pairLine.textContent = pairTexts.length ? pairTexts.join(", ") : "No pairs yet.";
+      main.appendChild(pairLine);
+      main.appendChild(el("p", "small", "Tap an item in List 1, then tap an item in List 2 to pair them. Tapping a paired item removes that pair."));
+      var wrap = el("div", "t-matchwrap");
+      var list1 = el("div", "t-matchlist");
+      list1.appendChild(el("p", "small", "List 1"));
+      q.left.forEach(function (txt, idx) {
+        var num = idx + 1;
+        var btn = el("button", "t-matchrow", num + ". " + txt);
+        btn.type = "button";
+        var cls = "t-matchrow";
+        if (matchSel === num) cls += " sel";
+        var pairedRight = pairs[num] || pairs[String(num)];
+        if (pairedRight) cls += " paired";
+        btn.className = cls;
+        btn.addEventListener("click", function () {
+          // if paired, remove pair
+          if (pairedRight) {
+            delete pairs[num]; delete pairs[String(num)];
+            // remove from saved
+            var saved = {};
+            for (var k in pairs) saved[k] = pairs[k];
+            if (Object.keys(saved).length === 0) delete st.ans[q.i]; else st.ans[q.i] = saved;
+            matchSel = 0;
+            persist();
+            renderQuestion();
+            return;
+          }
+          if (matchSel === num) { matchSel = 0; renderQuestion(); return; }
+          matchSel = num;
+          renderQuestion();
+        });
+        list1.appendChild(btn);
+      });
+      var list2 = el("div", "t-matchlist");
+      list2.appendChild(el("p", "small", "List 2"));
+      q.right.forEach(function (txt, idx) {
+        var letter = String.fromCharCode(65 + idx);
+        var rightNum = idx + 1;
+        var btn = el("button", "t-matchrow", letter + ". " + txt);
+        btn.type = "button";
+        var cls = "t-matchrow";
+        // find if this right is paired
+        var pairedLeft = null;
+        for (var li = 1; li <= q.left.length; li++) {
+          var v = pairs[li] || pairs[String(li)];
+          if (v && (typeof v === "number" ? v : parseInt(v, 10)) === rightNum) { pairedLeft = li; break; }
+        }
+        if (pairedLeft) cls += " paired";
+        btn.className = cls;
+        btn.addEventListener("click", function () {
+          if (pairedLeft) {
+            // remove that pair
+            delete pairs[pairedLeft]; delete pairs[String(pairedLeft)];
+            var saved = {};
+            for (var k in pairs) saved[k] = pairs[k];
+            if (Object.keys(saved).length === 0) delete st.ans[q.i]; else st.ans[q.i] = saved;
+            matchSel = 0;
+            persist();
+            renderQuestion();
+            return;
+          }
+          if (matchSel > 0) {
+            pairs[matchSel] = rightNum;
+            var saved2 = {};
+            for (var k in pairs) saved2[k] = pairs[k];
+            st.ans[q.i] = saved2;
+            matchSel = 0;
+            persist();
+            renderQuestion();
+          }
+        });
+        list2.appendChild(btn);
+      });
+      wrap.appendChild(list1);
+      wrap.appendChild(list2);
+      main.appendChild(wrap);
+    } else if (t === "ordering") {
+      main.appendChild(el("p", "t-text", q.q));
+      // current order
+      var currentOrder = Array.isArray(st.ans[q.i]) ? st.ans[q.i].slice() : null;
+      if (!currentOrder || currentOrder.length !== q.items.length) {
+        currentOrder = (q.shuf || []).slice();
+      }
+      // normalize 1-based to 0-based if needed
+      // (assume saved as 0-based; if values are 1..n, convert)
+      var maxv = Math.max.apply(null, currentOrder);
+      if (maxv === currentOrder.length && currentOrder.indexOf(0) < 0) {
+        for (var i = 0; i < currentOrder.length; i++) currentOrder[i] -= 1;
+      }
+      var list = el("div", "t-orderlist");
+      currentOrder.forEach(function (itemIdx, pos) {
+        var row = el("div", "t-orderrow");
+        var num = el("span", "t-ordernum", String(pos + 1));
+        row.appendChild(num);
+        row.appendChild(el("span", "t-ordertext", q.items[itemIdx]));
+        var up = el("button", "btn ghost t-orderbtn", "Up");
+        up.type = "button"; up.disabled = pos === 0;
+        up.addEventListener("click", function () {
+          if (pos === 0) return;
+          var tmp = currentOrder[pos - 1]; currentOrder[pos - 1] = currentOrder[pos]; currentOrder[pos] = tmp;
+          st.ans[q.i] = currentOrder.slice();
+          persist();
+          renderQuestion();
+        });
+        var down = el("button", "btn ghost t-orderbtn", "Down");
+        down.type = "button"; down.disabled = pos === currentOrder.length - 1;
+        down.addEventListener("click", function () {
+          if (pos === currentOrder.length - 1) return;
+          var tmp = currentOrder[pos + 1]; currentOrder[pos + 1] = currentOrder[pos]; currentOrder[pos] = tmp;
+          st.ans[q.i] = currentOrder.slice();
+          persist();
+          renderQuestion();
+        });
+        row.appendChild(up); row.appendChild(down);
+        list.appendChild(row);
+      });
+      main.appendChild(list);
+      var keep = el("button", "btn", "Keep this order");
+      keep.type = "button";
+      keep.addEventListener("click", function () {
+        st.ans[q.i] = currentOrder.slice();
         persist();
         renderQuestion();
       });
-      lab.appendChild(inp);
-      lab.appendChild(el("span", null, LETTERS.charAt(idx) + ". " + txt));
-      group.appendChild(lab);
-    });
-    main.appendChild(group);
+      main.appendChild(keep);
+      main.appendChild(el("p", "small", "Use Up and Down to reorder. The question counts as answered after your first move or after you tap Keep this order."));
+    }
+
+    body.appendChild(main);
 
     var row = el("div", "t-nav");
     var prev = el("button", "btn ghost", "Previous");
@@ -543,11 +1194,12 @@
       persist(); renderQuestion();
     });
     var clr = el("button", "btn ghost", "Clear answer");
-    clr.type = "button"; clr.disabled = st.ans[q.i] === undefined;
+    clr.type = "button";
+    var attemptedNow = window.WisrutMarking.isAttempted(q, st.ans[q.i]);
+    clr.disabled = !attemptedNow;
     clr.addEventListener("click", function () { delete st.ans[q.i]; persist(); renderQuestion(); });
     row.appendChild(prev); row.appendChild(next); row.appendChild(mk); row.appendChild(clr);
     main.appendChild(row);
-    body.appendChild(main);
 
     var c = counts();
     var det = el("details", "t-pal");
@@ -568,7 +1220,8 @@
       b.type = "button";
       var cls = "t-num";
       var label = "Question " + (idx + 1);
-      if (st.ans[qq.i] !== undefined) { cls += " ans"; label += ", answered"; } else { label += ", not answered"; }
+      var attemptedFlag = window.WisrutMarking.isAttempted(qq, st.ans[qq.i]);
+      if (attemptedFlag) { cls += " ans"; label += ", answered"; } else { label += ", not answered"; }
       if (st.mark[qq.i]) { cls += " mk"; label += ", marked for review"; }
       if (idx === st.cur) { cls += " cur"; b.setAttribute("aria-current", "true"); }
       b.className = cls;
@@ -582,6 +1235,7 @@
 
   function go(i) {
     if (i < 0 || i >= st.qs.length) return;
+    matchSel = 0;
     st.cur = i;
     persist();
     renderQuestion();
@@ -642,25 +1296,24 @@
 
   // ---------------------------------------------------------------- finish and result
   function score() {
-    var r = { score: 0, max: 0, correct: 0, wrong: 0, none: 0, negative: 0, units: {}, unitOrder: [], papers: {}, paperOrder: [] };
+    var r = { score: 0, max: 0, right: 0, partly: 0, wrong: 0, skipped: 0, units: {}, unitOrder: [], papers: {}, paperOrder: [] };
     st.qs.forEach(function (q) {
       var pk = q.p;
       if (!r.papers[pk]) { r.papers[pk] = { name: q.pn, score: 0, max: 0 }; r.paperOrder.push(pk); }
       var uk = q.p + "|" + q.u;
-      if (!r.units[uk]) { r.units[uk] = { name: q.u, paper: q.pn, total: 0, attempted: 0, correct: 0 }; r.unitOrder.push(uk); }
+      if (!r.units[uk]) { r.units[uk] = { name: q.u, paper: q.pn, score: 0, max: 0 }; r.unitOrder.push(uk); }
       var u = r.units[uk];
-      u.total++;
-      r.max += q.m;
-      r.papers[pk].max += q.m;
-      var a = st.ans[q.i];
-      if (a === undefined) { r.none++; return; }
-      u.attempted++;
-      if (a === q.a) { r.correct++; u.correct++; r.score += q.m; r.papers[pk].score += q.m; }
-      else {
-        r.wrong++;
-        var loss = q.m * st.neg;
-        r.negative += loss; r.score -= loss; r.papers[pk].score -= loss;
-      }
+      var m = window.WisrutMarking.mark(q, st.ans[q.i]);
+      r.max += m.max;
+      r.score += m.score;
+      r.papers[pk].max += m.max;
+      r.papers[pk].score += m.score;
+      u.max += m.max;
+      u.score += m.score;
+      if (m.status === "right") r.right++;
+      else if (m.status === "partly") r.partly++;
+      else if (m.status === "wrong") r.wrong++;
+      else r.skipped++;
     });
     return r;
   }
@@ -718,8 +1371,8 @@
     big.appendChild(el("strong", null, num(r.score)));
     big.appendChild(document.createTextNode(" out of " + num(r.max) + " marks"));
     app.appendChild(big);
-    var attempted = r.correct + r.wrong;
-    var acc = attempted ? Math.round(100 * r.correct / attempted) : 0;
+    var attempted = r.right + r.partly + r.wrong;
+    var acc = attempted ? Math.round(100 * r.right / attempted) : 0;
     app.appendChild(el("p", "small", attempted ? ("Accuracy: " + acc + "% of the questions you attempted were right.") : "You did not attempt any question."));
     if (st.qualifying) {
       var pct = r.max ? 100 * r.score / r.max : 0;
@@ -727,8 +1380,9 @@
       app.appendChild(el("p", ok ? "notice" : "notice warn",
         "Qualifying mark in the real exam: " + st.qualifying + "% of the total. You scored " + (Math.round(pct * 10) / 10) + "%, so you " + (ok ? "reached" : "did not reach") + " it."));
     }
-    app.appendChild(table(["Total", "Correct", "Wrong", "Not attempted", "Marks lost to wrong answers", "Test time used"],
-      [[String(st.qs.length), String(r.correct), String(r.wrong), String(r.none), num(r.negative), fmt(st.activeMs)]]));
+    app.appendChild(el("p", "small", "Right: " + r.right + " \u00b7 Partly right: " + r.partly + " \u00b7 Wrong: " + r.wrong + " \u00b7 Skipped: " + r.skipped));
+    app.appendChild(table(["Total", "Right", "Partly right", "Wrong", "Skipped", "Test time used"],
+      [[String(st.qs.length), String(r.right), String(r.partly), String(r.wrong), String(r.skipped), fmt(st.activeMs)]]));
 
     if (multi) {
       app.appendChild(el("h3", null, "Paper-wise marks"));
@@ -742,10 +1396,11 @@
     var urows = [];
     r.unitOrder.forEach(function (k) {
       var u = r.units[k];
-      var weak = u.correct * 2 < u.total;
-      urows.push([(multi ? u.paper + ": " : "") + u.name, u.correct + " of " + u.total + " right", u.attempted + " attempted", weak ? "Revise" : "Good"]);
+      var pct = u.max ? u.score / u.max : 0;
+      var weak = pct < 0.5;
+      urows.push([(multi ? u.paper + ": " : "") + u.name, num(u.score) + " / " + num(u.max), weak ? "Revise" : "Good"]);
     });
-    app.appendChild(table(["Unit", "Right", "Attempted", "Status"], urows));
+    app.appendChild(table(["Unit", "Marks", "Status"], urows));
 
     var shareText = "I scored " + num(r.score) + "/" + num(r.max) + " in the " + cfg.exam + " practice test (" + cfg.name + ") on Wisrut. Try it free: " + cfg.url;
     var share = el("a", "btn", "Share on WhatsApp");
@@ -763,26 +1418,20 @@
       clear(list);
       var shown = 0;
       st.qs.forEach(function (q, idx) {
-        var a = st.ans[q.i];
-        var state = a === undefined ? "none" : (a === q.a ? "ok" : "wrong");
-        if (current === "bad" && state === "ok") return;
+        var mRes = window.WisrutMarking.mark(q, a);
+        var state = mRes.status === "right" ? "ok" : (mRes.status === "partly" ? "partly" : (mRes.status === "skipped" ? "none" : "wrong"));
+        if (current === "bad" && (state === "ok" || state === "partly")) return;
         if (current === "ok" && state !== "ok") return;
+        if (current === "partly" && state !== "partly") return;
         shown++;
         var item = el("div", "t-rev " + state);
         item.appendChild(el("p", "meta", "Question " + (idx + 1) + " \u00b7 " + (multi ? q.pn + " \u00b7 " : "") +
-          q.u + " \u00b7 " + q.i + (q.v ? " \u00b7 " + q.v : "")));
+          q.u + " \u00b7 " + q.i + (q.v ? " \u00b7 " + q.v : "") + " \u00b7 " + typeLabel(q)));
+        item.appendChild(el("p", "small", "Marks: " + num(mRes.score) + " of " + num(mRes.max)));
         item.appendChild(el("p", "t-text", q.q));
-        var ul = el("ul", "t-revopts");
-        q.o.forEach(function (txt, k) {
-          var tag = "";
-          if (k === q.a) tag = " \u2014 correct answer";
-          if (k === a && k !== q.a) tag = " \u2014 your answer (wrong)";
-          if (k === a && k === q.a) tag = " \u2014 your answer (right)";
-          var li = el("li", k === q.a ? "right" : (k === a ? "mine" : ""), LETTERS.charAt(k) + ". " + txt + tag);
-          ul.appendChild(li);
-        });
-        item.appendChild(ul);
-        var res = state === "ok" ? "Right: +" + num(q.m) + " marks." : (state === "wrong" ? "Wrong: " + (st.neg ? "\u2212" + num(q.m * st.neg) + " marks." : "no marks lost.") : "Not attempted: no marks.");
+        item.appendChild(el("p", "small", "Your answer: " + readableAnswer(q, a)));
+        item.appendChild(el("p", "small", "Correct answer: " + readableCorrect(q)));
+        var res = "Marks: " + num(mRes.score) + " of " + num(mRes.max) + ".";
         item.appendChild(el("p", "small", res));
         if (q.e) item.appendChild(el("p", "t-exp", "Explanation: " + q.e));
         if (q.src) {
@@ -796,7 +1445,7 @@
       });
       if (!shown) list.appendChild(el("p", null, current === "ok" ? "No right answers to show." : "Nothing to review here. Well done."));
     }
-    [["bad", "Wrong and not attempted"], ["all", "All questions"], ["ok", "Right answers"]].forEach(function (f) {
+    [["bad", "Wrong and not attempted"], ["partly", "Partly right"], ["all", "All questions"], ["ok", "Right answers"]].forEach(function (f) {
       var b = el("button", "btn ghost", f[1]);
       b.type = "button";
       b.setAttribute("aria-pressed", f[0] === current ? "true" : "false");

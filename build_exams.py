@@ -21,6 +21,11 @@ import shutil
 STATUS_OK = ("draft", "reviewed")
 ANSWER_LETTERS = "ABCD"
 
+# Typed question types supported in JSON question files.
+TYPED_TYPES = ("mcq_multi", "true_false", "assertion_reason", "fill_blank",
+               "numerical", "match", "ordering")
+SINGLE_PICK_TYPES = ("mcq", "true_false", "assertion_reason")
+
 
 def _read_csv(path):
     rows = []
@@ -60,6 +65,177 @@ def _num(v):
     return str(int(f)) if f == int(f) else ("%.2f" % f).rstrip("0").rstrip(".")
 
 
+def _validate_typed_question(q, ex, units, seen_ids):
+    """Validate a typed question object. Returns None if valid, or a problem string."""
+    if not isinstance(q, dict):
+        return "question is not an object"
+    qid = q.get("id", "")
+    if not isinstance(qid, str) or not qid.strip():
+        return "a row has no id"
+    if qid in seen_ids:
+        return "%s is listed twice" % qid
+    qtype = q.get("type", "")
+    if qtype not in TYPED_TYPES:
+        return "unknown type %r" % qtype
+    paper = q.get("paper", "")
+    if not isinstance(paper, str) or paper not in ex["papers"]:
+        return "paper %r is not in exam.json" % paper
+    unit_code = q.get("unit_code", "")
+    if not isinstance(unit_code, str) or (paper, unit_code) not in units:
+        return "unit_code %r is not in syllabus.csv for that paper" % unit_code
+    topic = q.get("topic", "")
+    if topic is not None and not isinstance(topic, str):
+        return "topic must be text"
+    question = q.get("question", "")
+    if question is not None and not isinstance(question, str):
+        return "the question text must be text"
+    if not question and qtype != "assertion_reason":
+        return "the question text is empty"
+    explanation = q.get("explanation", "")
+    if explanation is not None and not isinstance(explanation, str):
+        return "explanation must be text"
+    difficulty = q.get("difficulty", "")
+    if difficulty is not None and not isinstance(difficulty, str):
+        return "difficulty must be text"
+    status = q.get("status", "draft")
+    if status is not None and not isinstance(status, str):
+        return "status must be text"
+    if q.get("marks") is not None:
+        marks = q.get("marks")
+        if isinstance(marks, bool) or not isinstance(marks, (int, float)) or not _is_finite(marks) or marks <= 0:
+            return "marks must be a positive number"
+
+    if qtype == "mcq_multi":
+        opts = q.get("options", {})
+        if not isinstance(opts, dict):
+            return "options must be an object"
+        if set(opts.keys()) - set("abcdef"):
+            return "options may only use keys a to f"
+        keys = [k for k in ("a", "b", "c", "d", "e", "f") if k in opts and isinstance(opts[k], str) and opts[k].strip()]
+        if len(keys) < 3:
+            return "at least 3 non-empty options are required"
+        if any(k in opts and not (isinstance(opts[k], str) and opts[k].strip()) for k in opts):
+            return "option values must be non-empty text"
+        answers = q.get("answers", [])
+        if not isinstance(answers, list) or not answers:
+            return "answers must be a non-empty array"
+        if len(set(answers)) != len(answers):
+            return "answers must not repeat"
+        for ans in answers:
+            if not isinstance(ans, str) or ans not in opts or not isinstance(opts[ans], str) or not opts[ans].strip():
+                return "answer key %r does not exist among the options" % ans
+        scoring = q.get("scoring", "partial")
+        if scoring not in ("partial", "all"):
+            return "scoring must be 'partial' or 'all'"
+    elif qtype == "true_false":
+        if type(q.get("answer")) is not bool:
+            return "answer must be true or false"
+    elif qtype == "assertion_reason":
+        if not isinstance(q.get("assertion"), str) or not q.get("assertion").strip():
+            return "assertion text is required"
+        if not isinstance(q.get("reason"), str) or not q.get("reason").strip():
+            return "reason text is required"
+        if q.get("answer") not in ("a", "b", "c", "d"):
+            return "answer must be one of a, b, c, d"
+    elif qtype == "fill_blank":
+        accepted = q.get("accepted", [])
+        if not isinstance(accepted, list) or not accepted:
+            return "accepted must be a non-empty array"
+        if any(not isinstance(a, str) or not a.strip() for a in accepted):
+            return "accepted answers must be non-empty text"
+    elif qtype == "numerical":
+        answer = q.get("answer")
+        if isinstance(answer, bool) or not isinstance(answer, (int, float)) or not _is_finite(answer):
+            return "answer must be a finite number"
+        tolerance = q.get("tolerance", 0)
+        if isinstance(tolerance, bool) or not isinstance(tolerance, (int, float)) or not _is_finite(tolerance) or tolerance < 0:
+            return "tolerance must be a non-negative number"
+        tolerance_type = q.get("tolerance_type", "abs")
+        if tolerance_type not in ("abs", "percent"):
+            return "tolerance_type must be 'abs' or 'percent'"
+        unit = q.get("unit", "")
+        if not isinstance(unit, str):
+            return "unit must be text"
+    elif qtype == "match":
+        left = q.get("left", [])
+        right = q.get("right", [])
+        pairs = q.get("pairs", {})
+        if not isinstance(left, list) or len(left) < 2 or len(left) > 6:
+            return "left must have 2 to 6 items"
+        if any(not isinstance(x, str) or not x.strip() for x in left):
+            return "left items must be non-empty text"
+        if not isinstance(right, list) or len(right) < len(left) or len(right) > 8:
+            return "right must have at least as many items as left, up to 8"
+        if any(not isinstance(x, str) or not x.strip() for x in right):
+            return "right items must be non-empty text"
+        if not isinstance(pairs, dict):
+            return "pairs must be an object"
+        for i in range(1, len(left) + 1):
+            key = str(i)
+            if key not in pairs:
+                return "left item %d has no pair" % i
+            val = pairs[key]
+            if isinstance(val, bool) or not isinstance(val, (int, str)):
+                return "pair for left item %d is not a number" % i
+            try:
+                ri = int(val)
+            except (ValueError, TypeError):
+                return "pair for left item %d is not a number" % i
+            if ri < 1 or ri > len(right):
+                return "pair for left item %d points outside the right list" % i
+    elif qtype == "ordering":
+        items = q.get("items", [])
+        if not isinstance(items, list) or len(items) < 3 or len(items) > 7:
+            return "items must have 3 to 7 texts"
+        if any(not isinstance(x, str) or not x.strip() for x in items):
+            return "items must be non-empty text"
+    return None
+
+
+def _is_finite(value):
+    try:
+        import math
+        return math.isfinite(value)
+    except (TypeError, ValueError):
+        return False
+
+
+def _typed_to_bank(q, ex, units, status):
+    """Convert a validated typed question into the internal bank dict."""
+    qtype = q["type"]
+    bank_item = {
+        "i": q["id"], "p": q["paper"], "u": units[(q["paper"], q["unit_code"])],
+        "t": q.get("topic", ""), "q": q.get("question", ""),
+        "type": qtype, "e": q.get("explanation", ""), "s": status,
+    }
+    if q.get("marks") is not None:
+        bank_item["m"] = float(q["marks"])
+    if qtype == "mcq_multi":
+        bank_item["options"] = q["options"]
+        bank_item["answers"] = q["answers"]
+        bank_item["scoring"] = q.get("scoring", "partial")
+    elif qtype == "true_false":
+        bank_item["answer"] = q["answer"]
+    elif qtype == "assertion_reason":
+        bank_item["assertion"] = q["assertion"]
+        bank_item["reason"] = q["reason"]
+        bank_item["answer"] = q["answer"]
+    elif qtype == "fill_blank":
+        bank_item["accepted"] = q["accepted"]
+    elif qtype == "numerical":
+        bank_item["answer"] = q["answer"]
+        bank_item["tolerance"] = q.get("tolerance", 0)
+        bank_item["tolerance_type"] = q.get("tolerance_type", "abs")
+        bank_item["unit"] = q.get("unit", "")
+    elif qtype == "match":
+        bank_item["left"] = q["left"]
+        bank_item["right"] = q["right"]
+        bank_item["pairs"] = q["pairs"]
+    elif qtype == "ordering":
+        bank_item["items"] = q["items"]
+    return bank_item
+
+
 def _minutes_text(m):
     m = int(m)
     h, r = divmod(m, 60)
@@ -70,12 +246,14 @@ def _minutes_text(m):
     return "%d min" % m
 
 
-def load_exams(root):
+def load_exams(root, drafts=False):
     base = os.path.join(root, "content", "exams")
     exams = []
     if not os.path.isdir(base):
         return exams
     for folder in sorted(os.listdir(base)):
+        if folder.startswith("_") and not drafts:
+            continue
         fdir = os.path.join(base, folder)
         jpath = os.path.join(fdir, "exam.json")
         if not os.path.isfile(jpath):
@@ -124,6 +302,7 @@ def load_exams(root):
             if name.startswith("questions-extra-") and name.endswith(".csv")
         )
         counts = {"draft": 0, "reviewed": 0}
+        type_counts = {"mcq": 0}
         for source_path in qpaths:
             for r in _read_csv(source_path):
                 qid = r.get("id", "")
@@ -156,6 +335,7 @@ def load_exams(root):
                     print("WARNING: %s was skipped: %s" % (tag, problem))
                     continue
                 counts[status] += 1
+                type_counts["mcq"] = type_counts.get("mcq", 0) + 1
                 bank.append({
                     "i": qid, "p": r["paper"], "u": units[(r["paper"], r["unit_code"])],
                     "t": r.get("topic", ""), "q": r["question"],
@@ -163,8 +343,44 @@ def load_exams(root):
                     "a": ANSWER_LETTERS.index(ans), "e": r.get("explanation", ""),
                     "s": status,
                 })
+
+        # Typed questions from JSON files (questions-typed.json / questions-typed-*.json)
+        typed_paths = []
+        for name in sorted(os.listdir(fdir)):
+            if name.startswith("questions-typed-") and name.endswith(".json"):
+                typed_paths.append(os.path.join(fdir, name))
+        if os.path.isfile(os.path.join(fdir, "questions-typed.json")):
+            typed_paths.insert(0, os.path.join(fdir, "questions-typed.json"))
+
+        for source_path in typed_paths:
+            try:
+                with open(source_path, encoding="utf-8-sig") as f:
+                    typed = json.load(f)
+            except ValueError as err:
+                print("WARNING: %s: %s is not valid JSON (%s); skipped" % (where, source_path, err))
+                continue
+            if not isinstance(typed, list):
+                print("WARNING: %s: %s does not contain a JSON array; skipped" % (where, source_path))
+                continue
+            for q in typed:
+                fname = os.path.basename(source_path)
+                tag = "%s/%s question %s" % (where, fname, q.get("id", "(no id)") if isinstance(q, dict) else "(not an object)")
+                problem = _validate_typed_question(q, ex, units, seen_ids)
+                if problem:
+                    print("WARNING: %s was skipped: %s" % (tag, problem))
+                    continue
+                qid = q["id"]
+                seen_ids.add(qid)
+                status = q.get("status", "draft").lower()
+                if status not in STATUS_OK:
+                    print("WARNING: %s has status %r (use draft or reviewed); treated as draft" % (tag, status))
+                    status = "draft"
+                counts[status] += 1
+                type_counts[q["type"]] = type_counts.get(q["type"], 0) + 1
+                bank.append(_typed_to_bank(q, ex, units, status))
         ex["bank"] = bank
         ex["_counts"] = counts
+        ex["_type_counts"] = type_counts
 
         # Tests
         tests, used = [], set()
@@ -242,7 +458,7 @@ def build(h, drafts):
     """Write /exam-notes/, /tests/ and the data files. Returns the list of public paths."""
     e, write, shell, crumbs, slug, mid = h.e, h.write, h.shell, h.crumbs, h.slug, h.MIDDOT
     urls = []
-    exams = load_exams(h.ROOT)
+    exams = load_exams(h.ROOT, drafts)
 
     # The test engine, versioned like the stylesheet so phones fetch a new copy after a change.
     jspath = os.path.join(h.ROOT, "assets", "test.js")
@@ -561,7 +777,17 @@ def build(h, drafts):
     summary = []
     for ex in exams:
         c = ex["_counts"]
-        summary.append("%s: %d reviewed, %d draft questions" % (ex["name"], c["reviewed"], c["draft"]))
+        tc = ex.get("_type_counts", {})
+        order = ["mcq"] + [t for t in TYPED_TYPES if t in tc]
+        parts = []
+        for t in order:
+            if tc.get(t):
+                parts.append("%s %d" % (t, tc[t]))
+        type_text = ", ".join(parts)
+        line = "%s: %d reviewed, %d draft questions" % (ex["name"], c["reviewed"], c["draft"])
+        if type_text:
+            line += " (%s)" % type_text
+        summary.append(line)
     for line in summary:
         print("  " + line)
     return urls

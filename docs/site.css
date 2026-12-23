@@ -491,7 +491,22 @@ h4 { font-size: 0.98rem; margin: 0.9rem 0 0.2rem; color: var(--soft); }
 .t-revopts li { padding: 0.25rem 0; }
 .t-revopts li.right { font-weight: 700; color: #15803d; }
 .t-revopts li.mine { color: #b91c1c; }
-.t-exp { background: #f7f9fa; border-left: 4px solid var(--accent); padding: 0.5rem 0.7rem; margin: 0.4rem 0 0; }
+.t-block { padding: 0.6rem 0.7rem; margin: 0.4rem 0; border: 1px solid var(--line); border-radius: 6px; background: #f7f9fa; }
+.t-blank { display: inline-block; min-width: 4rem; border-bottom: 2px solid var(--accent); color: var(--accent); padding: 0 0.25rem; }
+.t-fieldlabel { display: block; font-weight: 600; margin: 0.75rem 0 0.25rem; }
+.t-input { width: 100%; min-height: 44px; padding: 0.5rem 0.6rem; font: inherit; color: var(--ink); background: #ffffff; border: 1px solid var(--line); border-radius: 6px; }
+.t-unit { color: var(--soft); margin-left: 0.5rem; }
+.t-matchwrap { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin: 0.75rem 0; }
+@media (min-width: 600px) { .t-matchwrap { grid-template-columns: 1fr 1fr; } }
+.t-matchlist { border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem; }
+.t-matchrow { display: block; width: 100%; min-height: 44px; margin: 0.25rem 0; padding: 0.6rem 0.7rem; font: inherit; color: var(--ink); background: #ffffff; border: 1px solid var(--line); border-radius: 6px; text-align: left; cursor: pointer; }
+.t-matchrow.sel { border-color: var(--accent); background: var(--tint); }
+.t-matchrow.paired { border-color: #15803d; background: #f0fdf4; }
+.t-orderlist { display: grid; gap: 0.5rem; margin: 0.75rem 0; }
+.t-orderrow { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; border: 1px solid var(--line); border-radius: 6px; min-height: 44px; background: #ffffff; }
+.t-ordernum { display: inline-flex; align-items: center; justify-content: center; min-width: 1.75rem; min-height: 1.75rem; border-radius: 50%; background: var(--tint); font-weight: 700; }
+.t-ordertext { flex: 1; }
+.t-orderbtn { min-height: 40px; padding: 0.4rem 0.7rem; flex: 0 0 auto; }
 @media (min-width: 900px) {
   .t-body { display: grid; grid-template-columns: 1fr 17rem; gap: 1.5rem; align-items: start; }
 }

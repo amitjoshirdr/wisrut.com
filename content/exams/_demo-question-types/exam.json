@@ -1,0 +1,34 @@
+{
+  "name": "Demo Exam: Typed Question Types",
+  "category": "Exams",
+  "order": 0,
+  "papers": {
+    "P1": "Demo Paper"
+  },
+  "syllabus": [
+    {
+      "paper": "P1",
+      "unit_code": "U1",
+      "unit": "Question Types",
+      "topic": "All Typed Questions"
+    }
+  ],
+  "tests": [
+    {
+      "id": "all-types",
+      "name": "All Types Practice Test",
+      "minutes": 30,
+      "negative": "1/3",
+      "official": true,
+      "reference_questions": 21,
+      "reference_marks": 21,
+      "sections": [
+        {
+          "paper": "P1",
+          "questions": 21,
+          "marks": 1
+        }
+      ]
+    }
+  ]
+}

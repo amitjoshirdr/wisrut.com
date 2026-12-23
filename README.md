@@ -51,7 +51,9 @@ If a cell contains a comma, put the whole cell in double quotes. A spreadsheet p
 
 A note can show a full HTML study guide from `content/`. If the file is a complete web page, the build keeps only its body and drops its own style, scripts and first heading.
 
-## Going live on GitHub Pages
+## Question types
+
+See `QUESTION_TYPES.md` for the new objective question types stored in `questions-typed.json`. Run `python3 build.py --drafts` to build the demo exam under `content/exams/_demo-question-types/`. Open `tools/marking_selftest.html` with Live Server to check the marking functions.
 
 GitHub Pages has no private preview for a branch, so test locally with Live Server first.
 
