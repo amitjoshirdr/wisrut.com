@@ -1,0 +1,338 @@
+% Wisrut.com — Complete Project Overview
+% A Non-Technical Guide
+% Generated: 23 December 2026
+
+# Wisrut.com — Complete Project Overview
+
+*A simple, non-technical explanation of what this project is, how it works, and what every part does.*
+
+---
+
+## 1. What Is Wisrut?
+
+**Wisrut** is a **free study website for college students in India**.  
+It provides:
+
+- **Syllabus-aligned notes** written by teachers in their own words
+- **Practice tests** with timers, scores, and explanations
+- **Daily current-affairs briefs** for competitive exams
+- **AI-powered search** that answers questions with sources
+- A **private developer dashboard** for the site owner to create content
+
+The live site is at **https://wisrut.com** and is hosted free on **GitHub Pages**.
+
+---
+
+## 2. How the Site Is Built (The "Everyday Loop")
+
+You don't need to know programming to run this site. The entire workflow is:
+
+| Step | What You Do | What Happens |
+|------|-------------|--------------|
+| 1 | Open `notes.csv` in Excel/VS Code | Add or edit one row per note |
+| 2 | Press **Ctrl+Shift+B** in VS Code | Runs `build.py` → rebuilds the whole site into the `docs/` folder |
+| 3 | Right-click `docs/index.html` → **Open with Live Server** | Preview the site locally in your browser |
+| 4 | Fix any warnings shown in the terminal | Re-run build until clean |
+| 5 | Commit & push (including the `docs/` folder) | GitHub Pages serves the new site automatically |
+
+**That's it.** No databases, no servers, no complex deployment.
+
+---
+
+## 3. Folder Structure — What Each Folder Does
+
+```
+wisrut.com/
+├── notes.csv              ← THE ONLY FILE YOU EDIT REGULARLY
+├── build.py               ← Build script (runs automatically via Ctrl+Shift+B)
+├── build_exams.py         ← Builds exam notes & practice tests
+├── assets/                ← Shared files (CSS, JS, developer tools)
+│   ├── site.css           ← One stylesheet for the entire site
+│   ├── test.js            ← Practice test engine (timer, scoring, AI questions)
+│   ├── answer-upload.js   ← Handwritten answer → PDF tool for UPSC Essay
+│   ├── dev.js             ← Developer dashboard tools
+│   ├── dev_gate.js        ← Password dialog for developer area
+│   └── dev_page.html      ← Developer dashboard HTML
+├── content/               ← Source content (never edited by hand usually)
+│   ├── Kumaon_University_.../   ← University study guides (HTML)
+│   ├── UTU_MBA_.../             ← MBA study guides (HTML)
+│   ├── exams/                   ← Exam question banks & syllabi
+│   │   ├── cbse-class-11-.../   ← CBSE Class 11/12 exams
+│   │   ├── ugc-net-management/  ← UGC NET Management
+│   │   ├── upsc-prelims/        ← UPSC Prelims
+│   │   ├── upsc-mains/          ← UPSC Mains Essay
+│   │   └── upsc-management-optional/
+│   └── school-notes/            ← CBSE Class 11/12 notes (HTML)
+├── docs/                  ← GENERATED SITE (GitHub Pages serves this)
+│   ├── index.html         ← Home page
+│   ├── notes/             ← All university notes
+│   ├── exam-notes/        ← Competitive exam notes
+│   ├── school-notes/      ← CBSE school notes
+│   ├── tests/             ← Practice tests
+│   ├── current-affairs/   ← Margo daily briefs
+│   ├── search/            ← AI search (Margo)
+│   ├── developers/        ← Private dashboard (password protected)
+│   └── ...                ← About, Contact, Privacy, Terms, etc.
+├── legacy/                ← Original 6 files (Margo, Search, Privacy, Terms) — NEVER EDIT
+├── tools/
+│   └── check_links.py     ← Validates the built site (run after build)
+└── .vscode/               ← VS Code settings (recommended extensions, build task)
+```
+
+**Golden Rules:**
+- **Never edit anything in `docs/`** — it gets wiped and rebuilt every time
+- **Never edit anything in `legacy/`** — kept only as source for 4 special pages
+- **Only edit `notes.csv` and files in `content/`** when you need to add notes
+
+---
+
+## 4. The Heart of the Site: `notes.csv`
+
+This single CSV (spreadsheet) file controls **all university notes** on the site.  
+Each row = one note. Columns:
+
+| Column | Purpose | Example |
+|--------|---------|---------|
+| `university` | Exact university name | `Kumaon University` |
+| `course` | Exact course name | `B.Com (H)` |
+| `semester` | Exact semester label | `Semester 1` |
+| `subject` | Exact subject name | `Marketing for Beginners` |
+| `topic` | Topic within subject | `Study guide` |
+| `title` | **Required** — note title shown to students | `Marketing for Beginners: quick study guide` |
+| `author` | Teacher's name (shows "Wisrut" if empty) | `Amit Joshi` |
+| `updated` | Date in `YYYY-MM-DD` format | `2026-10-15` |
+| `summary` | 3 lines in teacher's own words | `Five chapters of marketing basics...` |
+| `link` | **Required** — Google Drive/Docs/PDF/YouTube link (must be `https://`) | `https://drive.google.com/file/d/.../view` |
+| `syllabus_url` | Optional official syllabus link | `https://...` |
+| `body_file` | Optional — HTML file in `content/` to show inline | `Kumaon_University_B.Com_Sem_1_Marketing_For_Beginners/MFB_for_KU_BCom_Sem_1.html` |
+
+**Key Rules:**
+- **Identical spelling groups notes together** — write "Semester 3" the same way every time
+- Every row needs **either `link` OR `body_file`** (or both)
+- If a cell contains a comma, put the whole cell in double quotes (Excel does this automatically when saving as CSV UTF-8)
+
+---
+
+## 5. What the Build Script Does (`build.py`)
+
+When you press **Ctrl+Shift+B**, this Python script:
+
+1. **Wipes the `docs/` folder** completely
+2. **Reads `notes.csv`** and builds a tree: University → Course → Semester → Subject → Notes
+3. **Generates every page**:
+   - Home page (`/`)
+   - Notes hub (`/notes/`)
+   - University selector (`/notes/university/`)
+   - Semester pages, subject pages, individual note pages
+   - School notes (`/school-notes/`) from `content/school-notes/curriculum-2026-27.json`
+   - Exam notes (`/exam-notes/`) from `content/exams/*/`
+   - Practice tests (`/tests/`) with timed engine
+   - Current affairs (`/current-affairs/`) — converted from `legacy/margo.html`
+   - AI search (`/search/`) — converted from `legacy/search.html`
+   - Privacy (`/privacy/`) & Terms (`/terms/`) — converted from `legacy/`
+   - About, Contact, Support, For Business, Report pages
+   - Developer dashboard (`/developers/`) — password protected
+4. **Copies `assets/site.css`** to `docs/site.css` with a version fingerprint
+5. **Creates redirect pages** for old URLs (`/margo.html` → `/current-affairs/`, etc.)
+6. **Generates `sitemap.xml`, `robots.txt`, `CNAME`, `.nojekyll`** for GitHub Pages
+7. **Runs `tools/check_links.py`** to validate no dead links
+
+**Output:** A complete, static website in `docs/` — no server needed.
+
+---
+
+## 6. Exam Notes & Practice Tests (`build_exams.py`)
+
+Competitive exam content lives in `content/exams/<exam-id>/`:
+
+| File | Purpose |
+|------|---------|
+| `exam.json` | Exam name, papers, official links, test definitions (time, negative marking, sections) |
+| `syllabus.csv` | Paper, unit code, unit name, topic, note filename, note status (`draft`/`reviewed`) |
+| `questions.csv` | Question bank: ID, paper, unit, topic, question, 4 options, answer, explanation, difficulty, status |
+| `notes/*.html` | Short notes per topic (named in `syllabus.csv`) |
+
+**Practice Test Features:**
+- **Timed** with pause/resume (test clock + overall limit)
+- **Random question selection** from bank (includes draft questions, marked as such)
+- **AI-generated variations**: ~15% current-affairs questions, ~40% paraphrased stems
+- **Progress saved in browser only** (`localStorage`) — nothing sent to server
+- **Score, unit-wise breakdown, answer explanations** after each attempt
+- **Handwritten answer upload** for UPSC Essay (creates PDF on student's device, shares via WhatsApp)
+
+**Exam Categories:**
+- `UPSC Civil Services` — Prelims, Mains Essay, Management Optional
+- `Class 11 Exams` — All CBSE Class 11 subjects
+- `Class 12 Exams` — All CBSE Class 12 subjects
+- `UGC NET` — Management (Paper I & II)
+
+---
+
+## 7. School Notes (CBSE Class 11 & 12)
+
+Defined in `content/school-notes/curriculum-2026-27.json`:
+
+- **Official CBSE unit outlines** for 2026-27 academic session
+- **Subjects**: Accountancy, Business Studies, Economics, Chemistry, Physics, Mathematics, etc.
+- **Each unit** can have a note file in `content/school-notes/class-<grade>/<subject>/notes/`
+- **Concept-check tests** (20 questions each) linked from subject pages
+- **Draft warning** shown until notes are reviewed
+
+---
+
+## 8. The Two "Margo" AI Tools
+
+### Current Affairs (`/current-affairs/`)
+- Converted from `legacy/margo.html` into the shared site layout
+- Daily exam-focused briefs for competitive exams
+- Single-page app with category filters, bookmarks, search
+
+### AI Search (`/search/`)
+- Converted from `legacy/search.html` into the shared site layout
+- Ask a question → get an article-style answer with sources
+- Powered by a Cloudflare Worker backend (`https://margo-api.amitjoshirdr.workers.dev`)
+
+**Both tools:**
+- Use the same backend (Worker URL in `build.py`: `WORKER_URL`)
+- Load their own CSS from the legacy files (scoped to their containers)
+- Show Google AdSense ads (enabled via `ads_script=True` in build)
+
+---
+
+## 9. Developer Dashboard (`/developers/`)
+
+**Private, password-protected tools for the site owner.**  
+Accessed via footer link "Developers" → opens a password dialog.
+
+**5 Developer Codes** (stored in `dev.js`):
+| Developer | Code |
+|-----------|------|
+| Developer 1 | `DEV2403140001` |
+| Developer 2 | `DEV2409270002` |
+| Developer 3 | `DEV2502060003` |
+| Developer 4 | `DEV2508220004` |
+| Developer 5 (Owner) | `DEV2512190005` |
+
+**Passwords** are stored as **Cloudflare Worker Secrets** named `DEV_PW_<code>` (e.g., `DEV_PW_DEV2403140001`). Never commit passwords to the repo.
+
+**Tools Available:**
+| Tool | Description | Owner Only? |
+|------|-------------|-------------|
+| **Draft a note** | Generate a study guide HTML from syllabus text | No |
+| **Free search** | Web search with sourced answer | No |
+| **Build anything** | Create a page, code, or handout from plain description | No |
+| **Build in parts** | Large page: idea → plan → build one part at a time | No |
+| **Web Analytics** | Cloudflare visits, page views, Margo/Search reliability | **Yes** |
+
+**Customisation:** Each developer can hide/show tiles, change colours, reorder — saved in their browser's `localStorage`.
+
+---
+
+## 10. Key Technical Details (Non-Technical Summary)
+
+| Aspect | Detail |
+|--------|--------|
+| **Hosting** | GitHub Pages (free, serves `docs/` folder) |
+| **Custom Domain** | `wisrut.com` via `CNAME` file + Cloudflare DNS (4 A records + www CNAME) |
+| **Analytics** | Cloudflare Web Analytics (no cookies, privacy-friendly) |
+| **Ads** | Google AdSense (`ca-pub-8690358052933130`) on most pages |
+| **Payments** | Razorpay payment button on `/support/` (`pl_T1cW8snj5ecBYS`) |
+| **AI Backend** | Cloudflare Worker at `https://margo-api.amitjoshirdr.workers.dev` |
+| **Search/Current Affairs** | Same Worker endpoint (`/api/generate`) |
+| **Developer Auth** | Worker endpoint `/api/dev-login` checks code + password |
+| **HTTPS** | Enforced by GitHub Pages + Cloudflare |
+| **Build Tool** | Python 3.8+ (standard library only — no `pip install` needed) |
+| **Link Checker** | `tools/check_links.py` validates every internal link after build |
+
+---
+
+## 11. Adding New Content — Step by Step
+
+### University Note
+1. Create HTML study guide in `content/<University>_<Course>_Sem_<N>_<Subject>/`
+2. Add row to `notes.csv` with `body_file` pointing to that HTML
+3. Press **Ctrl+Shift+B** → preview → push
+
+### Exam Note / Question
+1. Go to `content/exams/<exam-id>/`
+2. Edit `syllabus.csv` (add topic + note filename)
+3. Create note HTML in `notes/`
+4. Add questions to `questions.csv` (or `questions-extra-*.csv`)
+5. Press **Ctrl+Shift+B** → preview → push
+
+### School Note
+1. Edit `content/school-notes/curriculum-2026-27.json` (add lesson page)
+2. Create note HTML in `content/school-notes/class-<grade>/<subject>/notes/`
+3. Press **Ctrl+Shift+B** → preview → push
+
+---
+
+## 12. Common Tasks & Troubleshooting
+
+| Task | Command / Action |
+|------|------------------|
+| **Build site** | `Ctrl+Shift+B` in VS Code, or `py build.py` |
+| **Check links** | Runs automatically after build, or `py tools/check_links.py` |
+| **Preview locally** | Right-click `docs/index.html` → **Open with Live Server** |
+| **Publish** | Commit & push `docs/` folder to `main` branch |
+| **Rollback** | On GitHub: commit history → **Revert** the bad commit |
+| **Preview draft build** | `py build.py --drafts` (creates `noindex` build — **do not publish**) |
+| **Add developer** | Add code to `DEVELOPERS` array in `assets/dev.js`, set `DEV_PW_<code>` secret in Cloudflare Worker |
+
+**Warnings You Might See:**
+- `WARNING: note 'X' has neither link nor body_file` → add one in `notes.csv`
+- `WARNING: body_file 'X' was not found in content/` → check path/spelling
+- `WARNING: legacy/margo.html: email replaced 0 time(s)` → check legacy file has `[your.email@example.com]`
+- `PROBLEM: dead link: /something` → fix the link in source (CSV, HTML, or build script)
+
+---
+
+## 13. File Ownership Summary
+
+| File/Folder | Edit? | Who |
+|-------------|-------|-----|
+| `notes.csv` | **Yes** | Content editor |
+| `content/` | **Yes** | Content editor |
+| `assets/site.css` | Rarely | Developer |
+| `build.py` / `build_exams.py` | Rarely | Developer |
+| `tools/check_links.py` | No | — |
+| `legacy/` | **Never** | — |
+| `docs/` | **Never** (generated) | — |
+| `.vscode/` | Rarely | Developer |
+
+---
+
+## 14. Quick Reference: Important URLs
+
+| Page | URL |
+|------|-----|
+| Home | `/` |
+| Notes Hub | `/notes/` |
+| University Selector | `/notes/university/` |
+| Exam Notes | `/exam-notes/` |
+| School Notes | `/school-notes/` |
+| Practice Tests | `/tests/` |
+| Current Affairs (Margo) | `/current-affairs/` |
+| AI Search (Margo) | `/search/` |
+| Support/Donate | `/support/` |
+| About | `/about/` |
+| Contact | `/contact/` |
+| Privacy | `/privacy/` |
+| Terms | `/terms/` |
+| For Business (RupForm) | `/for-business/` |
+| Developers (Private) | `/developers/` |
+
+---
+
+## 15. Final Notes
+
+- **Wisrut is designed to be maintained by non-programmers.** The daily work is editing a spreadsheet and HTML files.
+- **All logic is in two Python scripts** (`build.py`, `build_exams.py`) — standard library only, no dependencies.
+- **The site is 100% static** — no database, no server-side code on GitHub Pages.
+- **AI features run on a separate Cloudflare Worker** — the static site just calls its API.
+- **Privacy-first:** No tracking cookies, analytics are cookie-less, student test data stays in their browser.
+
+---
+
+*This document was generated from the repository source on 23 December 2026.  
+For the latest version, always check the live repository at `github.com/amitjoshirdr/wisrut.com`.*
