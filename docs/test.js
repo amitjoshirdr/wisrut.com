@@ -625,11 +625,8 @@
     var mk = "Each correct answer earns " + uniq.join(" or ") + " marks";
     var neg = cfg.neg > 0 ? " Each wrong answer loses " + cfg.negText + " of that question\u2019s marks. Unattempted questions lose nothing." : " There is no negative marking.";
     ul.appendChild(el("li", null, mk + "." + neg));
-    var variations = variationPlan(qs);
-    ul.appendChild(el("li", null, "For this attempt, " + variations.current.length +
-      " AI-generated current-affairs question(s) and " + variations.paraphrase.length +
-      " AI-reworded question(s) will be prepared. AI questions include official-source links in the answer review; verify current-affairs details."));
-    ul.appendChild(el("li", null, "The AI request sends selected question text to Wisrut\u2019s AI service. Your answers and results are not sent."));
+    ul.appendChild(el("li", null, "This attempt uses questions from the published question bank only."));
+    ul.appendChild(el("li", null, "Your answers and results are saved in this browser only."));
     var t4 = el("li");
     t4.appendChild(el("strong", null, "Your progress stays in this browser only. "));
     t4.appendChild(document.createTextNode("Every answer is saved as you tap it. You can pause or close the page and continue later on this same phone or computer, in the same browser. If you clear site data, use a private window or switch device, a test in progress is lost. Wisrut does not keep your answers or results."));
@@ -640,31 +637,10 @@
     if (!store()) app.appendChild(el("p", "notice warn", "Your browser is blocking saved data. You can still take the test, but you cannot pause and come back after closing the page."));
     var go = el("button", "btn", "Start the test");
     go.type = "button";
-    var status = el("p", "notice warn", "");
-    status.hidden = true;
-    var fallback = null;
     go.addEventListener("click", function () {
-      go.disabled = true;
-      go.textContent = "Preparing AI questions\u2026";
-      status.hidden = false;
-      status.textContent = "Preparing the current-affairs questions and paraphrases. This may take a little while.";
-      addVariations(qs).then(function (varied) {
-        begin(varied, mins, true);
-      }).catch(function (err) {
-        go.disabled = false;
-        go.textContent = "Retry AI variation";
-        status.textContent = "Could not prepare AI variations: " +
-          (err && err.name === "AbortError" ? "The request timed out." : (err && err.message) || "Please try again.");
-        if (!fallback) {
-          fallback = el("button", "btn ghost", "Start with bank questions only");
-          fallback.type = "button";
-          fallback.addEventListener("click", function () { begin(qs, mins, false); });
-          app.insertBefore(fallback, status);
-        }
-      });
+      begin(qs, mins, false);
     });
     app.appendChild(go);
-    app.appendChild(status);
   }
 
   function begin(qs, mins, aiVariationApplied) {
