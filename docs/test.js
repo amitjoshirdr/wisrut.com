@@ -863,6 +863,7 @@
     }
     return "";
   }
+  function typeLabel(q) {
     var t = q.type || "mcq";
     if (t === "mcq") return "Choose one correct option";
     if (t === "mcq_multi") return (q.scoring === "all") ? "Choose all that are correct (exact set)" : "Choose all that are correct";
