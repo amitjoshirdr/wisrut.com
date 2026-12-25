@@ -497,18 +497,18 @@ def _answer_upload_markup(e, topic, require_topic=False):
     required = ' data-topic-required="true"' if require_topic else ""
     marker = '<section class="answer-upload" data-topic="%s"%s>' % (e(topic), required)
     marker += '<h2>Write on paper and send to the teacher</h2>'
-    marker += '<ol class="answer-upload-steps">'
-    marker += "<li>Write your essay by hand on paper.</li>"
-    marker += "<li>Take clear photos of each page, in order.</li>"
-    marker += '<li>Add them here, make the PDF and share it on WhatsApp to +91 83848 49799 (Mr Amit Joshi).</li>'
-    marker += "<li>The reviewer replies on WhatsApp. Quote your reference code.</li>"
+marker += '<ol class="answer-upload-steps">'
+marker += "<li>Write your answers by hand on paper.</li>"
+marker += "<li>Scan them to a single PDF using a PDF scanner app.</li>"
+marker += '<li>Upload the PDF here and share it on WhatsApp to +91 83848 49799 (Mr Amit Joshi).</li>"
+marker += "<li>The reviewer replies on WhatsApp. Quote your reference code.</li>"
     marker += "</ol>"
     marker += ('<p class="notice">Your photos stay on your phone until you share them. Wisrut does not '
                'receive or store them. Reply time is not guaranteed. This is free practice feedback, '
                'not an official evaluation.</p>')
     marker += '<p class="answer-upload-topic">Selected topic: %s</p>' % e(topic or "None")
     marker += '<div class="answer-upload-controls">'
-    marker += '<input class="answer-upload-input" id="answer-upload-files" type="file" accept="image/*" multiple>'
+    marker += '<input class="answer-upload-input" id="answer-upload-files" type="file" accept="application/pdf" multiple>'
     marker += '<label class="btn answer-upload-add" for="answer-upload-files">Add page photos</label>'
     marker += '<ol class="answer-upload-pages" aria-label="Added essay pages"></ol>'
     marker += '<button class="btn answer-upload-make" type="button" disabled>Make PDF</button>'
