@@ -493,9 +493,11 @@ def _json_in_script(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
-def _answer_upload_markup(e, topic, require_topic=False):
+def _answer_upload_markup(e, topic, require_topic=False, mobile="", subject=""):
     required = ' data-topic-required="true"' if require_topic else ""
-    marker = '<section class="answer-upload" data-topic="%s"%s>' % (e(topic), required)
+    mobile_attr = ' data-mobile="%s"' % e(mobile) if mobile else ""
+    subject_attr = ' data-subject="%s"' % e(subject) if subject else ""
+    marker = '<section class="answer-upload" data-topic="%s"%s%s%s>' % (e(topic), required, mobile_attr, subject_attr)
     marker += '<h2>Submit your handwritten answers</h2>'
     marker += '<ol class="answer-upload-steps">'
     marker += "<li>Write your answers by hand on paper.</li>"
@@ -628,7 +630,15 @@ def build(h, drafts):
             b += '<h3>Section A</h3><ul class="essay-mock-section-a"></ul>'
             b += '<h3>Section B</h3><ul class="essay-mock-section-b"></ul>'
             b += "</div></section>"
-            b += _answer_upload_markup(e, "", require_topic=True)
+        if ex["id"] == "upsc-mains":
+            b += '<div class="mobile-entry" id="mobile-entry">'
+            b += '<h3>Enter your mobile number</h3>'
+            b += '<p class="small">Enter your 10-digit mobile number. It will be used in your reference code when you submit answers.</p>'
+            b += '<input class="answer-upload-input-mobile" id="mobile-number" type="tel" maxlength="10" placeholder="Enter 10-digit mobile number">'
+            b += '<button class="btn answer-upload-set-mobile" type="button">Save mobile number</button>'
+            b += '<p class="mobile-status" role="status" aria-live="polite"></p>'
+            b += '</div>'
+            b += _answer_upload_markup(e, "", require_topic=True, mobile="", subject="")
 
         b += "<h2>Syllabus</h2>"
         if ex.get("syllabus_note"):

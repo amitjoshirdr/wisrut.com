@@ -17,13 +17,8 @@
     };
   }
 
-  function referenceCode(date) {
-    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    let suffix = "";
-    for (let i = 0; i < 4; i += 1) {
-      suffix += alphabet[Math.floor(Math.random() * alphabet.length)];
-    }
-    return "ESS-" + date.short + "-" + suffix;
+  function referenceCode(date, subject, mobile) {
+    return "UPSCMAINS_" + (subject || "UNKNOWN").toUpperCase().replace(/\s+/g, "_") + "_" + date.short + "_" + mobile;
   }
 
   function formatSize(size) {
@@ -47,6 +42,7 @@
     let pdfFile = null;
     let pdfReference = "";
     let pdfTopic = "";
+    let pdfMobile = "";
     let busy = false;
 
     function setStatus(message) {
@@ -55,6 +51,24 @@
 
     function currentTopic() {
       return (widget.dataset.topic || "").trim();
+    }
+
+    function currentMobile() {
+      return (widget.dataset.mobile || "").trim();
+    }
+
+    function currentSubject() {
+      return (widget.dataset.subject || "").trim();
+    }
+
+    function isValidMobile(m) {
+      return /^\d{10}$/.test(m);
+    }
+
+    function updateSubmitButton() {
+      const submitButton = widget.querySelector(".answer-upload-make");
+      if (!submitButton) return;
+      submitButton.disabled = !(pdfMobile && isValidMobile(pdfMobile));
     }
 
     function canShareFile(file) {
@@ -74,11 +88,47 @@
       shareButton.hidden = true;
       emailButton.hidden = true;
       fallback.hidden = true;
+      updateSubmitButton();
     }
 
     widget.addEventListener("answer-topic-change", () => {
       if (pdfTopic !== currentTopic()) invalidatePdf();
     });
+
+    const mobileInput = document.getElementById("mobile-number");
+    const mobileSaveButton = document.querySelector(".answer-upload-set-mobile");
+    const mobileStatus = document.querySelector(".mobile-status");
+
+    if (mobileInput && mobileSaveButton) {
+      const savedMobile = currentMobile();
+      if (savedMobile) {
+        mobileInput.value = savedMobile;
+        pdfMobile = savedMobile;
+        updateSubmitButton();
+      }
+
+      mobileSaveButton.addEventListener("click", () => {
+        const m = mobileInput.value.trim();
+        if (!isValidMobile(m)) {
+          if (mobileStatus) {
+            mobileStatus.textContent = "Please enter a valid 10-digit mobile number.";
+            mobileStatus.style.color = "red";
+          }
+          pdfMobile = "";
+          widget.dataset.mobile = "";
+          updateSubmitButton();
+          return;
+        }
+        pdfMobile = m;
+        widget.dataset.mobile = m;
+        if (mobileStatus) {
+          mobileStatus.textContent = "Mobile number saved.";
+          mobileStatus.style.color = "green";
+        }
+        updateSubmitButton();
+        setStatus("Mobile number saved. You can now submit your answers.");
+      });
+    }
 
     input.addEventListener("change", () => {
       const selected = Array.from(input.files || []);
@@ -97,8 +147,9 @@
         return;
       }
       pdfFile = pdf;
-      pdfTopic = currentTopic();
       invalidatePdf();
+      pdfTopic = currentTopic();
+      pdfMobile = currentMobile();
       summary.textContent = "PDF selected: " + pdf.name + " (" + formatSize(pdf.size) + ").";
       setStatus("PDF ready to submit.");
     });
@@ -106,11 +157,19 @@
     const submitButton = widget.querySelector(".answer-upload-make");
     submitButton.addEventListener("click", async () => {
       if (!pdfFile || busy) return;
+      if (!pdfMobile || !isValidMobile(pdfMobile)) {
+        setStatus("Please enter and save a valid 10-digit mobile number before submitting.");
+        if (mobileStatus) {
+          mobileStatus.textContent = "Please enter a valid 10-digit mobile number.";
+          mobileStatus.style.color = "red";
+        }
+        return;
+      }
       busy = true;
       submitButton.disabled = true;
       setStatus("Submitting.");
       const date = dateParts(new Date());
-      pdfReference = referenceCode(date);
+      pdfReference = referenceCode(date, currentSubject(), pdfMobile);
       summary.textContent = "Submitted. Reference code: " + pdfReference + ". File: " + pdfFile.name + " (" + formatSize(pdfFile.size) + ").";
       const shareable = canShareFile(pdfFile);
       shareButton.hidden = !shareable;
