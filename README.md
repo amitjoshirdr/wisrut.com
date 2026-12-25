@@ -135,3 +135,20 @@ Use the category `UPSC Civil Services` for every exam related to the UPSC Civil 
 * Tests draw questions at random from the available question bank only. No AI variations, current-affairs questions or paraphrases are requested; answers and results stay in this browser and are never sent to Wisrut.
 * Test clock: scales with the question count relative to its reference pattern, counts only while the test runs, and stops on pause. The overall limit is 1.67 times the test-clock duration, rounded to the nearest half hour and kept longer than the test clock; it runs continuously from the start. Progress and results for an in-progress attempt are kept only in the student's browser (`localStorage`); answers and results are not sent to Wisrut.
 * Live AI question generation is disabled on 25 December 2026 by the owner (`LIVE_AI_QUESTIONS = false` in `assets/test.js` and `build_exams.py`). It can be re-enabled by setting both constants to `true`; no other code change is needed.
+
+## Automatic checks
+
+Every push and pull request to `main` runs `.github/workflows/checks.yml` (GitHub Actions). It compiles the build scripts, rebuilds `docs/`, checks links, runs policy checks and a Playwright smoke test, and writes build warnings to the job summary. GitHub emails the owner if a run fails.
+
+Run the same checks locally:
+
+    python3 -m py_compile build.py build_exams.py
+    python3 build.py
+    python3 tools/check_links.py
+    python3 tools/policy_checks.py
+
+A failure prints `FAIL: <plain-English reason>` and exits with code 1. Fix the reported problem and re-run; do not hide a failure. Read the GitHub Actions result in the Actions tab of the repository; GitHub sends an email to the owner on failure.
+
+`tools/policy_checks.py` verifies: UGC NET uses no negative marking; UPSC Prelims GS/CSAT use 1/3 negative marking and CSAT qualifies at 33%; nothing under `legacy/` changed (unless the commit message contains `[legacy-ok]`); Margo/Search script blocks are byte-identical in `docs/`; `docs/` is up to date with the build; only allowed external hosts load in `docs/`; and `assets/site.css` has no `@font-face`, `@import` or `@keyframes`. `tools/marking_selftest.html` is noted as not run in CI yet.
+
+`tools/smoke_test.py` opens the home page, `/notes/`, `/exam-notes/`, `/tests/`, the first test page and `/exam-notes/upsc-mains/` at a 360 px phone viewport and confirms HTTP 200, no JavaScript errors, no horizontal scroll, and no request to the Worker on test and Essay pages.
