@@ -792,12 +792,12 @@ def build(h, drafts):
         tb += '<div class="test-category-content">'
         for ex in upsc_exams:
             tb += test_exam_section(ex, "h3")
-        tb += "<h3>Written practice</h3>"
-        tb += '<div class="test-grid"><article class="test-tile">'
-        tb += "<h4>UPSC Mains: Essay</h4>"
-        tb += "<p class=\"test-meta\">Write by hand, send your answer for review</p>"
-        tb += '<a class="btn test-start" href="/exam-notes/upsc-mains/">Open essay practice</a>'
-        tb += "</article></div>"
+tb += "<h3>Written practice</h3>"
+tb += '<div class="test-grid"><article class="test-tile">'
+tb += "<h4>UPSC Essay</h4>"
+tb += "<p class=\"test-meta\">Write by hand, send your answer for review</p>"
+tb += '<a class="btn test-start" href="/exam-notes/upsc-mains/">Start Mains</a>'
+tb += "</article></div>"
         tb += _answer_upload_markup(e, "", require_topic=True)
         tb += "</div></details>"
         page_scripts = ""
