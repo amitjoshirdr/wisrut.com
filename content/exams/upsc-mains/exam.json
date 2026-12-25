@@ -2,29 +2,84 @@
   "name": "UPSC Civil Services Mains",
   "category": "UPSC Civil Services",
   "order": 4,
-  "about": "Essay paper preparation for the UPSC Civil Services Mains.",
-  "pattern_note": "The Essay paper has two sections, A and B, with four topics each. The candidate writes one essay from each section. Each essay carries 125 marks, 250 in total, with three hours for the paper. The usual guide is about 1,000 to 1,200 words per essay. Check the current UPSC notification before you rely on this.",
-  "syllabus_note": "The Essay paper has no fixed syllabus.",
+  "about": "The Main (written) examination of the UPSC Civil Services: four General Studies papers, one Essay paper and two papers of an optional subject. Objective concept checks here are for revision only; the real Mains is descriptive.",
+  "pattern_note": "Real Mains papers are descriptive (250 marks, 3 hours each). The objective tests on this site are concept checks for revision and are not in the real format. Written-answer tests with rubric marking are coming.",
+  "syllabus_note": "Wisrut's summary of the syllabus. The official UPSC notification is the final word.",
   "official_links": [
     {
-      "label": "UPSC official website",
+      "label": "UPSC website",
       "url": "https://upsc.gov.in/"
-    },
-    {
-      "label": "UPSC active examinations and notifications",
-      "url": "https://upsc.gov.in/examinations/active-examinations"
     }
   ],
   "papers": {
-    "Essay": "Essay"
+    "GS1": "General Studies Paper I",
+    "GS2": "General Studies Paper II",
+    "GS3": "General Studies Paper III",
+    "GS4": "General Studies Paper IV",
+    "OPT1": "Optional Subject Paper I",
+    "OPT2": "Optional Subject Paper II",
+    "ESSAY": "Essay"
   },
-  "pattern_table": [
+  "tests": [
     {
-      "paper": "Essay",
-      "pattern": "Two sections, A and B; one essay from each section",
-      "marks": "250 (125 per essay)",
-      "time": "3 hours"
+      "id": "gs1-concepts",
+      "name": "Concept check: GS Paper I",
+      "official": false,
+      "minutes": 15,
+      "reference_questions": 15,
+      "negative": "0",
+      "sections": [
+        {
+          "paper": "GS1",
+          "questions": 15,
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "gs2-concepts",
+      "name": "Concept check: GS Paper II",
+      "official": false,
+      "minutes": 15,
+      "reference_questions": 15,
+      "negative": "0",
+      "sections": [
+        {
+          "paper": "GS2",
+          "questions": 15,
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "gs3-concepts",
+      "name": "Concept check: GS Paper III",
+      "official": false,
+      "minutes": 15,
+      "reference_questions": 15,
+      "negative": "0",
+      "sections": [
+        {
+          "paper": "GS3",
+          "questions": 15,
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "gs4-concepts",
+      "name": "Concept check: GS Paper IV",
+      "official": false,
+      "minutes": 15,
+      "reference_questions": 15,
+      "negative": "0",
+      "sections": [
+        {
+          "paper": "GS4",
+          "questions": 15,
+          "marks": 1
+        }
+      ]
     }
-  ],
-  "tests": []
+  ]
 }

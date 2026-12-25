@@ -1,8 +1,21 @@
 paper,unit_code,unit,topic,note,note_status
-Essay,E1,How to write an essay,Structure of an essay,structure-of-an-essay.html,draft
-Essay,E1,How to write an essay,Introduction and conclusion,introduction-and-conclusion.html,draft
-Essay,E1,How to write an essay,"Examples, data and quotations",examples-data-and-quotations.html,draft
-Essay,E1,How to write an essay,Time plan for three hours,time-plan-for-three-hours.html,draft
-Essay,E1,How to write an essay,What the reviewer looks at,what-the-reviewer-looks-at.html,draft
-Essay,E2,Practice topics,Sample placeholder: Technology and human development,sample-technology-human-development.html,draft
-Essay,E2,Practice topics,Sample placeholder: The meaning of inclusive growth,sample-inclusive-growth.html,draft
+GS1,U1,Indian Heritage and Culture,Heritage and culture,,
+GS1,U2,Modern History,Modern Indian history,,
+GS1,U3,World History,World history,,
+GS1,U4,Society,Society,,
+GS1,U5,Geography,Geography,,
+GS2,U1,Polity,Polity,,
+GS2,U2,Governance,Governance,,
+GS2,U3,International Relations,International relations,,
+GS2,U4,Social Justice,Social justice,,
+GS2,U5,Polity,Polity,,
+GS3,U1,Economy,Economy,,
+GS3,U2,Science and Technology,Science and technology,,
+GS3,U3,Environment,Environment,,
+GS3,U4,Security,Security,,
+GS3,U5,Disaster Management,Disaster management,,
+GS4,U1,Ethics,Ethics,,
+GS4,U2,Attitude,Attitude,,
+GS4,U3,Aptitude,Aptitude,,
+GS4,U4,Case Studies,Case studies,,
+GS4,U5,Ethics,Ethics,,

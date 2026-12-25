@@ -1,0 +1,14 @@
+{
+  "name": "UPSC Mains: Economics (optional)",
+  "category": "UPSC Civil Services",
+  "order": 6,
+  "about": "Economics is one of the optional subjects of the UPSC Civil Services Mains.",
+  "pattern_note": "Real Mains papers are descriptive. Objective tests here are concept checks for revision.",
+  "syllabus_note": "Wisrut's summary. Official UPSC notification is final.",
+  "official_links": [{"label":"UPSC website","url":"https://upsc.gov.in/"}],
+  "papers": {"P1":"Paper I","P2":"Paper II"},
+  "tests": [
+    {"id":"concepts-paper-1","name":"Concept check: Paper I","official":false,"minutes":15,"reference_questions":15,"negative":"0","sections":[{"paper":"P1","questions":15,"marks":1}]},
+    {"id":"concepts-paper-2","name":"Concept check: Paper II","official":false,"minutes":15,"reference_questions":15,"negative":"0","sections":[{"paper":"P2","questions":15,"marks":1}]}
+  ]
+}
