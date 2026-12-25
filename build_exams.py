@@ -497,11 +497,11 @@ def _answer_upload_markup(e, topic, require_topic=False):
     required = ' data-topic-required="true"' if require_topic else ""
     marker = '<section class="answer-upload" data-topic="%s"%s>' % (e(topic), required)
     marker += '<h2>Write on paper and send to the teacher</h2>'
-marker += '<ol class="answer-upload-steps">'
-marker += "<li>Write your answers by hand on paper.</li>"
-marker += "<li>Scan them to a single PDF using a PDF scanner app.</li>"
-marker += '<li>Upload the PDF here and share it on WhatsApp to +91 83848 49799 (Mr Amit Joshi).</li>"
-marker += "<li>The reviewer replies on WhatsApp. Quote your reference code.</li>"
+    marker += '<ol class="answer-upload-steps">'
+    marker += "<li>Write your answers by hand on paper.</li>"
+    marker += "<li>Scan them to a single PDF using a PDF scanner app.</li>"
+    marker += "<li>Upload the PDF here and share it on WhatsApp to +91 83848 49799 (Mr Amit Joshi).</li>"
+    marker += "<li>The reviewer replies on WhatsApp. Quote your reference code.</li>"
     marker += "</ol>"
     marker += ('<p class="notice">Your photos stay on your phone until you share them. Wisrut does not '
                'receive or store them. Reply time is not guaranteed. This is free practice feedback, '
@@ -792,12 +792,12 @@ def build(h, drafts):
         tb += '<div class="test-category-content">'
         for ex in upsc_exams:
             tb += test_exam_section(ex, "h3")
-tb += "<h3>Written practice</h3>"
-tb += '<div class="test-grid"><article class="test-tile">'
-tb += "<h4>UPSC Essay</h4>"
-tb += "<p class=\"test-meta\">Write by hand, send your answer for review</p>"
-tb += '<a class="btn test-start" href="/exam-notes/upsc-mains/">Start Mains</a>'
-tb += "</article></div>"
+        tb += "<h3>Written practice</h3>"
+        tb += '<div class="test-grid"><article class="test-tile">'
+        tb += "<h4>UPSC Essay</h4>"
+        tb += "<p class=\"test-meta\">Write by hand, send your answer for review</p>"
+        tb += '<a class="btn test-start" href="/exam-notes/upsc-mains/">Start Mains</a>'
+        tb += "</article></div>"
         tb += _answer_upload_markup(e, "", require_topic=True)
         tb += "</div></details>"
         page_scripts = ""
