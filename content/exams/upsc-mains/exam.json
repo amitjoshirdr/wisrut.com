@@ -2,7 +2,7 @@
   "name": "UPSC Civil Services Mains",
   "category": "UPSC Civil Services",
   "order": 4,
-  "about": "The Main (written) examination of the UPSC Civil Services: four General Studies papers, one Essay paper and two papers of an optional subject. Students write answers on paper, scan to PDF and upload responses; sharing via WhatsApp or email is supported.",
+      "about": "The Main (written) examination of the UPSC Civil Services: one Essay paper, four General Studies papers and two papers of an optional subject. Students write answers on paper, scan to PDF and upload responses; sharing via WhatsApp or email is supported.",
   "pattern_note": "Real Mains papers are descriptive (250 marks, 3 hours each). This test is subjective: write answers on paper, scan to PDF, upload the PDF response including the Essay, then submit. Share a copy via WhatsApp (+918384849799) or email (Wisdomroots@outlook.com).",
   "syllabus_note": "Wisrut's summary of the syllabus. The official UPSC notification is the final word.",
   "official_links": [
@@ -12,13 +12,13 @@
     }
   ],
   "papers": {
+    "ESSAY": "Essay",
     "GS1": "General Studies Paper I",
     "GS2": "General Studies Paper II",
     "GS3": "General Studies Paper III",
     "GS4": "General Studies Paper IV",
     "OPT1": "Optional Subject Paper I",
-    "OPT2": "Optional Subject Paper II",
-    "ESSAY": "Essay"
+    "OPT2": "Optional Subject Paper II"
   },
   "tests": []
 }
