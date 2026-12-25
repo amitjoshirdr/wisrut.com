@@ -496,12 +496,12 @@ def _json_in_script(obj):
 def _answer_upload_markup(e, topic, require_topic=False):
     required = ' data-topic-required="true"' if require_topic else ""
     marker = '<section class="answer-upload" data-topic="%s"%s>' % (e(topic), required)
-    marker += '<h2>Write on paper and send to the teacher</h2>'
+    marker += '<h2>Submit your handwritten answers</h2>'
     marker += '<ol class="answer-upload-steps">'
     marker += "<li>Write your answers by hand on paper.</li>"
     marker += "<li>Scan them to a single PDF using a PDF scanner app.</li>"
-    marker += "<li>Upload the PDF here and share it on WhatsApp to +91 83848 49799 (Mr Amit Joshi).</li>"
-    marker += "<li>The reviewer replies on WhatsApp. Quote your reference code.</li>"
+    marker += "<li>Upload the PDF here.</li>"
+    marker += "<li>Share the PDF on WhatsApp to +91 83848 49799 or email it to wisdomroots@outlook.com.</li>"
     marker += "</ol>"
     marker += ('<p class="notice">Your PDF stays on your device until you share it. Wisrut does not '
                'receive or store it. Reply time is not guaranteed. This is free practice feedback, '
