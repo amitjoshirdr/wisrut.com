@@ -503,23 +503,24 @@ def _answer_upload_markup(e, topic, require_topic=False):
     marker += "<li>Upload the PDF here and share it on WhatsApp to +91 83848 49799 (Mr Amit Joshi).</li>"
     marker += "<li>The reviewer replies on WhatsApp. Quote your reference code.</li>"
     marker += "</ol>"
-    marker += ('<p class="notice">Your photos stay on your phone until you share them. Wisrut does not '
-               'receive or store them. Reply time is not guaranteed. This is free practice feedback, '
+    marker += ('<p class="notice">Your PDF stays on your device until you share it. Wisrut does not '
+               'receive or store it. Reply time is not guaranteed. This is free practice feedback, '
                'not an official evaluation.</p>')
     marker += '<p class="answer-upload-topic">Selected topic: %s</p>' % e(topic or "None")
     marker += '<div class="answer-upload-controls">'
     marker += '<input class="answer-upload-input" id="answer-upload-files" type="file" accept="application/pdf" multiple>'
     marker += '<label class="btn answer-upload-add" for="answer-upload-files">Add PDF</label>'
-    marker += '<ol class="answer-upload-pages" aria-label="Added essay pages"></ol>'
-    marker += '<button class="btn answer-upload-make" type="button" disabled>Make PDF</button>'
+    marker += '<ol class="answer-upload-pages" aria-label="Added PDF"></ol>'
+    marker += '<button class="btn answer-upload-make" type="button" disabled>Submit</button>'
     marker += '<p class="answer-upload-limit" aria-live="polite"></p>'
     marker += '<div class="answer-upload-result" hidden>'
     marker += '<p class="answer-upload-summary"></p>'
     marker += '<p class="answer-upload-large notice warn" hidden></p>'
     marker += '<button class="btn answer-upload-share" type="button">Share on WhatsApp</button>'
+    marker += '<button class="btn answer-upload-email" type="button">Share through Email</button>'
     marker += '<button class="btn ghost answer-upload-download" type="button">Download PDF</button>'
     marker += '<div class="answer-upload-fallback" hidden>'
-    marker += '<p>Download the PDF, then attach it in WhatsApp using the paperclip icon.</p>'
+    marker += '<p>Download the PDF, then attach it in WhatsApp to +91 83848 49799 or email it to wisdomroots@outlook.com.</p>'
     marker += '<a class="answer-upload-chat" target="_blank" rel="noopener">Open WhatsApp chat</a>'
     marker += "</div></div></div>"
     marker += '<p class="answer-upload-status" role="status" aria-live="polite"></p></section>'
@@ -792,7 +793,7 @@ def build(h, drafts):
         tb += '<div class="test-category-content">'
         for ex in upsc_exams:
             tb += test_exam_section(ex, "h3")
-        tb += "<h3>Written practice</h3>"
+        tb += "<h3>UPSC Civil Services Mains (Hand written)</h3>"
         tb += '<div class="test-grid"><article class="test-tile">'
         tb += "<h4>UPSC Main Exam</h4>"
         tb += "<p class=\"test-meta\">Write by hand, send your answer for review</p>"
