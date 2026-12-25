@@ -122,7 +122,7 @@ Everything lives in `content/exams/<exam-id>/` and is built by `build_exams.py` 
 | --- | --- |
 | `exam.json` | Exam name, papers, official links, and the tests: minutes, negative marking (`"0"`, `"1/3"`), `qualifying` percent, and sections (paper, question target, marks per question). Optional `reference_questions` and `reference_marks` preserve the base exam pattern when a practice test has a different question target. `official: false` marks a test that is not in the real exam format. |
 | `syllabus.csv` | `paper, unit_code, unit, topic, note, note_status`. A topic with a `note` file gets a page; `note_status` is `draft` or `reviewed`. |
-| `questions.csv` | The question bank: `id, paper, unit_code, topic, question, a, b, c, d, answer, explanation, difficulty, status`. |
+| `questions.csv` | The question bank: `id, paper, unit_code, topic, question, a, b, c, d, answer, explanation, difficulty, status` plus the tracking columns below. |
 | `notes/*.html` | One short note per topic, named in `syllabus.csv`. Plain HTML (h2, p, ul, table). |
 
 `content/exams/upsc-mains/` holds the UPSC Civil Services Mains Essay paper notes. AI-generated mock topics are disabled; the Essay page shows only the syllabus, notes and handwritten answer upload tool. In a note fragment, the exact marker `<!--answer-upload-->` adds the handwritten answer tool. It makes a PDF in the browser with a reference code in the form `ESS-YYMMDD-XXXX`; the student shares it with the teacher on WhatsApp. Photos and PDFs are not sent to or stored by Wisrut. Keep new exam notes marked `draft` until their content has been checked.
@@ -135,6 +135,26 @@ Use the category `UPSC Civil Services` for every exam related to the UPSC Civil 
 * Tests draw questions at random from the available question bank only. No AI variations, current-affairs questions or paraphrases are requested; answers and results stay in this browser and are never sent to Wisrut.
 * Test clock: scales with the question count relative to its reference pattern, counts only while the test runs, and stops on pause. The overall limit is 1.67 times the test-clock duration, rounded to the nearest half hour and kept longer than the test clock; it runs continuously from the start. Progress and results for an in-progress attempt are kept only in the student's browser (`localStorage`); answers and results are not sent to Wisrut.
 * Live AI question generation is disabled on 25 December 2026 by the owner (`LIVE_AI_QUESTIONS = false` in `assets/test.js` and `build_exams.py`). It can be re-enabled by setting both constants to `true`; no other code change is needed.
+
+## Question tracking columns and difficulty scale
+
+Every `questions.csv` and `questions-extra-*.csv` ends with seven tracking columns, in this order, after the existing columns:
+
+| Column | Meaning |
+| --- | --- |
+| `subject` | The subject for the exam (for example "Management" for UGC NET Management, the paper name for UPSC GS, the subject name for CBSE). |
+| `date_added` | The date the file was first added, in `YYYY-MM-DD` (from git; empty if history is unavailable). |
+| `added_by` | Who added it: `Human`, `AI` or `unknown` (existing rows are `unknown`). |
+| `model` | The AI model used, when `added_by` is `AI`; empty otherwise. |
+| `reviewed_by` | Who reviewed it; empty until reviewed. |
+| `reviewed_on` | The review date in `YYYY-MM-DD`; empty until reviewed. |
+| `source` | Where the question came from; empty unless needed. |
+
+The build reads `difficulty` and accepts exactly these six values case-insensitively, storing them in this casing: Too easy (almost every prepared student gets it right), Easy (most prepared students get it right), Medium (about half get it right), Hard (a few prepared students get it right), Very hard (only strong candidates get it right), Exceptional (only the very best candidates get it right). Any other value is kept as written and the build prints a WARNING naming the file and question id. The build shows the stored difficulty in the test review screen.
+
+The seven tracking columns never reach students: the build ignores them when it writes `/tests/data/*.json`, pages and the sitemap. The only difference in the test data is the difficulty value capitalised. Rows marked `reviewed` need both `reviewed_by` and `reviewed_on`; a reviewed row with either empty, or any row with an empty `date_added`, prints a WARNING but does not fail the build. The columns stay UTF-8 with BOM where Excel needs it, and CRLF line endings where the file has them.
+
+The same extra fields are not added to `questions-typed*.json` yet; that will happen in a later step, so do not add them there by hand.
 
 ## Automatic checks
 

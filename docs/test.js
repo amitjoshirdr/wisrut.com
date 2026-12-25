@@ -1408,7 +1408,8 @@
         shown++;
         var item = el("div", "t-rev " + state);
         item.appendChild(el("p", "meta", "Question " + (idx + 1) + " \u00b7 " + (multi ? q.pn + " \u00b7 " : "") +
-          q.u + " \u00b7 " + q.i + (q.v ? " \u00b7 " + q.v : "") + " \u00b7 " + typeLabel(q)));
+          q.u + " \u00b7 " + q.i + (q.v ? " \u00b7 " + q.v : "") + " \u00b7 " + typeLabel(q) +
+          (q.d ? " \u00b7 Difficulty: " + q.d : "")));
         item.appendChild(el("p", "small", "Marks: " + num(mRes.score) + " of " + num(mRes.max)));
         item.appendChild(el("p", "t-text", q.q));
         item.appendChild(el("p", "small", "Your answer: " + readableAnswer(q, a)));

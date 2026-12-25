@@ -26,9 +26,29 @@ TYPED_TYPES = ("mcq_multi", "true_false", "assertion_reason", "fill_blank",
                "numerical", "match", "ordering")
 SINGLE_PICK_TYPES = ("mcq", "true_false", "assertion_reason")
 
+# Six-level difficulty scale. The build accepts these values case-insensitively
+# and stores them in this exact casing; any other value is kept as written and
+# printed as a WARNING (never an error) so no question is lost.
+DIFFICULTY_LEVELS = ("Too easy", "Easy", "Medium", "Hard", "Very hard", "Exceptional")
+
 # Live AI question generation disabled on 25 December 2026 by the owner.
 # When false, no exam page renders a Worker-powered AI section (mock essay topics, etc.).
 LIVE_AI_QUESTIONS = False
+
+
+def _difficulty(text, where, qid):
+    """Normalise a difficulty value to the six-level scale.
+
+    Returns the value to store. A value matching one of DIFFICULTY_LEVELS
+    case-insensitively is stored in the canonical casing; any other value is
+    printed as a WARNING and kept unchanged so the question is never lost."""
+    t = str(text or "").strip()
+    for level in DIFFICULTY_LEVELS:
+        if t.lower() == level.lower():
+            return level
+    print("WARNING: %s question %s has difficulty %r (not one of %s); kept as written"
+          % (where, qid, t, " / ".join(DIFFICULTY_LEVELS)))
+    return t
 
 
 def _read_csv(path):
@@ -204,13 +224,14 @@ def _is_finite(value):
         return False
 
 
-def _typed_to_bank(q, ex, units, status):
+def _typed_to_bank(q, ex, units, status, where):
     """Convert a validated typed question into the internal bank dict."""
     qtype = q["type"]
     bank_item = {
         "i": q["id"], "p": q["paper"], "u": units[(q["paper"], q["unit_code"])],
         "t": q.get("topic", ""), "q": q.get("question", ""),
         "type": qtype, "e": q.get("explanation", ""), "s": status,
+        "d": _difficulty(q.get("difficulty", ""), where, q["id"]),
     }
     if q.get("marks") is not None:
         bank_item["m"] = float(q["marks"])
@@ -322,6 +343,13 @@ def load_exams(root, drafts=False):
                 if status not in STATUS_OK:
                     print("WARNING: %s has status %r (use draft or reviewed); treated as draft" % (tag, r.get("status", "")))
                     status = "draft"
+                difficulty = _difficulty(r.get("difficulty", ""), where, qid)
+                if status == "reviewed" and (not r.get("reviewed_by", "") or not r.get("reviewed_on", "")):
+                    print("WARNING: %s is reviewed but reviewed_by or reviewed_on is empty"
+                          " (reviewed_by=%r, reviewed_on=%r)"
+                          % (tag, r.get("reviewed_by", ""), r.get("reviewed_on", "")))
+                if not r.get("date_added", ""):
+                    print("WARNING: %s has an empty date_added" % tag)
                 opts = [r.get(k, "") for k in ("a", "b", "c", "d")]
                 ans = r.get("answer", "").upper()
                 problem = None
@@ -345,7 +373,7 @@ def load_exams(root, drafts=False):
                     "t": r.get("topic", ""), "q": r["question"],
                     "o": [o for o in opts if o],
                     "a": ANSWER_LETTERS.index(ans), "e": r.get("explanation", ""),
-                    "s": status,
+                    "s": status, "d": difficulty,
                 })
 
         # Typed questions from JSON files (questions-typed.json / questions-typed-*.json)
@@ -381,7 +409,7 @@ def load_exams(root, drafts=False):
                     status = "draft"
                 counts[status] += 1
                 type_counts[q["type"]] = type_counts.get(q["type"], 0) + 1
-                bank.append(_typed_to_bank(q, ex, units, status))
+                bank.append(_typed_to_bank(q, ex, units, status, "%s/%s" % (where, fname)))
         ex["bank"] = bank
         ex["_counts"] = counts
         ex["_type_counts"] = type_counts
