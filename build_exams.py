@@ -29,7 +29,7 @@ SINGLE_PICK_TYPES = ("mcq", "true_false", "assertion_reason")
 # Six-level difficulty scale. The build accepts these values case-insensitively
 # and stores them in this exact casing; any other value is kept as written and
 # printed as a WARNING (never an error) so no question is lost.
-DIFFICULTY_LEVELS = ("Too easy", "Easy", "Medium", "Hard", "Very hard", "Exceptional")
+DIFFICULTY_LEVELS = ("Too easy", "Easy", "Medium", "Hard", "Very hard", "Exceptional", "Legendary")
 
 # Live AI question generation disabled on 25 December 2026 by the owner.
 # When false, no exam page renders a Worker-powered AI section (mock essay topics, etc.).
