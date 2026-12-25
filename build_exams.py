@@ -577,7 +577,7 @@ def build(h, drafts):
     urls.append("/exam-notes/")
 
     for ex in exams:
-        if not ex.get("show_exam_notes", True) or ex["id"] == "upsc-mains":
+        if not ex.get("show_exam_notes", True):
             continue
         base = "/exam-notes/%s/" % ex["id"]
         note_rows = [r for r in ex["syllabus"] if r.get("note")]
@@ -808,7 +808,7 @@ def build(h, drafts):
         tb += '<div class="test-grid"><article class="test-tile">'
         tb += "<h4>UPSC Main Exam</h4>"
         tb += "<p class=\"test-meta\">Write by hand, send your answer for review</p>"
-        tb += "<span class=\"test-start\" style=\"opacity:0.6\">Start Mains</span>"
+        tb += '<a class="btn test-start" href="/exam-notes/upsc-mains/">Start Mains</a>'
         tb += "</article></div>"
         tb += _answer_upload_markup(e, "", require_topic=True)
         tb += "</div></details>"
