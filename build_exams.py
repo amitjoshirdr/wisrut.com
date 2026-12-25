@@ -414,6 +414,46 @@ def load_exams(root, drafts=False):
         ex["_counts"] = counts
         ex["_type_counts"] = type_counts
 
+        # Subjective (written) questions from subjective-questions.csv
+        subj_bank, subj_seen = [], set()
+        subj_path = os.path.join(fdir, "subjective-questions.csv")
+        if os.path.isfile(subj_path):
+            for r in _read_csv(subj_path):
+                qid = r.get("id", "")
+                tag = "%s subjective question %s" % (where, qid or "(no id)")
+                if not qid:
+                    print("WARNING: %s: a row has no id and was skipped" % where)
+                    continue
+                if qid in subj_seen:
+                    print("WARNING: %s is listed twice; the second one was skipped" % tag)
+                    continue
+                subj_seen.add(qid)
+                status = r.get("status", "").lower()
+                if status not in STATUS_OK:
+                    print("WARNING: %s has status %r (use draft or reviewed); treated as draft" % (tag, r.get("status", "")))
+                    status = "draft"
+                difficulty = _difficulty(r.get("difficulty", ""), where, qid)
+                if not r.get("date_added", ""):
+                    print("WARNING: %s has an empty date_added" % tag)
+                problem = None
+                if r.get("paper") not in ex["papers"]:
+                    problem = "paper %r is not in exam.json" % r.get("paper")
+                elif (r.get("paper"), r.get("unit_code")) not in units:
+                    problem = "unit_code %r is not in syllabus.csv for that paper" % r.get("unit_code")
+                elif not r.get("question"):
+                    problem = "the question text is empty"
+                elif not r.get("marks"):
+                    problem = "marks are required"
+                if problem:
+                    print("WARNING: %s was skipped: %s" % (tag, problem))
+                    continue
+                subj_bank.append({
+                    "i": qid, "p": r["paper"], "u": units[(r["paper"], r["unit_code"])],
+                    "t": r.get("topic", ""), "q": r["question"],
+                    "m": r.get("marks", ""), "s": status, "d": difficulty,
+                })
+        ex["subjective_bank"] = subj_bank
+
         # Tests
         tests, used = [], set()
         for t in ex["tests"]:
@@ -617,6 +657,20 @@ def build(h, drafts):
         if open_ul:
             b += "</ul>"
 
+        # Subjective questions section
+        if ex["subjective_bank"]:
+            b += "<h2>Written Practice Questions</h2>"
+            b += '<p class="small">These are subjective (descriptive) questions. Write your answers by hand on paper, scan them to PDF, and upload using the answer upload tool below.</p>'
+            cur_paper = None
+            for r in ex["subjective_bank"]:
+                if r["p"] != cur_paper:
+                    cur_paper = r["p"]
+                    b += "<h3>%s</h3>" % e(ex["papers"].get(r["p"], r["p"]))
+                tag = ' <span class="tag">Draft</span>' if r["s"] != "reviewed" else ""
+                b += ('<p><strong>%s</strong> (%s marks, %s)%s<br>%s</p>' %
+                      (e(r["t"]), e(r["m"]), e(r["d"]), tag, e(r["q"])))
+            b += _answer_upload_markup(e, "", require_topic=True)
+
         if ex["official_links"]:
             b += "<h2>Official sources</h2><ul>"
             for L in ex["official_links"]:
@@ -628,7 +682,7 @@ def build(h, drafts):
               'The official wording and any change in pattern are on the official site.</p>')
         b += '<p><a href="%s">Report a problem with this page</a></p>' % e(h.mailto("Report: " + ex["name"]))
         page_scripts = ""
-        if ex["id"] == "upsc-mains":
+        if ex["id"] == "upsc-mains" or ex["subjective_bank"]:
             asset_path = os.path.join(h.ROOT, "assets", "answer-upload.js")
             with open(asset_path, "rb") as f:
                 asset = f.read()
