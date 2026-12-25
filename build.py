@@ -292,6 +292,10 @@ def convert_policy(name, title, desc, path, extra="", date=None):
         sys.exit("ERROR: no <div class=\"page\"> found in legacy/%s" % name)
     inner = m.group(1)
 
+    # Live AI question generation disabled on 25 December 2026 by the owner.
+    # Remove the practice-test AI variations paragraph from the Privacy page.
+    inner = re.sub(r"<li>\s*<strong>Practice test AI variations</strong>.*?</li>\s*", "", inner, flags=re.S | re.I)
+
     mail = '<a href="mailto:%s">%s</a>' % (CONTACT, CONTACT)
     inner, n_mail = re.subn(r"\[your.email@example\.com\]", lambda mm: mail, inner)
     inner, n_date = re.subn(r"Last updated:[^<]*",

@@ -53,6 +53,10 @@
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
   var LETTERS = "ABCD";
 
+  // Live AI question generation disabled on 25 December 2026 by the owner.
+  // When false, no test page requests the Worker; tests draw only from the bank.
+  var LIVE_AI_QUESTIONS = false;
+
   // ---------------------------------------------------------------- marking
   function isFiniteNum(x) { return typeof x === "number" && isFinite(x); }
   function round2(x) { return Math.round(x * 100) / 100; }
@@ -525,6 +529,7 @@
   }
 
   function addVariations(qs) {
+    if (!LIVE_AI_QUESTIONS) return Promise.resolve(qs);
     var slots = variationPlan(qs);
     var currentCount = slots.current.length;
     var paraphraseQs = slots.paraphrase.map(function (idx) { return qs[idx]; });
@@ -1338,7 +1343,7 @@
     clear(app);
     var multi = cfg.sections.length > 1;
     app.appendChild(el("h2", null, "Your result"));
-    if (!st.aiVariationApplied) {
+    if (LIVE_AI_QUESTIONS && !st.aiVariationApplied) {
       app.appendChild(el("p", "notice warn", "AI variation was unavailable for this attempt; the test used questions from the published bank."));
     }
     var why = { time: "Your test clock ran out, so the test was submitted with your saved answers.",

@@ -26,6 +26,10 @@ TYPED_TYPES = ("mcq_multi", "true_false", "assertion_reason", "fill_blank",
                "numerical", "match", "ordering")
 SINGLE_PICK_TYPES = ("mcq", "true_false", "assertion_reason")
 
+# Live AI question generation disabled on 25 December 2026 by the owner.
+# When false, no exam page renders a Worker-powered AI section (mock essay topics, etc.).
+LIVE_AI_QUESTIONS = False
+
 
 def _read_csv(path):
     rows = []
@@ -543,7 +547,7 @@ def build(h, drafts):
                 b += '<p class="small">%s</p>' % e(ex["pattern_note"])
         if ex["tests"]:
             b += '<p><a class="btn" href="/tests/#%s">Take a practice test</a></p>' % e(ex["id"])
-        if ex["id"] == "upsc-mains":
+        if ex["id"] == "upsc-mains" and LIVE_AI_QUESTIONS:
             b += '<section class="essay-mock" data-essay-mock data-endpoint="%s">' % e(h.WORKER_URL.rstrip("/") + "/api/generate")
             b += "<h2>AI-generated mock essay topics</h2>"
             b += ('<p>Generate four mock topics for each essay section. These are not official UPSC questions. '
