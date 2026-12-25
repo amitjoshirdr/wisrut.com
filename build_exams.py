@@ -684,6 +684,7 @@ def build(h, drafts):
 
     # ------------------------------------------------------------------ Tests
     tb = "<h1>Test yourself</h1>"
+    page_scripts = ""
     tb += '<p class="lead">Practice tests for competitive exams, with a score, a unit-wise breakdown and answer explanations.</p>'
     tb += preview_note
     tb += '<div class="sum"><h2>How the tests work</h2><ul>'
@@ -742,7 +743,16 @@ def build(h, drafts):
         tb += "<h4>UPSC Mains: Essay</h4>"
         tb += "<p class=\"test-meta\">Write by hand, send your answer for review</p>"
         tb += '<a class="btn test-start" href="/exam-notes/upsc-mains/">Open essay practice</a>'
-        tb += "</article></div></div></details>"
+        tb += "</article></div>"
+        tb += _answer_upload_markup(e, "", require_topic=True)
+        tb += "</div></details>"
+        page_scripts = ""
+        asset_path = os.path.join(h.ROOT, "assets", "answer-upload.js")
+        with open(asset_path, "rb") as f:
+            asset = f.read()
+        version = hashlib.md5(asset).hexdigest()[:8]
+        write("/answer-upload.js", asset.decode("utf-8"))
+        page_scripts = '<script src="/answer-upload.js?v=%s" defer></script>' % version
 
     cbse_exams = [ex for ex in exams if ex["category"] in ("Class 11 Exams", "Class 12 Exams") and ex["tests"]]
     if cbse_exams:
@@ -763,7 +773,7 @@ def build(h, drafts):
            'target="_blank" rel="noopener">Send feedback on WhatsApp</a></p>')
     write("/tests/", shell_page("Test yourself %s Wisrut" % mid,
           "Free timed practice tests for UGC NET and UPSC with pause and resume, scores and explanations.",
-          tb + '<script src="/test.js?v=%s" defer></script>' % jsver, "/tests/", "/tests/"))
+           tb + '<script src="/test.js?v=%s" defer></script>' % jsver + page_scripts, "/tests/", "/tests/"))
     urls.append("/tests/")
 
     for ex in exams:
