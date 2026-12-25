@@ -675,11 +675,14 @@ def build(h, drafts):
             cur_paper = None
             for r in ex["subjective_bank"]:
                 if r["p"] != cur_paper:
+                    if cur_paper is not None:
+                        b += "</div>"
                     cur_paper = r["p"]
-                    b += "<h3>%s</h3>" % e(ex["papers"].get(r["p"], r["p"]))
-                tag = ' <span class="tag">Draft</span>' if r["s"] != "reviewed" else ""
-                b += ('<p><strong>%s</strong> (%s marks, %s)%s<br>%s</p>' %
-                      (e(r["t"]), e(r["m"]), e(r["d"]), tag, e(r["q"])))
+                    b += '<h3 class="wp-paper">%s</h3><div class="wp-group">' % e(ex["papers"].get(r["p"], r["p"]))
+                b += ('<p class="wp-question"><strong>%s</strong> <span class="wp-marks">(%s marks)</span><br>%s</p>' %
+                      (e(r["t"]), e(r["m"]), e(r["q"])))
+            if cur_paper is not None:
+                b += "</div>"
             b += _answer_upload_markup(e, "", require_topic=True)
 
         if ex["official_links"]:

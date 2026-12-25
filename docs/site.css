@@ -422,6 +422,10 @@ input:focus-visible, textarea:focus-visible {
 .notice.warn { border-left-color: #b45309; background: #fff7ed; }
 .notice p { margin: 0 0 0.5rem; }
 .tag { display: inline-block; padding: 0 0.4rem; margin-left: 0.3rem; font-size: 0.75rem; border: 1px solid #b45309; border-radius: 4px; color: #92400e; background: #fff7ed; vertical-align: middle; }
+.wp-paper { font-size: 1.35rem; margin: 1.5rem 0 0.6rem; color: #1d4ed8; }
+.wp-group { margin: 0 0 1.25rem; }
+.wp-question { margin: 0 0 1rem; line-height: 1.5; }
+.wp-marks { color: #6b7280; font-weight: normal; font-size: 0.95rem; }
 .test-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin: 0.75rem 0 1.5rem; }
 .test-tile { min-width: 0; min-height: 9rem; padding: 1rem; border: 1px solid var(--line); border-radius: 8px; background: #ffffff; overflow-wrap: anywhere; }
 .test-tile h3, .test-tile h4, .test-tile h5 { margin: 0 0 0.4rem; color: var(--ink); font-size: 1rem; }
