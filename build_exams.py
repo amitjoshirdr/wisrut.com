@@ -715,11 +715,20 @@ def build(h, drafts):
         section += "</div>"
         return section
 
-    grouped_categories = ("UPSC Civil Services", "Class 11 Exams", "Class 12 Exams")
+    grouped_categories = ("UPSC Civil Services", "Class 11 Exams", "Class 12 Exams", "Competitive exams")
     for ex in exams:
         if not ex["tests"] or ex["category"] in grouped_categories:
             continue
         tb += test_exam_section(ex, "h2")
+
+    net_exams = [ex for ex in exams if ex["category"] == "Competitive exams" and ex["tests"]]
+    if net_exams:
+        tb += '<details class="test-category">'
+        tb += '<summary><h2>UGC NET Management</h2><span>Paper 1 and Paper 2 practice tests</span></summary>'
+        tb += '<div class="test-category-content">'
+        for ex in net_exams:
+            tb += test_exam_section(ex, "h3")
+        tb += "</div></details>"
 
     upsc_exams = [ex for ex in exams if ex["category"] == "UPSC Civil Services" and ex["tests"]]
     if upsc_exams:
