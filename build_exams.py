@@ -638,7 +638,6 @@ def build(h, drafts):
             b += '<button class="btn answer-upload-set-mobile" type="button">Save mobile number</button>'
             b += '<p class="mobile-status" role="status" aria-live="polite"></p>'
             b += '</div>'
-            b += _answer_upload_markup(e, "", require_topic=True, mobile="", subject="")
 
         b += "<h2>Syllabus</h2>"
         if ex.get("syllabus_note"):
@@ -683,7 +682,6 @@ def build(h, drafts):
                       (e(r["t"]), e(r["m"]), e(r["q"])))
             if cur_paper is not None:
                 b += "</div>"
-            b += _answer_upload_markup(e, "", require_topic=True)
 
         if ex["official_links"]:
             b += "<h2>Official sources</h2><ul>"
@@ -723,7 +721,7 @@ def build(h, drafts):
             nb += '<p class="meta">%s %s %s</p>' % (e(ex["papers"].get(r["paper"], r["paper"])), mid, e(unit_name))
             if r.get("note_status", "").lower() != "reviewed":
                 nb += '<p class="notice"><strong>Draft.</strong> This note has not been checked yet. Compare it with the official syllabus and your textbook.</p>'
-            has_upload = "<!--answer-upload-->" in inner
+            has_upload = ("<!--answer-upload-->" in inner and ex["id"] != "upsc-mains")
             if has_upload:
                 inner = inner.replace("<!--answer-upload-->",
                                       _answer_upload_markup(e, r["topic"]), 1)
