@@ -509,7 +509,7 @@ marker += "<li>The reviewer replies on WhatsApp. Quote your reference code.</li>
     marker += '<p class="answer-upload-topic">Selected topic: %s</p>' % e(topic or "None")
     marker += '<div class="answer-upload-controls">'
     marker += '<input class="answer-upload-input" id="answer-upload-files" type="file" accept="application/pdf" multiple>'
-    marker += '<label class="btn answer-upload-add" for="answer-upload-files">Add page photos</label>'
+    marker += '<label class="btn answer-upload-add" for="answer-upload-files">Add PDF</label>'
     marker += '<ol class="answer-upload-pages" aria-label="Added essay pages"></ol>'
     marker += '<button class="btn answer-upload-make" type="button" disabled>Make PDF</button>'
     marker += '<p class="answer-upload-limit" aria-live="polite"></p>'
