@@ -452,7 +452,7 @@ def load_exams(root, drafts=False):
                     "t": r.get("topic", ""), "q": r["question"],
                     "m": r.get("marks", ""), "s": status, "d": difficulty,
                 })
-        ex["subjective_bank"] = subj_bank
+        ex["subjective_bank"] = sorted(subj_bank, key=lambda r: r["p"])
 
         # Tests
         tests, used = [], set()
