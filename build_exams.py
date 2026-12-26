@@ -680,13 +680,15 @@ def build(h, drafts):
             cur_paper = None
             open_details = False
             qnum = 0
+            paper_marks = {"ESSAY":250,"GS1":250,"GS2":250,"GS3":250,"GS4":250,"PAPERA":300,"PAPERB":300,"HINLIT1":250,"HINLIT2":250,"PSIR1":250,"PSIR2":250,"PUBAD1":250,"PUBAD2":250,"ECON1":250,"ECON2":250,"SOC1":250,"SOC2":250,"OPT1":250,"OPT2":250}
             for r in ex["subjective_bank"]:
                 if r["p"] != cur_paper:
                     if cur_paper is not None:
                         b += "</div></details>"
                     cur_paper = r["p"]
                     qnum = 0
-                    b += '<details class="paper-card"><summary>%s</summary><div class="wp-group">' % e(ex["papers"].get(r["p"], r["p"]))
+                    b += '<details class="paper-card"><summary><span class="paper-name">%s</span><span class="paper-marks">%s Marks%s</span></summary><div class="wp-group">' % (
+                        e(ex["papers"].get(r["p"], r["p"])), paper_marks.get(r["p"],250), " (Qualifying)" if r["p"] in ("PAPERA","PAPERB") else "")
                     open_details = True
                 qnum += 1
                 b += ('<p class="wp-question"><span class="wp-num">Q%d.</span> <strong>%s</strong> <span class="wp-marks">(%s marks)</span><br>%s</p>' %
