@@ -644,13 +644,17 @@ def build(h, drafts):
             b += '<p class="small">%s</p>' % e(ex["syllabus_note"])
         cur_paper = cur_unit = None
         open_ul = False
+        open_details = False
         for r in ex["syllabus"]:
             if r["paper"] != cur_paper:
                 if open_ul:
                     b += "</ul>"
                     open_ul = False
+                if open_details:
+                    b += "</details>"
                 cur_paper, cur_unit = r["paper"], None
-                b += "<h3>%s</h3>" % e(ex["papers"].get(r["paper"], r["paper"]))
+                b += '<details class="paper-card"><summary>%s</summary>' % e(ex["papers"].get(r["paper"], r["paper"]))
+                open_details = True
             if r["unit_code"] != cur_unit:
                 if open_ul:
                     b += "</ul>"
@@ -666,22 +670,26 @@ def build(h, drafts):
                 b += "<li>%s</li>" % e(r["topic"])
         if open_ul:
             b += "</ul>"
+        if open_details:
+            b += "</details>"
 
         # Subjective questions section
         if ex["subjective_bank"]:
             b += "<h2>Written Practice Questions</h2>"
             b += '<p class="small">These are subjective (descriptive) questions. Write your answers by hand on paper, scan them to PDF, and upload using the answer upload tool below.</p>'
             cur_paper = None
+            open_details = False
             for r in ex["subjective_bank"]:
                 if r["p"] != cur_paper:
                     if cur_paper is not None:
-                        b += "</div>"
+                        b += "</div></details>"
                     cur_paper = r["p"]
-                    b += '<h3 class="wp-paper">%s</h3><div class="wp-group">' % e(ex["papers"].get(r["p"], r["p"]))
+                    b += '<details class="paper-card"><summary>%s</summary><div class="wp-group">' % e(ex["papers"].get(r["p"], r["p"]))
+                    open_details = True
                 b += ('<p class="wp-question"><strong>%s</strong> <span class="wp-marks">(%s marks)</span><br>%s</p>' %
                       (e(r["t"]), e(r["m"]), e(r["q"])))
             if cur_paper is not None:
-                b += "</div>"
+                b += "</div></details>"
 
         if ex["official_links"]:
             b += "<h2>Official sources</h2><ul>"
