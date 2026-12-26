@@ -286,6 +286,7 @@ input:focus-visible, textarea:focus-visible {
 .body details.paper-card[open] > * { padding: 0 1rem 1rem 1rem; }
 .body details.paper-card h4 { margin: 0.9rem 0 0.4rem 0; font-size: 0.95rem; color: var(--soft); }
 .body details.paper-card ul.topics { margin: 0; padding-left: 1.1rem; }
+.body .wp-num { font-weight: 700; color: var(--accent); margin-right: 0.3rem; }
 
 /* Developers page (private tools) */
 .dev input[type="text"], .dev input[type="password"], .dev textarea {

@@ -679,15 +679,18 @@ def build(h, drafts):
             b += '<p class="small">These are subjective (descriptive) questions. Write your answers by hand on paper, scan them to PDF, and upload using the answer upload tool below.</p>'
             cur_paper = None
             open_details = False
+            qnum = 0
             for r in ex["subjective_bank"]:
                 if r["p"] != cur_paper:
                     if cur_paper is not None:
                         b += "</div></details>"
                     cur_paper = r["p"]
+                    qnum = 0
                     b += '<details class="paper-card"><summary>%s</summary><div class="wp-group">' % e(ex["papers"].get(r["p"], r["p"]))
                     open_details = True
-                b += ('<p class="wp-question"><strong>%s</strong> <span class="wp-marks">(%s marks)</span><br>%s</p>' %
-                      (e(r["t"]), e(r["m"]), e(r["q"])))
+                qnum += 1
+                b += ('<p class="wp-question"><span class="wp-num">Q%d.</span> <strong>%s</strong> <span class="wp-marks">(%s marks)</span><br>%s</p>' %
+                      (qnum, e(r["t"]), e(r["m"]), e(r["q"])))
             if cur_paper is not None:
                 b += "</div></details>"
 
