@@ -17,6 +17,10 @@
     "GS2": "General Studies Paper II",
     "GS3": "General Studies Paper III",
     "GS4": "General Studies Paper IV",
+    "PAPERA": "Paper A – Indian Language (Hindi)",
+    "PAPERB": "Paper B – English",
+    "HINLIT1": "Hindi Literature Paper I",
+    "HINLIT2": "Hindi Literature Paper II",
     "OPT1": "Optional Subject Paper I",
     "OPT2": "Optional Subject Paper II"
   },
