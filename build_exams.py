@@ -707,6 +707,8 @@ def build(h, drafts):
               'The official wording and any change in pattern are on the official site.</p>')
         b += '<p><a href="%s">Report a problem with this page</a></p>' % e(h.mailto("Report: " + ex["name"]))
         page_scripts = ""
+        if ex["subjective_bank"]:
+            page_scripts += '<script>(function(){function fisherYates(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".paper-card").forEach(function(card,idx){var group=card.querySelector(".wp-group");if(!group)return;var qs=Array.prototype.slice.call(group.querySelectorAll(".wp-question"));if(!qs.length)return;var key="wp-shuffle-"+idx;var order;try{order=JSON.parse(sessionStorage.getItem(key));}catch(e){order=null;}if(!Array.isArray(order)||order.length!==qs.length){order=qs.map(function(_,i){return i;});fisherYates(order);try{sessionStorage.setItem(key,JSON.stringify(order));}catch(e){}}order.forEach(function(i){group.appendChild(qs[i]);});});});})();</script>'
         if ex["id"] == "upsc-mains" or ex["subjective_bank"]:
             asset_path = os.path.join(h.ROOT, "assets", "answer-upload.js")
             with open(asset_path, "rb") as f:

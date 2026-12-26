@@ -280,7 +280,8 @@ input:focus-visible, textarea:focus-visible {
 
 /* UPSC Mains paper cards (collapsible tiles) */
 .body details.paper-card { background: #ffffff; border: 1px solid var(--line); border-radius: 8px; padding: 0; margin: 0.9rem 0; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
-.body details.paper-card summary { font-size: 1rem; font-weight: 700; padding: 0.85rem 1rem; color: var(--ink); border-radius: 8px 8px 0 0; border-bottom: 1px solid var(--line); background: #f4f6f8; cursor: pointer; list-style: none; }
+.body details.paper-card summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.body details.paper-card .paper-marks { font-size: 0.85rem; font-weight: 600; color: var(--soft); background: #eef1f5; padding: 0.2rem 0.6rem; border-radius: 999px; white-space: nowrap; }
 .body details.paper-card summary:hover { background: #e9edf1; }
 .body details.paper-card[open] summary { border-bottom: 1px dashed var(--line); padding-bottom: 0.85rem; margin-bottom: 0; border-radius: 8px 8px 0 0; }
 .body details.paper-card[open] > * { padding: 0 1rem 1rem 1rem; }
