@@ -783,8 +783,8 @@ def build(h, drafts):
             section += "<%s>%s</%s>" % (test_heading, e(t["name"]), test_heading)
             if t["available"] > 0:
                 minutes = max(1, -(-int(t["minutes"]) * t["available"] // t["official_questions"]))
-                section += '<p class="test-meta">%d questions %s %s</p>' % (
-                    t["available"], mid, e(_minutes_text(minutes)))
+                section += '<p class="test-meta">%d questions %s %s marks %s %s</p>' % (
+                    t["available"], mid, _num(t["official_marks"]), mid, e(_minutes_text(minutes)))
                 section += '<a class="btn test-start" href="%s">Start</a>' % e(tpath)
             else:
                 section += '<p class="test-meta">Questions are being reviewed</p>'
