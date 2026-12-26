@@ -806,7 +806,7 @@ def build(h, drafts):
             tb += test_exam_section(ex, "h3")
         tb += "<h3>UPSC Civil Services Mains (Hand written)</h3>"
         tb += '<div class="test-grid"><article class="test-tile">'
-        tb += "<h4>UPSC Main Exam</h4>"
+        tb += "<h4>UPSC Mains Exam</h4>"
         tb += "<p class=\"test-meta\">Write by hand, send your answer for review</p>"
         tb += '<a class="btn test-start" href="/exam-notes/upsc-mains/">Start Mains</a>'
         tb += "</article></div>"
