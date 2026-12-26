@@ -15,36 +15,5 @@
     "P1": "Paper I",
     "P2": "Paper II"
   },
-  "tests": [
-    {
-      "id": "concepts-paper-1",
-      "name": "Concept check: Paper I",
-      "official": false,
-      "minutes": 15,
-      "reference_questions": 15,
-      "negative": "0",
-      "sections": [
-        {
-          "paper": "P1",
-          "questions": 15,
-          "marks": 1
-        }
-      ]
-    },
-    {
-      "id": "concepts-paper-2",
-      "name": "Concept check: Paper II",
-      "official": false,
-      "minutes": 15,
-      "reference_questions": 15,
-      "negative": "0",
-      "sections": [
-        {
-          "paper": "P2",
-          "questions": 15,
-          "marks": 1
-        }
-      ]
-    }
-  ]
+  "tests": []
 }
