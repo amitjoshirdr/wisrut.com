@@ -825,7 +825,33 @@ details.paper-card .paper-marks--qualifying { background: #fdecea; color: #b0002
   .exam-paper-cards { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* Dedicated examination page */
+/* Optional subject cards on the UPSC Mains overview page */
+.optional-subjects { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin: 1rem 0; }
+.optional-subject-card {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+.optional-subject-name { margin-top: 0; font-size: 1.15rem; color: var(--accent); }
+.optional-papers-list { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
+.optional-paper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.optional-paper-row:last-child { border-bottom: none; }
+.optional-paper-name { font-weight: 600; min-width: 8rem; }
+.optional-paper-marks { color: var(--soft); font-size: 0.9rem; flex: 1; }
+.optional-paper-btn { min-height: 40px; padding: 0.5rem 0.75rem; font-size: 0.9rem; }
+@media (min-width: 700px) {
+  .optional-subjects { grid-template-columns: repeat(2, 1fr); }
+  .optional-paper-row { flex-wrap: nowrap; }
+}
 .exam-paper { min-width: 0; max-width: 62rem; margin: 0 auto; }
 .exam-paper-head {
   display: flex;

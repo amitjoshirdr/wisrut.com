@@ -1,4 +1,37 @@
 {
+  "ESSAY": {
+    "name": "Essay Paper",
+    "slug": "essay",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "essay",
+    "category": "core",
+    "subject": null,
+    "description": "Two essays, one from Section A and one from Section B. Each essay is worth 125 marks.",
+    "instructions": [
+      "Write two essays.",
+      "Choose one topic from SECTION A.",
+      "Choose one topic from SECTION B.",
+      "Each essay carries 125 marks. The two essays carry 250 marks in total.",
+      "The published topic selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {
+        "id": "A",
+        "title": "SECTION A",
+        "instruction": "Choose ONE topic from SECTION A.",
+        "questionCount": 5,
+        "marksPerQuestion": 125
+      },
+      {
+        "id": "B",
+        "title": "SECTION B",
+        "instruction": "Choose ONE topic from SECTION B.",
+        "questionCount": 5,
+        "marksPerQuestion": 125
+      }
+    ]
+  },
   "GS1": {
     "name": "General Studies Paper I",
     "slug": "gs-paper-i",
@@ -14,9 +47,23 @@
       "The published question selection is fixed and does not change between attempts."
     ],
     "sections": [
-      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
-      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
-    ]
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 10 questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 10 questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
+    ],
+    "category": "core",
+    "subject": null
   },
   "GS2": {
     "name": "General Studies Paper II",
@@ -33,9 +80,23 @@
       "The published question selection is fixed and does not change between attempts."
     ],
     "sections": [
-      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
-      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
-    ]
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 10 questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 10 questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
+    ],
+    "category": "core",
+    "subject": null
   },
   "GS3": {
     "name": "General Studies Paper III",
@@ -52,9 +113,23 @@
       "The published question selection is fixed and does not change between attempts."
     ],
     "sections": [
-      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
-      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
-    ]
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 10 questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 10 questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
+    ],
+    "category": "core",
+    "subject": null
   },
   "GS4": {
     "name": "General Studies Paper IV",
@@ -72,9 +147,23 @@
       "The published question selection is fixed and does not change between attempts."
     ],
     "sections": [
-      {"id": "A", "title": "Section A - Theory", "instruction": "Answer all theory questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
-      {"id": "B", "title": "Section B - Case Studies", "instruction": "Answer all case study questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
-    ]
+      {
+        "id": "A",
+        "title": "Section A - Theory",
+        "instruction": "Answer all theory questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B - Case Studies",
+        "instruction": "Answer all case study questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
+    ],
+    "category": "core",
+    "subject": null
   },
   "PAPERA": {
     "name": "Paper A - Indian Language (Hindi)",
@@ -91,12 +180,44 @@
       "प्रकाशित प्रश्न चयन स्थिर है और प्रयासों के बीच नहीं बदलता।"
     ],
     "sections": [
-      {"id": "A", "title": "खंड अ - निबंध", "instruction": "निबंध लिखें (100 अंक).", "questionCount": 1, "marksPerQuestion": 100},
-      {"id": "B", "title": "खंड ब - अपठित गद्यांश", "instruction": "अपठित गद्यांश के आधार पर उत्तर लिखें (60 अंक).", "questionCount": 1, "marksPerQuestion": 60},
-      {"id": "C", "title": "खंड स - संक्षेपण", "instruction": "संक्षेपण लिखें (60 अंक).", "questionCount": 1, "marksPerQuestion": 60},
-      {"id": "D", "title": "खंड ड - अनुवाद", "instruction": "अनुवाद करें (20 अंक).", "questionCount": 1, "marksPerQuestion": 20},
-      {"id": "E", "title": "खंड ई - व्याकरण", "instruction": "व्याकरण के प्रश्नों के उत्तर लिखें (60 अंक).", "questionCount": 1, "marksPerQuestion": 60}
-    ]
+      {
+        "id": "A",
+        "title": "खंड अ - निबंध",
+        "instruction": "निबंध लिखें (100 अंक).",
+        "questionCount": 1,
+        "marksPerQuestion": 100
+      },
+      {
+        "id": "B",
+        "title": "खंड ब - अपठित गद्यांश",
+        "instruction": "अपठित गद्यांश के आधार पर उत्तर लिखें (60 अंक).",
+        "questionCount": 1,
+        "marksPerQuestion": 60
+      },
+      {
+        "id": "C",
+        "title": "खंड स - संक्षेपण",
+        "instruction": "संक्षेपण लिखें (60 अंक).",
+        "questionCount": 1,
+        "marksPerQuestion": 60
+      },
+      {
+        "id": "D",
+        "title": "खंड ड - अनुवाद",
+        "instruction": "अनुवाद करें (20 अंक).",
+        "questionCount": 1,
+        "marksPerQuestion": 20
+      },
+      {
+        "id": "E",
+        "title": "खंड ई - व्याकरण",
+        "instruction": "व्याकरण के प्रश्नों के उत्तर लिखें (60 अंक).",
+        "questionCount": 1,
+        "marksPerQuestion": 60
+      }
+    ],
+    "category": "core",
+    "subject": null
   },
   "PAPERB": {
     "name": "Paper B - English",
@@ -113,12 +234,44 @@
       "The published question selection is fixed and does not change between attempts."
     ],
     "sections": [
-      {"id": "A", "title": "Section A - Essay", "instruction": "Write an essay (100 marks).", "questionCount": 1, "marksPerQuestion": 100},
-      {"id": "B", "title": "Section B - Comprehension", "instruction": "Answer comprehension questions (60 marks).", "questionCount": 1, "marksPerQuestion": 60},
-      {"id": "C", "title": "Section C - Grammar", "instruction": "Answer grammar questions (60 marks).", "questionCount": 1, "marksPerQuestion": 60},
-      {"id": "D", "title": "Section D - Usage", "instruction": "Answer usage questions (40 marks).", "questionCount": 1, "marksPerQuestion": 40},
-      {"id": "E", "title": "Section E - Precis", "instruction": "Write a precis (40 marks).", "questionCount": 1, "marksPerQuestion": 40}
-    ]
+      {
+        "id": "A",
+        "title": "Section A - Essay",
+        "instruction": "Write an essay (100 marks).",
+        "questionCount": 1,
+        "marksPerQuestion": 100
+      },
+      {
+        "id": "B",
+        "title": "Section B - Comprehension",
+        "instruction": "Answer comprehension questions (60 marks).",
+        "questionCount": 1,
+        "marksPerQuestion": 60
+      },
+      {
+        "id": "C",
+        "title": "Section C - Grammar",
+        "instruction": "Answer grammar questions (60 marks).",
+        "questionCount": 1,
+        "marksPerQuestion": 60
+      },
+      {
+        "id": "D",
+        "title": "Section D - Usage",
+        "instruction": "Answer usage questions (40 marks).",
+        "questionCount": 1,
+        "marksPerQuestion": 40
+      },
+      {
+        "id": "E",
+        "title": "Section E - Precis",
+        "instruction": "Write a precis (40 marks).",
+        "questionCount": 1,
+        "marksPerQuestion": 40
+      }
+    ],
+    "category": "core",
+    "subject": null
   },
   "HINLIT1": {
     "name": "Hindi Literature Paper I",
@@ -135,9 +288,23 @@
       "प्रकाशित प्रश्न चयन स्थिर है और प्रयासों के बीच नहीं बदलता।"
     ],
     "sections": [
-      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
-      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
-    ]
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 10 questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 10 questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
+    ],
+    "category": "optional",
+    "subject": "Hindi Literature"
   },
   "HINLIT2": {
     "name": "Hindi Literature Paper II",
@@ -154,9 +321,23 @@
       "प्रकाशित प्रश्न चयन स्थिर है और प्रयासों के बीच नहीं बदलता।"
     ],
     "sections": [
-      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
-      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
-    ]
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 10 questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 10 questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
+    ],
+    "category": "optional",
+    "subject": "Hindi Literature"
   },
   "PSIR1": {
     "name": "Political Science & International Relations Paper I",
@@ -173,9 +354,23 @@
       "The published question selection is fixed and does not change between attempts."
     ],
     "sections": [
-      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
-      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
-    ]
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 10 questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 10 questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
+    ],
+    "category": "optional",
+    "subject": "Political Science and International Relations"
   },
   "PSIR2": {
     "name": "Political Science & International Relations Paper II",
@@ -192,9 +387,23 @@
       "The published question selection is fixed and does not change between attempts."
     ],
     "sections": [
-      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
-      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
-    ]
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 10 questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 10 questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
+    ],
+    "category": "optional",
+    "subject": "Political Science and International Relations"
   },
   "PUBAD1": {
     "name": "Public Administration Paper I",
@@ -211,9 +420,23 @@
       "The published question selection is fixed and does not change between attempts."
     ],
     "sections": [
-      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
-      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
-    ]
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 10 questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 10 questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
+    ],
+    "category": "optional",
+    "subject": "Public Administration"
   },
   "PUBAD2": {
     "name": "Public Administration Paper II",
@@ -230,9 +453,23 @@
       "The published question selection is fixed and does not change between attempts."
     ],
     "sections": [
-      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
-      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
-    ]
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 10 questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 10 questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
+    ],
+    "category": "optional",
+    "subject": "Public Administration"
   },
   "ECON1": {
     "name": "Economics Paper I",
@@ -249,9 +486,23 @@
       "The published question selection is fixed and does not change between attempts."
     ],
     "sections": [
-      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
-      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
-    ]
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 10 questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 10 questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
+    ],
+    "category": "optional",
+    "subject": "Economics"
   },
   "ECON2": {
     "name": "Economics Paper II",
@@ -268,9 +519,23 @@
       "The published question selection is fixed and does not change between attempts."
     ],
     "sections": [
-      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
-      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
-    ]
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 10 questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 10 questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
+    ],
+    "category": "optional",
+    "subject": "Economics"
   },
   "SOC1": {
     "name": "Sociology Paper I",
@@ -287,9 +552,23 @@
       "The published question selection is fixed and does not change between attempts."
     ],
     "sections": [
-      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
-      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
-    ]
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 10 questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 10 questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
+    ],
+    "category": "optional",
+    "subject": "Sociology"
   },
   "SOC2": {
     "name": "Sociology Paper II",
@@ -306,8 +585,88 @@
       "The published question selection is fixed and does not change between attempts."
     ],
     "sections": [
-      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
-      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 10 questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 10 questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
+    ],
+    "category": "optional",
+    "subject": "Sociology"
+  },
+  "OPT1": {
+    "name": "Optional Subject Paper I",
+    "slug": "optional-subject-paper-i",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "optional",
+    "category": "optional",
+    "subject": "Optional Subject",
+    "description": "Optional Subject Paper I.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 10 questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 10 questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
+    ]
+  },
+  "OPT2": {
+    "name": "Optional Subject Paper II",
+    "slug": "optional-subject-paper-ii",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "optional",
+    "category": "optional",
+    "subject": "Optional Subject",
+    "description": "Optional Subject Paper II.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 10 questions, 10 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 10
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 10 questions, 15 marks each.",
+        "questionCount": 10,
+        "marksPerQuestion": 15
+      }
     ]
   }
 }

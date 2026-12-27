@@ -876,14 +876,12 @@ def build(h, drafts):
                 published = {}
         by_id = {r["i"]: r for r in ex["subjective_bank"]}
 
-        # Paper cards on the overview page
-        b += "<h2>Written Practice Questions</h2>"
-        b += '<p class="small">Choose the UPSC Mains examination paper you wish to attempt. Each paper has its own dedicated examination page, where you can view the published questions and submit your handwritten answers in PDF format.</p>'
-        b += '<div class="exam-paper-cards">'
-        paper_order = ["ESSAY", "GS1", "GS2", "GS3", "GS4", "PAPERA", "PAPERB",
-                       "HINLIT1", "HINLIT2", "PSIR1", "PSIR2", "PUBAD1", "PUBAD2",
-                       "ECON1", "ECON2", "SOC1", "SOC2", "OPT1", "OPT2"]
-        for pcode in paper_order:
+        # Paper cards on the overview page - Core Papers
+        b += "<h2>CORE PAPERS</h2>"
+        b += '<p class="small">Compulsory papers of the UPSC Civil Services Mains examination.</p>'
+        b += '<div class="exam-paper-cards core-papers">'
+        core_order = ["ESSAY", "GS1", "GS2", "GS3", "GS4", "PAPERA", "PAPERB"]
+        for pcode in core_order:
             if pcode not in ex["papers"]:
                 continue
             pname = ex["papers"][pcode]
@@ -891,7 +889,6 @@ def build(h, drafts):
             pmarks = int(pcfg.get("maxMarks", 250))
             pdur = _minutes_text(pcfg.get("durationMinutes", 180))
             pdesc = pcfg.get("description", "")
-            ptype = pcfg.get("paperType", "general")
             pslug = pcfg.get("slug", slug(pname))
             qualifying = pcode in ("PAPERA", "PAPERB")
             qual_text = " (Qualifying)" if qualifying else ""
@@ -903,9 +900,47 @@ def build(h, drafts):
             b += '</a>'
         b += '</div>'
 
+        # Paper cards on the overview page - Optional Papers (grouped by subject)
+        b += "<h2>OPTIONAL PAPERS</h2>"
+        b += '<p class="small">Choose one optional subject. Each subject has Paper I and Paper II.</p>'
+        b += '<div class="optional-subjects">'
+        # Group optional papers by subject
+        subjects = {}
+        for pcode, pcfg in papers_cfg.items():
+            if pcfg.get("category") != "optional":
+                continue
+            subj = pcfg.get("subject", "Optional Subject")
+            if subj not in subjects:
+                subjects[subj] = []
+            subjects[subj].append((pcode, pcfg))
+        # Sort subjects alphabetically
+        for subj in sorted(subjects.keys()):
+            papers_list = subjects[subj]
+            # Sort by paper code to get Paper I before Paper II
+            papers_list.sort(key=lambda x: x[0])
+            b += '<div class="optional-subject-card">'
+            b += '<h3 class="optional-subject-name">%s</h3>' % e(subj)
+            b += '<div class="optional-papers-list">'
+            for pcode, pcfg in papers_list:
+                pname = ex["papers"].get(pcode, pcfg.get("name", pcode))
+                pmarks = int(pcfg.get("maxMarks", 250))
+                pdur = _minutes_text(pcfg.get("durationMinutes", 180))
+                pslug = pcfg.get("slug", slug(pname))
+                b += '<div class="optional-paper-row">'
+                b += '<span class="optional-paper-name">%s</span>' % e(pname)
+                b += '<span class="optional-paper-marks">%s Marks %s %s</span>' % (pmarks, mid, pdur)
+                b += '<a class="btn optional-paper-btn" href="/exam-notes/upsc-mains/%s/">Open %s</a>' % (e(pslug), e(pname))
+                b += '</div>'
+            b += '</div>'
+            b += '</div>'
+        b += '</div>'
+
         # Build dedicated pages for each paper
         if ex["id"] == "upsc-mains":
-            for pcode in paper_order:
+            all_papers = ["ESSAY", "GS1", "GS2", "GS3", "GS4", "PAPERA", "PAPERB",
+                          "HINLIT1", "HINLIT2", "PSIR1", "PSIR2", "PUBAD1", "PUBAD2",
+                          "ECON1", "ECON2", "SOC1", "SOC2", "OPT1", "OPT2"]
+            for pcode in all_papers:
                 if pcode not in ex["papers"]:
                     continue
                 pname = ex["papers"][pcode]
