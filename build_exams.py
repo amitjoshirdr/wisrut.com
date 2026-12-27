@@ -913,8 +913,6 @@ def build(h, drafts):
         # Paper cards on the overview page - Optional Papers (grouped by subject)
         b += "<h2>OPTIONAL PAPERS</h2>"
         b += '<p class="small">Choose one optional subject. Each subject has Paper I and Paper II.</p>'
-        b += '<div class="optional-subjects">'
-        # Group optional papers by subject
         subjects = {}
         for pcode, pcfg in papers_cfg.items():
             if pcfg.get("category") != "optional":
@@ -923,27 +921,24 @@ def build(h, drafts):
             if subj not in subjects:
                 subjects[subj] = []
             subjects[subj].append((pcode, pcfg))
-        # Sort subjects alphabetically
         for subj in sorted(subjects.keys()):
             papers_list = subjects[subj]
-            # Sort by paper code to get Paper I before Paper II
             papers_list.sort(key=lambda x: x[0])
-            b += '<div class="optional-subject-card">'
-            b += '<h3 class="optional-subject-name">%s</h3>' % e(subj)
-            b += '<div class="optional-papers-list">'
+            b += '<h3 class="optional-subject-heading">%s</h3>' % e(subj)
+            b += '<div class="exam-paper-cards optional-papers">'
             for pcode, pcfg in papers_list:
                 pname = ex["papers"].get(pcode, pcfg.get("name", pcode))
                 pmarks = int(pcfg.get("maxMarks", 250))
                 pdur = _minutes_text(pcfg.get("durationMinutes", 180))
+                pdesc = pcfg.get("description", "")
                 pslug = pcfg.get("slug", slug(pname))
-                b += '<div class="optional-paper-row">'
-                b += '<span class="optional-paper-name">%s</span>' % e(pname)
-                b += '<span class="optional-paper-marks">%s Marks %s %s</span>' % (pmarks, mid, pdur)
-                b += '<a class="btn optional-paper-btn" href="/exam-notes/upsc-mains/%s/">Open %s</a>' % (e(pslug), e(pname))
-                b += '</div>'
+                b += '<a class="card exam-card" href="/exam-notes/upsc-mains/%s/">' % e(pslug)
+                b += '<div><strong>%s</strong></div>' % e(pname)
+                b += '<div class="exam-card-meta">%s Marks %s %s</div>' % (pmarks, mid, pdur)
+                b += '<p class="exam-card-desc">%s</p>' % e(pdesc)
+                b += '<p class="exam-card-btn">Open %s</p>' % e(pname)
+                b += '</a>'
             b += '</div>'
-            b += '</div>'
-        b += '</div>'
 
         # Build dedicated pages for each paper
         if ex["id"] == "upsc-mains":
