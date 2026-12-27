@@ -29,8 +29,10 @@
     "ECON2": "Economics Paper II",
     "SOC1": "Sociology Paper I",
     "SOC2": "Sociology Paper II",
-    "OPT1": "Optional Subject Paper I",
-    "OPT2": "Optional Subject Paper II"
+    "GEO1": "Geography Paper I",
+    "GEO2": "Geography Paper II",
+    "ANTH1": "Anthropology Paper I",
+    "ANTH2": "Anthropology Paper II"
   },
   "tests": []
 }

@@ -939,7 +939,7 @@ def build(h, drafts):
         if ex["id"] == "upsc-mains":
             all_papers = ["ESSAY", "GS1", "GS2", "GS3", "GS4", "PAPERA", "PAPERB",
                           "HINLIT1", "HINLIT2", "PSIR1", "PSIR2", "PUBAD1", "PUBAD2",
-                          "ECON1", "ECON2", "SOC1", "SOC2", "OPT1", "OPT2"]
+                          "ECON1", "ECON2", "SOC1", "SOC2", "GEO1", "GEO2", "ANTH1", "ANTH2"]
             for pcode in all_papers:
                 if pcode not in ex["papers"]:
                     continue

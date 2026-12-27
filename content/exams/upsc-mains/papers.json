@@ -603,15 +603,15 @@
     "category": "optional",
     "subject": "Sociology"
   },
-  "OPT1": {
-    "name": "Optional Subject Paper I",
-    "slug": "optional-subject-paper-i",
+  "GEO1": {
+    "name": "Geography Paper I",
+    "slug": "geography-paper-i",
     "maxMarks": 250,
     "durationMinutes": 180,
     "paperType": "optional",
     "category": "optional",
-    "subject": "Optional Subject",
-    "description": "Optional Subject Paper I.",
+    "subject": "Geography",
+    "description": "Geography Optional Paper I covering Physical and Human Geography.",
     "instructions": [
       "Answer all the questions in the order in which they appear.",
       "Each question carries the marks indicated against it.",
@@ -623,28 +623,28 @@
       {
         "id": "A",
         "title": "Section A",
-        "instruction": "Answer all 10 questions, 10 marks each.",
-        "questionCount": 10,
-        "marksPerQuestion": 10
+        "instruction": "Answer all 5 questions, 15 marks each.",
+        "questionCount": 5,
+        "marksPerQuestion": 15
       },
       {
         "id": "B",
         "title": "Section B",
-        "instruction": "Answer all 10 questions, 15 marks each.",
-        "questionCount": 10,
+        "instruction": "Answer all 5 questions, 15 marks each.",
+        "questionCount": 5,
         "marksPerQuestion": 15
       }
     ]
   },
-  "OPT2": {
-    "name": "Optional Subject Paper II",
-    "slug": "optional-subject-paper-ii",
+  "GEO2": {
+    "name": "Geography Paper II",
+    "slug": "geography-paper-ii",
     "maxMarks": 250,
     "durationMinutes": 180,
     "paperType": "optional",
     "category": "optional",
-    "subject": "Optional Subject",
-    "description": "Optional Subject Paper II.",
+    "subject": "Geography",
+    "description": "Geography Optional Paper II covering Geography of India.",
     "instructions": [
       "Answer all the questions in the order in which they appear.",
       "Each question carries the marks indicated against it.",
@@ -656,15 +656,81 @@
       {
         "id": "A",
         "title": "Section A",
-        "instruction": "Answer all 10 questions, 10 marks each.",
-        "questionCount": 10,
-        "marksPerQuestion": 10
+        "instruction": "Answer all 5 questions, 15 marks each.",
+        "questionCount": 5,
+        "marksPerQuestion": 15
       },
       {
         "id": "B",
         "title": "Section B",
-        "instruction": "Answer all 10 questions, 15 marks each.",
-        "questionCount": 10,
+        "instruction": "Answer all 5 questions, 15 marks each.",
+        "questionCount": 5,
+        "marksPerQuestion": 15
+      }
+    ]
+  },
+  "ANTH1": {
+    "name": "Anthropology Paper I",
+    "slug": "anthropology-paper-i",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "optional",
+    "category": "optional",
+    "subject": "Anthropology",
+    "description": "Anthropology Optional Paper I covering Foundations, Biological Anthropology, Prehistoric Archaeology, and Social-Cultural Anthropology.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 5 questions, 15 marks each.",
+        "questionCount": 5,
+        "marksPerQuestion": 15
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 5 questions, 15 marks each.",
+        "questionCount": 5,
+        "marksPerQuestion": 15
+      }
+    ]
+  },
+  "ANTH2": {
+    "name": "Anthropology Paper II",
+    "slug": "anthropology-paper-ii",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "optional",
+    "category": "optional",
+    "subject": "Anthropology",
+    "description": "Anthropology Optional Paper II covering Indian Society, Tribal India, and Contemporary Indian Anthropology.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {
+        "id": "A",
+        "title": "Section A",
+        "instruction": "Answer all 5 questions, 15 marks each.",
+        "questionCount": 5,
+        "marksPerQuestion": 15
+      },
+      {
+        "id": "B",
+        "title": "Section B",
+        "instruction": "Answer all 5 questions, 15 marks each.",
+        "questionCount": 5,
         "marksPerQuestion": 15
       }
     ]
