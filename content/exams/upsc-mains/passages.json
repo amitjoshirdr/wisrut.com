@@ -250,5 +250,108 @@
         "rubric": "Accurate capture of main ideas; within word limit; own words; suitable title; correct grammar."
       }
     ]
+  },
+  "UPSCM-PAPERA-SUBJ-187": {
+    "type": "comprehension",
+    "section": "B",
+    "language": "hi",
+    "title": "न्याय और दक्षता",
+    "totalMarks": 60,
+    "passage": "न्याय और दक्षता के बीच अक्सर एक छिपा हुआ तनाव होता है, जिसे नीति-निर्माण में नज़रअंदाज़ करना आसान है। दक्षता, आर्थिक भाषा में, वह अवस्था है जिसमें दिए गए संसाधनों से अधिकतम उपयोगिता प्राप्त हो। न्याय, दूसरी ओर, वह सिद्धांत है जिसके अनुसार वितरण, प्रक्रिया और परिणाम नैतिक रूप से वैध हों। जब ये दोनों मिलते हैं, तो नीति-निर्माता को एक दुविधा का सामना करना पड़ता है: जो निर्णय समाज के लिए सबसे अधिक लाभकारी है, वह अक्सर कुछ लोगों के लिए अनुचित लगता है, और जो निर्णय नैतिक रूप से सबसे उचित लगता है, वह अक्सर सामूहिक लाभ को घटा सकता है।\n\nपारंपरिक अर्थशास्त्र इस तनाव को अक्सर 'काल्डोर-हिक्स' दक्षता के माध्यम से हल करने का प्रयास करता है: यदि लाभार्जक संभावित रूप से क्षतिग्रस्त पक्ष को मुआवजा दे सकता है, तो निर्णय दक्ष है, भले ही मुआवजा वास्तव में न दिया गया हो। लेकिन यह दृष्टिकोण न्याय के एक मौलिक तत्व को छोड़ देता है: वह व्यक्ति जिसने क्षति झेली, उसके लिए 'संभावित मुआवजा' एक ठंडी अमूर्तता है। न्याय का दावा इस बात पर टिका है कि हानि वास्तव में हुई, और एक ऐसा ढाँचा जो केवल संभावनाओं पर टिका हो, वह वास्तविक अनुभव को नज़रअंदाज़ करता है।\n\nदूसरी ओर, एक अति-न्यायवादी दृष्टिकोण जो हर निर्णय को व्यक्तिगत अधिकारों के छलनी से गुज़ारता है, वह अक्सर सामूहिक कार्रवाई को असंभव बना देता है। यदि हर व्यक्ति के पास प्रस्तावित परिवर्तन को वीटो करने का अधिकार हो, तो कोई भी परिवर्तन संभव नहीं होगा, और समाज एक अपरिवर्तनशील अवस्था में जमा रहेगा। इस प्रकार, न्याय का एक रूप जो व्यक्तिगत अधिकारों को पूर्ण रूप से प्राथमिकता देता है, वह दूसरे लोगों के अधिकारों का हनन कर सकता है: वह अधिकार जो सामूहिक निर्णय लेने की क्षमता पर टिका है।\n\nइसलिए, एक परिपक्व नीति-निर्माण ढाँचा न्याय और दक्षता को एक-दूसरे के प्रतिद्वंद्वी के रूप में नहीं, बल्कि एक-दूसरे के सुधारक के रूप में देखता है। दक्षता बिना न्याय के शोषण बन जाती है; न्याय बिना दक्षता के अप्रभावी बन जाता है। एक ऐसा ढाँचा जो दोनों को एक साथ रखता है, वह निर्णय-प्रक्रिया में बहु-स्तरीय जाँच, वितरणात्मक प्रभाव-विश्लेषण और वास्तविक वितरणात्मक न्याय के लिए उपाय शामिल करेगा। यह एक आदर्श नहीं, बल्कि एक दिशा है: वह दिशा जिसमें नीति अपने आप को लगातार सुधारती है, जानते हुए कि न तो न्याय और न ही दक्षता कभी अंतिम रूप से प्राप्त हो सकती है।",
+    "subQuestions": [
+      {
+        "id": "UPSCM-PAPERA-SUBJ-187-Q1",
+        "prompt": "लेख का केंद्रीय तर्क क्या है? उसे अपने शब्दों में स्पष्ट कीजिए।",
+        "marks": 20,
+        "wordLimit": 80,
+        "rubric": "केंद्रीय तर्क की सटीक पहचान; न्याय-दक्षता तनाव का विवरण; स्पष्ट भाषा।"
+      },
+      {
+        "id": "UPSCM-PAPERA-SUBJ-187-Q2",
+        "prompt": "लेख में दो सहायक तर्कों को अलग-अलग व्याख्यायित कीजिए।",
+        "marks": 20,
+        "wordLimit": 80,
+        "rubric": "दो सार्थक सहायक तर्क; गद्यांश से संबंध; सटीक व्याख्या।"
+      },
+      {
+        "id": "UPSCM-PAPERA-SUBJ-187-Q3",
+        "prompt": "लेख में निहित एक धारणा की पहचान कीजिए और उसका मूल्यांकन कीजिए।",
+        "marks": 20,
+        "wordLimit": 80,
+        "rubric": "निहित धारणा की सटीक पहचान; समालोचनात्मक मूल्यांकन; गद्यांश से संबंध।"
+      }
+    ]
+  },
+  "UPSCM-PAPERA-SUBJ-188": {
+    "type": "precis",
+    "section": "C",
+    "language": "hi",
+    "title": "सार्वजनिक नैतिकता और निजी जीवन",
+    "totalMarks": 60,
+    "passage": "सार्वजनिक नैतिकता और निजी जीवन के बीच की रेखा अक्सर एक भ्रमपूर्ण रेखा होती है, जिसे नीति-निर्माता और नागरिक दोनों अलग-अलग तरीके से खींचते हैं। एक ओर, लोकतांत्रिक समाज में नेता और अधिकारी ऐसे लोग होते हैं जिनका जीवन नागरिकों की नज़र में रहता है; उनकी निजी आचरण, वित्तीय लेन-देन और पारिवारिक संबंध सार्वजनिक जवाबदेही का हिस्सा बन जाते हैं। दूसरी ओर, एक व्यक्ति के रूप में, हर इंसान का एक निजी जीवन होता है जिसमें उसकी व्यक्तिगत पसंद, विश्वास और संबंध शामिल होते हैं, और यह जीवन सार्वजनिक निगरानी से संरक्षित होना चाहिए।\n\nसमस्या तब उत्पन्न होती है जब ये दोनों जगहें टकराती हैं। एक नेता जो अपने निजी जीवन में विवादास्पद विश्वास रखता है, वह उस नीति को प्रभावित कर सकता है जो वह बनाता है; एक अधिकारी जो अपने पारिवारिक लाभ के लिए अपने पद का उपयोग करता है, वह सार्वजनिक विश्वास को तोड़ता है। लेकिन एक ऐसा ढाँचा जो नेताओं के निजी जीवन को पूरी तरह से निगरानी में रखता है, वह न केवल निजी स्वतंत्रता का हनन करता है, बल्कि यह भी संभावना बढ़ाता है कि नेता अपनी निजी विश्वसनीयता को बनाए रखने के लिए नीति-निर्णय को विकृत करें।\n\nएक संतुलित दृष्टिकोण यह है कि निजी जीवन को तभी सार्वजनिक निगरानी का विषय बनाया जाए जब वह निजी विश्वास या आचरण सार्वजनिक कर्तव्य से सीधे जुड़ा हो। एक नेता का धार्मिक विश्वास उसका निजी मामला है, लेकिन यदि वह विश्वास उसकी नीति-निर्णय को प्रभावित करता है, तो वह सार्वजनिक चर्चा का विषय बन जाता है। इसी तरह, एक अधिकारी का निजी वित्तीय जीवन उसका निजी मामला है, लेकिन यदि वह अपने पद का उपयोग करके निजी लाभ कमाता है, तो वह भ्रष्टाचार है।\n\nइसलिए, सार्वजनिक नैतिकता का ढाँचा एक ऐसा ढाँचा होना चाहिए जो निजी जीवन का सम्मान करता है लेकिन उस बिंदु पर रुकता नहीं जहाँ निजी आचरण सार्वजनिक जिम्मेदारी को प्रभावित करता है। यह एक संतुलन है जिसे लगातार नए सिरे से खोजना पड़ता है, क्योंकि समाज बदलता है और नैतिक मानदंड भी बदलते हैं। एक ऐसा ढाँचा जो इस संतुलन को बनाए रखता है, वह नागरिकों का विश्वास बनाए रखता है और नेताओं को अपना काम करने की स्वतंत्रता देता है।",
+    "subQuestions": [
+      {
+        "id": "UPSCM-PAPERA-SUBJ-188-Q1",
+        "prompt": "दिए गए अनुच्छेद का संक्षेपण लगभग 50 शब्दों में लिखिए और उसे उचित शीर्षक दीजिए।",
+        "marks": 50,
+        "wordLimit": 60,
+        "rubric": "मूल विचार की सटीक पकड़; संक्षेप की सीमा का पालन; स्वयं के शब्दों में लेखन; उपयुक्त शीर्षक।"
+      },
+      {
+        "id": "UPSCM-PAPERA-SUBJ-188-Q2",
+        "prompt": "अनुच्छेद के दो मुख्य तर्कों को सूचीबद्ध कीजिए।",
+        "marks": 10,
+        "wordLimit": 40,
+        "rubric": "स्पष्ट दो तर्क; अनुच्छेद से संबंध; संक्षिप्त प्रस्तुति।"
+      }
+    ]
+  },
+  "UPSCM-PAPERB-SUBJ-181": {
+    "type": "comprehension",
+    "section": "B",
+    "language": "en",
+    "title": "Justice and Efficiency",
+    "totalMarks": 60,
+    "passage": "Justice and efficiency are often treated as though they were naturally aligned, yet in policy they frequently pull in opposite directions. Efficiency, in the economist's vocabulary, is the state in which given resources yield the greatest possible utility. Justice, by contrast, is the principle by which distributions, procedures and outcomes are morally valid. When the two meet, the policy-maker faces a dilemma: the decision that is best for society as a whole is often the one that feels unfair to some individuals, while the decision that feels most morally right is often the one that reduces collective benefit.\n\nTraditional economics tries to resolve this tension through Kaldor-Hicks efficiency: if the gainers could in principle compensate the losers, the decision is efficient, even if no compensation is actually paid. But this approach leaves out a fundamental element of justice: the person who suffered the loss experiences 'potential compensation' as a cold abstraction. The claim of justice rests on the fact that the harm actually occurred, and a framework that rests only on possibilities ignores lived experience.\n\nOn the other hand, an ultra-justice-oriented approach that subjects every decision to the sieve of individual rights often makes collective action impossible. If every individual has a veto over proposed change, no change can occur, and society remains frozen in an unchangeable state. Thus a form of justice that gives complete priority to individual rights can itself violate the rights of others: the right that rests on the capacity for collective decision-making.\n\nA mature policy framework therefore treats justice and efficiency not as adversaries but as correctives to one another. Efficiency without justice becomes exploitation; justice without efficiency becomes impotence. A framework that holds both together will include multi-level scrutiny in decision-making, distributive impact analysis, and measures for genuine distributive justice. This is not an ideal but a direction: the direction in which policy continually improves itself, knowing that neither justice nor efficiency can ever be finally achieved.",
+    "subQuestions": [
+      {
+        "id": "UPSCM-PAPERB-SUBJ-181-Q1",
+        "prompt": "What is the central argument of the article? State it in your own words.",
+        "marks": 20,
+        "wordLimit": 80,
+        "rubric": "Clear central argument; accurate paraphrase; coherent wording."
+      },
+      {
+        "id": "UPSCM-PAPERB-SUBJ-181-Q2",
+        "prompt": "Identify two supporting arguments the article uses to develop its position.",
+        "marks": 20,
+        "wordLimit": 80,
+        "rubric": "Two relevant supporting arguments; accurate explanation; textual grounding."
+      },
+      {
+        "id": "UPSCM-PAPERB-SUBJ-181-Q3",
+        "prompt": "Identify one implicit assumption in the article and evaluate it critically.",
+        "marks": 20,
+        "wordLimit": 80,
+        "rubric": "Implicit assumption identified; critical evaluation; connection to the article."
+      }
+    ]
+  },
+  "UPSCM-PAPERB-SUBJ-182": {
+    "type": "precis",
+    "section": "E",
+    "language": "en",
+    "title": "Public Ethics and Private Life",
+    "totalMarks": 40,
+    "passage": "The line between public ethics and private life is often a blurred one, drawn differently by policy-makers and citizens alike. On one side, in a democratic society leaders and officials are people whose lives remain in the public eye; their private conduct, financial dealings and family relationships become part of public accountability. On the other side, as a person, every individual has a private life that includes personal preferences, beliefs and relationships, and this life deserves protection from public scrutiny.\n\nThe problem arises when these two spheres collide. A leader who holds controversial beliefs in private life may shape the policy he makes; an official who uses his position for family gain betrays public trust. Yet a framework that places a leader's private life under total surveillance not only violates private liberty but also increases the likelihood that the leader will distort policy decisions in order to maintain private credibility.\n\nA balanced approach holds that private life becomes a subject of public scrutiny only when the private belief or conduct is directly connected to public duty. A leader's religious belief is his private matter, but if that belief influences his policy-making, it becomes a subject of public discussion. Similarly, an official's private financial life is his private matter, but if he uses his position to gain private profit, that is corruption.\n\nTherefore, the framework of public ethics should be one that respects private life but does not stop at the point where private conduct affects public responsibility. It is a balance that must be continually rediscovered, because society changes and ethical standards change with it. A framework that maintains this balance preserves citizens' trust and gives leaders the freedom to do their work.",
+    "subQuestions": [
+      {
+        "id": "UPSCM-PAPERB-SUBJ-182-Q1",
+        "prompt": "Make a precis of the above passage in about 60 words and give it a suitable title.",
+        "marks": 40,
+        "wordLimit": 60,
+        "rubric": "Accurate capture of main ideas; within word limit; own words; suitable title; correct grammar."
+      }
+    ]
   }
 }
