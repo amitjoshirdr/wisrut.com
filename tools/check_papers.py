@@ -17,18 +17,31 @@ PUBLISHED = os.path.join(EXAM_DIR, "published-papers.json")
 PAPERS = os.path.join(EXAM_DIR, "papers.json")
 PASSAGES = os.path.join(EXAM_DIR, "passages.json")
 
-# Expected section per question type for these two papers.
-TYPE_SECTION = {
+# Per paper: question type -> expected section id.
+PAPERA_TYPE_SECTION = {
     "essay": "A",
     "comprehension": "B",
     "precis": "C",
+    "translation": "D",
+    "grammar": "E",
+}
+PAPERB_TYPE_SECTION = {
+    "essay": "A",
+    "comprehension": "B",
     "grammar": "C",
+    "usage": "D",
+    "precis": "E",
 }
 
-# Papers this audit covers, in the order their sections are expected to fill.
+TYPE_SECTION = {
+    "PAPERA": PAPERA_TYPE_SECTION,
+    "PAPERB": PAPERB_TYPE_SECTION,
+}
+
+# Papers this audit covers, with the sections expected to have a published question.
 PAPERS_AUDIT = {
-    "PAPERA": ("PAPERA", ("B", "C")),
-    "PAPERB": ("PAPERB", ("B", "C")),
+    "PAPERA": ("PAPERA", ("B", "C", "D", "E")),
+    "PAPERB": ("PAPERB", ("B", "C", "D", "E")),
 }
 
 
@@ -79,12 +92,14 @@ def check_papers(papers_cfg, published, bank, passages):
             meta = passages.get(qid)
             qtype = meta.get("type") if isinstance(meta, dict) else None
             section = meta.get("section") if isinstance(meta, dict) else None
-            if qtype not in TYPE_SECTION:
+            paper_type_section = TYPE_SECTION.get(pcode, {})
+            if qtype not in paper_type_section:
                 problems.append("%s: %s has no recognizable type (%r)" % (pcode, qid, qtype))
                 continue
-            if section != TYPE_SECTION[qtype]:
+            expected_section = paper_type_section[qtype]
+            if section != expected_section:
                 problems.append("%s: %s type=%s section=%s; expected section %s"
-                                % (pcode, qid, qtype, section, TYPE_SECTION[qtype]))
+                                % (pcode, qid, qtype, section, expected_section))
                 continue
             if qtype == "essay":
                 if qmarks != sec_maxmarks.get("A"):
@@ -92,7 +107,7 @@ def check_papers(papers_cfg, published, bank, passages):
                                     % (pcode, qid, qmarks, sec_maxmarks.get("A")))
                 qmarks_seen.setdefault("A", []).append(qmarks)
                 continue
-            # Non-essay: comprehension and precis need a passage; grammar does not.
+            # Comprehension and precis need a passage; translation, usage and grammar do not.
             if qtype in ("comprehension", "precis"):
                 if not isinstance(meta, dict) or not meta.get("passage"):
                     problems.append("%s: %s (%s, section %s) has no passage" % (pcode, qid, qtype, section))

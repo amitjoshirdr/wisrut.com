@@ -139,5 +139,116 @@
         "rubric": "Correct conditional; meaning preserved."
       }
     ]
+  },
+  "UPSCM-PAPERA-SUBJ-039": {
+    "type": "translation",
+    "section": "D",
+    "language": "hi",
+    "title": "अनुवाद",
+    "totalMarks": 20,
+    "passage": "भारत गाँवों का देश है और कृषि यहाँ की अर्थव्यवस्था का आधार है।",
+    "subQuestions": [
+      {
+        "id": "UPSCM-PAPERA-SUBJ-039-Q1",
+        "prompt": "उपरोक्त अनुच्छेद का अंग्रेज़ी में अनुवाद कीजिए।",
+        "marks": 20,
+        "rubric": "सटीक अनुवाद; सही व्याकरण और शब्दावली; प्रवाहमय अंग्रेज़ी।"
+      }
+    ]
+  },
+  "UPSCM-PAPERA-SUBJ-062": {
+    "type": "grammar",
+    "section": "E",
+    "language": "hi",
+    "title": "व्याकरण एवं भाषा-प्रयोग",
+    "totalMarks": 60,
+    "subQuestions": [
+      {
+        "id": "UPSCM-PAPERA-SUBJ-062-Q1",
+        "prompt": "'आँखों का तारा' मुहावरे का वाक्य में प्रयोग कीजिए।",
+        "marks": 10,
+        "rubric": "सही मुहावरा-प्रयोग; वाक्य अर्थपूर्ण हो।"
+      },
+      {
+        "id": "UPSCM-PAPERA-SUBJ-062-Q2",
+        "prompt": "'सूर्य' के तीन पर्यायवाची लिखिए।",
+        "marks": 10,
+        "rubric": "तीन सही पर्यायवाची; हिंदी लिपि।"
+      },
+      {
+        "id": "UPSCM-PAPERA-SUBJ-062-Q3",
+        "prompt": "'जल' के तीन विलोम लिखिए।",
+        "marks": 10,
+        "rubric": "तीन सही विलोम; हिंदी लिपि।"
+      },
+      {
+        "id": "UPSCM-PAPERA-SUBJ-062-Q4",
+        "prompt": "बहुवचन लिखिए : नदी, लड़का, वस्तु।",
+        "marks": 10,
+        "rubric": "सही बहुवचन रूप; हिंदी लिपि।"
+      },
+      {
+        "id": "UPSCM-PAPERA-SUBJ-062-Q5",
+        "prompt": "शुद्ध कीजिए : \"मैंने कल दिल्ली जाना है।\"",
+        "marks": 10,
+        "rubric": "सही वाक्य; काल और कारक का शुद्ध प्रयोग।"
+      },
+      {
+        "id": "UPSCM-PAPERA-SUBJ-062-Q6",
+        "prompt": "'कमर कसना' का वाक्य में प्रयोग कीजिए।",
+        "marks": 10,
+        "rubric": "सही मुहावरा-प्रयोग; वाक्य अर्थपूर्ण हो।"
+      }
+    ]
+  },
+  "UPSCM-PAPERB-SUBJ-043": {
+    "type": "usage",
+    "section": "D",
+    "language": "en",
+    "title": "Usage and Vocabulary",
+    "totalMarks": 40,
+    "subQuestions": [
+      {
+        "id": "UPSCM-PAPERB-SUBJ-043-Q1",
+        "prompt": "Fill in the blank: She has been living here ___ 2015.",
+        "marks": 10,
+        "rubric": "Correct preposition of time."
+      },
+      {
+        "id": "UPSCM-PAPERB-SUBJ-043-Q2",
+        "prompt": "Change into passive voice: The committee approved the proposal.",
+        "marks": 10,
+        "rubric": "Correct passive form; tense preserved."
+      },
+      {
+        "id": "UPSCM-PAPERB-SUBJ-043-Q3",
+        "prompt": "Correct: 'Neither of the officers were present.'",
+        "marks": 10,
+        "rubric": "Subject-verb agreement; singular verb."
+      },
+      {
+        "id": "UPSCM-PAPERB-SUBJ-043-Q4",
+        "prompt": "Rewrite without changing meaning, beginning 'Unless': If you do not apply now, you will miss the deadline.",
+        "marks": 10,
+        "rubric": "Correct conditional; meaning preserved."
+      }
+    ]
+  },
+  "UPSCM-PAPERB-SUBJ-034": {
+    "type": "precis",
+    "section": "E",
+    "language": "en",
+    "title": "Tree Planting",
+    "totalMarks": 40,
+    "passage": "Trees are among the most valuable allies a city can have. They clean the air by absorbing pollutants and releasing oxygen, they cool streets through shade and transpiration, and they reduce the energy needed to heat and cool buildings. A mature tree can intercept thousands of litres of rainwater each year, slowing runoff and reducing the risk of urban flooding. Beyond the physical benefits, trees improve mental health: people walking along tree-lined streets report lower stress and a greater sense of well-being. They also increase property values and encourage walking, which strengthens local commerce.\n\nDespite these advantages, urban tree cover is shrinking in many cities. Development projects often replace mature trees with saplings or paving, and the new trees take decades to provide the same benefits. Maintenance budgets are tight, and young trees frequently die from lack of water or care. The result is a canopy that grows thinner even as temperatures rise.\n\nCities can reverse this trend by protecting existing trees, planting species suited to local conditions, and ensuring aftercare for at least the first three years. Tree cover should be treated as essential infrastructure, not as decoration. When a city values its trees, it invests in cleaner air, cooler streets, and healthier residents.",
+    "subQuestions": [
+      {
+        "id": "UPSCM-PAPERB-SUBJ-034-Q1",
+        "prompt": "Make a precis of the above passage in about 60 words and give it a suitable title.",
+        "marks": 40,
+        "wordLimit": 60,
+        "rubric": "Accurate capture of main ideas; within word limit; own words; suitable title; correct grammar."
+      }
+    ]
   }
 }

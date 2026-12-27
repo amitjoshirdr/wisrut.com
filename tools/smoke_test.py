@@ -70,7 +70,7 @@ def main():
         pages.append(essay)
     # Dedicated language-paper pages, with expected non-essay sections.
     paper_pages = {}
-    for slug, secs in (("paper-a-hindi", ("B", "C")), ("paper-b-english", ("B", "C"))):
+    for slug, secs in (("paper-a-hindi", ("B", "C", "D", "E")), ("paper-b-english", ("B", "C", "D", "E"))):
         ppath = "/exam-notes/upsc-mains/%s/" % slug
         if os.path.exists(os.path.join(SITE, "exam-notes", "upsc-mains", slug, "index.html")):
             pages.append(ppath)
