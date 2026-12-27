@@ -685,6 +685,32 @@ def _build_essay_page(h, ex, cfg, shell_page):
     return "/exam-notes/upsc-mains/essay/"
 
 
+def _build_paper_page(h, ex, pcode, pslug, pname, data, shell_page):
+    """Write a dedicated examination page for a single UPSC Mains paper."""
+    write = h.write
+    exam_js = open(os.path.join(h.ROOT, "assets", "exam-paper.js"), encoding="utf-8").read()
+    write("/exam-paper.js", exam_js)
+    exam_ver = hashlib.md5(exam_js.encode("utf-8")).hexdigest()[:8]
+    answer_js = open(os.path.join(h.ROOT, "assets", "answer-upload.js"), encoding="utf-8").read()
+    write("/answer-upload.js", answer_js)
+    answer_ver = hashlib.md5(answer_js.encode("utf-8")).hexdigest()[:8]
+    b = h.crumbs([("Exam notes", "/exam-notes/"), (ex["name"], "/exam-notes/upsc-mains/"), (pname, None)])
+    b += "<h1>UPSC Civil Services Mains - " + h.e(pname) + "</h1>"
+    b += '<p class="lead">' + h.e(data["config"].get("description", "")) + "</p>"
+    b += '<div id="exam-root-container"></div>'
+    b += '<noscript><p class="notice">This paper needs JavaScript. Please turn it on in your browser.</p></noscript>'
+    b += '<script>window.EXAM_DATA = %s;</script>' % _json_in_script(data)
+    b += '<script src="/exam-paper.js?v=%s" defer></script>' % exam_ver
+    b += '<script src="/answer-upload.js?v=%s" defer></script>' % answer_ver
+    path = "/exam-notes/upsc-mains/%s/" % pslug
+    write(path, shell_page(
+        "UPSC Mains " + pname + " %s Wisrut" % h.MIDDOT,
+        "UPSC Civil Services Mains " + pname + ": " + str(data["config"].get("maxMarks", 250)) +
+        " marks, " + _minutes_text(data["config"].get("durationMinutes", 180)) + ".",
+        b, path, "/exam-notes/"))
+    return path
+
+
 def build(h, drafts):
     """Write /exam-notes/, /tests/ and the data files. Returns the list of public paths."""
     e, write, shell, crumbs, slug, mid = h.e, h.write, h.shell, h.crumbs, h.slug, h.MIDDOT
@@ -831,6 +857,15 @@ def build(h, drafts):
 
         # Subjective questions section
         essay_cfg = _essay_config(ex) if ex["id"] == "upsc-mains" else None
+        papers_cfg = {}
+        if ex["id"] == "upsc-mains":
+            papers_path = os.path.join(ex["_dir"], "papers.json")
+            if os.path.isfile(papers_path):
+                try:
+                    with open(papers_path, encoding="utf-8-sig") as pf:
+                        papers_cfg = json.load(pf)
+                except ValueError:
+                    papers_cfg = {}
         published_path = os.path.join(ex["_dir"], "published-papers.json")
         published = {}
         if os.path.isfile(published_path):
@@ -840,43 +875,81 @@ def build(h, drafts):
             except ValueError:
                 published = {}
         by_id = {r["i"]: r for r in ex["subjective_bank"]}
-        ordered = []
-        for paper, ids in published.items():
-            for qid in ids:
-                if essay_cfg and paper == "ESSAY":
+
+        # Paper cards on the overview page
+        b += "<h2>Written Practice Questions</h2>"
+        b += '<p class="small">Choose the UPSC Mains examination paper you wish to attempt. Each paper has its own dedicated examination page, where you can view the published questions and submit your handwritten answers in PDF format.</p>'
+        b += '<div class="exam-paper-cards">'
+        paper_order = ["ESSAY", "GS1", "GS2", "GS3", "GS4", "PAPERA", "PAPERB",
+                       "HINLIT1", "HINLIT2", "PSIR1", "PSIR2", "PUBAD1", "PUBAD2",
+                       "ECON1", "ECON2", "SOC1", "SOC2", "OPT1", "OPT2"]
+        for pcode in paper_order:
+            if pcode not in ex["papers"]:
+                continue
+            pname = ex["papers"][pcode]
+            pcfg = papers_cfg.get(pcode, {})
+            pmarks = int(pcfg.get("maxMarks", 250))
+            pdur = _minutes_text(pcfg.get("durationMinutes", 180))
+            pdesc = pcfg.get("description", "")
+            ptype = pcfg.get("paperType", "general")
+            pslug = pcfg.get("slug", slug(pname))
+            qualifying = pcode in ("PAPERA", "PAPERB")
+            qual_text = " (Qualifying)" if qualifying else ""
+            b += '<a class="card exam-card" href="/exam-notes/upsc-mains/%s/">' % e(pslug)
+            b += '<div><strong>%s</strong></div>' % e(pname)
+            b += '<div class="exam-card-meta">%s Marks %s %s%s</div>' % (pmarks, mid, pdur, qual_text)
+            b += '<p class="exam-card-desc">%s</p>' % e(pdesc)
+            b += '<p class="exam-card-btn">Open %s</p>' % e(pname)
+            b += '</a>'
+        b += '</div>'
+
+        # Build dedicated pages for each paper
+        if ex["id"] == "upsc-mains":
+            for pcode in paper_order:
+                if pcode not in ex["papers"]:
                     continue
-                if qid in by_id:
-                    ordered.append(by_id[qid])
-        if not ordered:
-            ordered = list(ex["subjective_bank"])
-        if ordered:
-            b += "<h2>Written Practice Questions</h2>"
-            b += '<p class="small">These are subjective (descriptive) questions. Write your answers by hand on paper, scan them to PDF, and upload using the answer upload tool below.</p>'
-            if essay_cfg:
-                b += ('<div class="essay-paper-entry">'
-                      '<div><h3>UPSC Mains Essay Paper</h3>'
-                      '<p>250 marks &middot; 3 hours &middot; two essays of 125 marks. '
-                      'Choose one topic from SECTION A and one from SECTION B.</p></div>'
-                      '<a class="btn" href="/exam-notes/upsc-mains/essay/">Open the fixed Essay paper</a>'
-                      '</div>')
-            cur_paper = None
-            open_details = False
-            qnum = 0
-            paper_marks = {"ESSAY":250,"GS1":250,"GS2":250,"GS3":250,"GS4":250,"PAPERA":300,"PAPERB":300,"HINLIT1":250,"HINLIT2":250,"PSIR1":250,"PSIR2":250,"PUBAD1":250,"PUBAD2":250,"ECON1":250,"ECON2":250,"SOC1":250,"SOC2":250,"OPT1":250,"OPT2":250}
-            for r in ordered:
-                if r["p"] != cur_paper:
-                    if cur_paper is not None:
-                        b += "</div></details>"
-                    cur_paper = r["p"]
-                    qnum = 0
-                    b += '<details class="paper-card"><summary><span class="paper-name">%s</span><span class="paper-marks">%s Marks%s</span></summary><div class="wp-group">' % (
-                        e(ex["papers"].get(r["p"], r["p"])), paper_marks.get(r["p"],250), " (Qualifying)" if r["p"] in ("PAPERA","PAPERB") else "")
-                    open_details = True
-                qnum += 1
-                b += ('<p class="wp-question"><span class="wp-num">Q%d.</span> <strong>%s</strong> <span class="wp-marks">(%s marks)</span><br>%s</p>' %
-                      (qnum, e(r["t"]), e(r["m"]), e(r["q"])))
-            if cur_paper is not None:
-                b += "</div></details>"
+                pname = ex["papers"][pcode]
+                pcfg = papers_cfg.get(pcode, {})
+                pslug = pcfg.get("slug", slug(pname))
+                pmarks = int(pcfg.get("maxMarks", 250))
+                pdur_min = int(pcfg.get("durationMinutes", 180))
+                pdesc = pcfg.get("description", "")
+                ptype = pcfg.get("paperType", "general")
+                pinstructions = pcfg.get("instructions", [])
+                psections = pcfg.get("sections", [])
+                pub_ids = published.get(pcode, [])
+                pub_questions = []
+                for qid in pub_ids:
+                    if qid in by_id:
+                        r = by_id[qid]
+                        pub_questions.append({
+                            "id": r["i"],
+                            "question": r["q"],
+                            "marks": r["m"],
+                            "topic": r["t"],
+                            "unit_code": r["u"]
+                        })
+                is_published = len(pub_questions) > 0
+                exam_id = "UPSCM-" + pcode
+                subject = "UPSC Mains " + pname
+                data = {
+                    "config": {
+                        "code": pcode,
+                        "name": pname,
+                        "maxMarks": pmarks,
+                        "durationMinutes": pdur_min,
+                        "paperType": ptype,
+                        "description": pdesc,
+                        "instructions": pinstructions,
+                        "sections": psections
+                    },
+                    "questions": pub_questions,
+                    "published": is_published,
+                    "examId": exam_id,
+                    "subject": subject,
+                    "paper": pcode
+                }
+                _build_paper_page(h, ex, pcode, pslug, pname, data, shell_page)
 
         if ex["official_links"]:
             b += "<h2>Official sources</h2><ul>"

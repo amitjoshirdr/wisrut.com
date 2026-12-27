@@ -801,3 +801,116 @@ details.paper-card .paper-marks--qualifying { background: #fdecea; color: #b0002
   .essay-paper-entry { align-items: flex-start; }
   .essay-paper-entry .btn { width: 100%; }
 }
+
+/* UPSC Mains examination paper cards (overview page) */
+.exam-paper-cards { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin: 1rem 0; }
+.exam-card {
+  display: block;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  text-decoration: none;
+}
+.exam-card:hover { background: var(--tint); }
+.exam-card > div { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem; }
+.exam-card-meta { color: var(--soft); font-size: 0.9rem; margin-bottom: 0.5rem; }
+.exam-card-desc { color: var(--ink); font-size: 0.9rem; margin-bottom: 0.75rem; }
+.exam-card-btn { color: var(--accent); font-weight: 700; font-size: 0.9rem; margin: 0; }
+@media (min-width: 700px) {
+  .exam-paper-cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1000px) {
+  .exam-paper-cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Dedicated examination page */
+.exam-paper { min-width: 0; max-width: 62rem; margin: 0 auto; }
+.exam-paper-head {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--line);
+}
+.exam-paper-head > div { min-width: 0; }
+.exam-paper-head h2 { margin: 0.2rem 0 0.35rem; font-size: 1.8rem; }
+.exam-paper-meta { margin: 0; color: var(--soft); }
+.exam-paper-score {
+  flex: 0 0 auto;
+  min-width: 6.5rem;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--tint);
+}
+.exam-paper-score span { display: block; font-size: 1.8rem; font-weight: 700; line-height: 1.1; }
+.exam-paper-score small { color: var(--soft); }
+.exam-info {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--tint);
+}
+.exam-info-item { font-size: 0.9rem; color: var(--ink); }
+.exam-instructions {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+.exam-instructions h3 { margin-top: 0; }
+.exam-instructions ol { margin: 0.5rem 0 0 1.25rem; }
+.exam-questions { margin: 1rem 0; }
+.exam-questions h3 { margin-top: 0; font-size: 1.15rem; }
+.exam-section {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+.exam-section-head {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.exam-section-head h3 { margin: 0; font-size: 1.05rem; }
+.exam-section-head > span { color: var(--soft); font-size: 0.9rem; }
+.exam-section-questions { margin-top: 0.5rem; }
+.exam-question {
+  margin: 0 0 0.75rem;
+  line-height: 1.5;
+  padding-left: 1.2rem;
+  position: relative;
+}
+.exam-question .exam-q-num { font-weight: 700; color: var(--accent); margin-right: 0.3rem; }
+.exam-question .exam-q-text { display: block; margin-bottom: 0.15rem; }
+.exam-question .exam-q-marks { color: #6b7280; font-weight: normal; font-size: 0.95rem; }
+.exam-question .exam-q-topic { display: block; margin-top: 0.25rem; color: var(--soft); font-size: 0.85rem; }
+.exam-answer-tile { margin: 1.5rem 0 1rem; }
+.exam-answer-tile h3 { margin-top: 0; margin-bottom: 0.5rem; font-size: 1.25rem; }
+@media (max-width: 600px) {
+  .exam-paper-head { flex-direction: column; }
+  .exam-paper-score {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .exam-paper-score span { font-size: 1.4rem; }
+  .exam-info { flex-direction: column; gap: 0.5rem; }
+}

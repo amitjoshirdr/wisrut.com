@@ -1,0 +1,313 @@
+{
+  "GS1": {
+    "name": "General Studies Paper I",
+    "slug": "gs-paper-i",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "gs",
+    "description": "Indian Heritage and Culture, History, Society and Geography.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
+      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
+    ]
+  },
+  "GS2": {
+    "name": "General Studies Paper II",
+    "slug": "gs-paper-ii",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "gs",
+    "description": "Polity, Governance, International Relations and Social Justice.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
+      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
+    ]
+  },
+  "GS3": {
+    "name": "General Studies Paper III",
+    "slug": "gs-paper-iii",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "gs",
+    "description": "Economy, Science and Technology, Environment, Security and Disaster Management.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
+      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
+    ]
+  },
+  "GS4": {
+    "name": "General Studies Paper IV",
+    "slug": "gs-paper-iv",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "gs",
+    "description": "Ethics, Integrity and Aptitude, including theory questions and case studies.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Section A contains theory questions on Ethics, Integrity and Aptitude. Section B contains case studies.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {"id": "A", "title": "Section A - Theory", "instruction": "Answer all theory questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
+      {"id": "B", "title": "Section B - Case Studies", "instruction": "Answer all case study questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
+    ]
+  },
+  "PAPERA": {
+    "name": "Paper A - Indian Language (Hindi)",
+    "slug": "paper-a-hindi",
+    "maxMarks": 300,
+    "durationMinutes": 180,
+    "paperType": "language",
+    "description": "Qualifying paper. Essay, unseen passage, summary, translation and grammar in Hindi.",
+    "instructions": [
+      "यह पेपर हिन्दी भाषा में है। सभी प्रश्नों के उत्तर हिन्दी में लिखें।",
+      "प्रत्येक प्रश्न के अंक उसके सामने दर्शाए गए हैं।",
+      "अपने उत्तर कागज पर हाथ से लिखें, उन्हें एक पीडीएफ में स्कैन करें और नीचे दी गई उत्तर जमा करने वाली सुविधा का उपयोग करें।",
+      "यह पेपर 300 अंकों का है और 3 घंटे में पूरा करना होगा।",
+      "प्रकाशित प्रश्न चयन स्थिर है और प्रयासों के बीच नहीं बदलता।"
+    ],
+    "sections": [
+      {"id": "A", "title": "खंड अ - निबंध", "instruction": "निबंध लिखें (100 अंक).", "questionCount": 1, "marksPerQuestion": 100},
+      {"id": "B", "title": "खंड ब - अपठित गद्यांश", "instruction": "अपठित गद्यांश के आधार पर उत्तर लिखें (60 अंक).", "questionCount": 1, "marksPerQuestion": 60},
+      {"id": "C", "title": "खंड स - संक्षेपण", "instruction": "संक्षेपण लिखें (60 अंक).", "questionCount": 1, "marksPerQuestion": 60},
+      {"id": "D", "title": "खंड ड - अनुवाद", "instruction": "अनुवाद करें (20 अंक).", "questionCount": 1, "marksPerQuestion": 20},
+      {"id": "E", "title": "खंड ई - व्याकरण", "instruction": "व्याकरण के प्रश्नों के उत्तर लिखें (60 अंक).", "questionCount": 1, "marksPerQuestion": 60}
+    ]
+  },
+  "PAPERB": {
+    "name": "Paper B - English",
+    "slug": "paper-b-english",
+    "maxMarks": 300,
+    "durationMinutes": 180,
+    "paperType": "language",
+    "description": "Qualifying paper. Essay, comprehension, grammar and usage in English.",
+    "instructions": [
+      "Answer all questions in English.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 300 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {"id": "A", "title": "Section A - Essay", "instruction": "Write an essay (100 marks).", "questionCount": 1, "marksPerQuestion": 100},
+      {"id": "B", "title": "Section B - Comprehension", "instruction": "Answer comprehension questions (60 marks).", "questionCount": 1, "marksPerQuestion": 60},
+      {"id": "C", "title": "Section C - Grammar", "instruction": "Answer grammar questions (60 marks).", "questionCount": 1, "marksPerQuestion": 60},
+      {"id": "D", "title": "Section D - Usage", "instruction": "Answer usage questions (40 marks).", "questionCount": 1, "marksPerQuestion": 40},
+      {"id": "E", "title": "Section E - Precis", "instruction": "Write a precis (40 marks).", "questionCount": 1, "marksPerQuestion": 40}
+    ]
+  },
+  "HINLIT1": {
+    "name": "Hindi Literature Paper I",
+    "slug": "hindi-literature-paper-i",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "optional",
+    "description": "Hindi Literature optional subject, Paper I.",
+    "instructions": [
+      "यह पेपर हिन्दी साहित्य का है। सभी प्रश्नों के उत्तर हिन्दी में लिखें।",
+      "प्रत्येक प्रश्न के अंक उसके सामने दर्शाए गए हैं।",
+      "अपने उत्तर कागज पर हाथ से लिखें, उन्हें एक पीडीएफ में स्कैन करें और नीचे दी गई उत्तर जमा करने वाली सुविधा का उपयोग करें।",
+      "यह पेपर 250 अंकों का है और 3 घंटे में पूरा करना होगा।",
+      "प्रकाशित प्रश्न चयन स्थिर है और प्रयासों के बीच नहीं बदलता।"
+    ],
+    "sections": [
+      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
+      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
+    ]
+  },
+  "HINLIT2": {
+    "name": "Hindi Literature Paper II",
+    "slug": "hindi-literature-paper-ii",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "optional",
+    "description": "Hindi Literature optional subject, Paper II.",
+    "instructions": [
+      "यह पेपर हिन्दी साहित्य का है। सभी प्रश्नों के उत्तर हिन्दी में लिखें।",
+      "प्रत्येक प्रश्न के अंक उसके सामने दर्शाए गए हैं।",
+      "अपने उत्तर कागज पर हाथ से लिखें, उन्हें एक पीडीएफ में स्कैन करें और नीचे दी गई उत्तर जमा करने वाली सुविधा का उपयोग करें।",
+      "यह पेपर 250 अंकों का है और 3 घंटे में पूरा करना होगा।",
+      "प्रकाशित प्रश्न चयन स्थिर है और प्रयासों के बीच नहीं बदलता।"
+    ],
+    "sections": [
+      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
+      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
+    ]
+  },
+  "PSIR1": {
+    "name": "Political Science & International Relations Paper I",
+    "slug": "political-science-and-international-relations-paper-i",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "optional",
+    "description": "Political Science and International Relations optional subject, Paper I.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
+      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
+    ]
+  },
+  "PSIR2": {
+    "name": "Political Science & International Relations Paper II",
+    "slug": "political-science-and-international-relations-paper-ii",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "optional",
+    "description": "Political Science and International Relations optional subject, Paper II.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
+      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
+    ]
+  },
+  "PUBAD1": {
+    "name": "Public Administration Paper I",
+    "slug": "public-administration-paper-i",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "optional",
+    "description": "Public Administration optional subject, Paper I.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
+      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
+    ]
+  },
+  "PUBAD2": {
+    "name": "Public Administration Paper II",
+    "slug": "public-administration-paper-ii",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "optional",
+    "description": "Public Administration optional subject, Paper II.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
+      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
+    ]
+  },
+  "ECON1": {
+    "name": "Economics Paper I",
+    "slug": "economics-paper-i",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "optional",
+    "description": "Economics optional subject, Paper I.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
+      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
+    ]
+  },
+  "ECON2": {
+    "name": "Economics Paper II",
+    "slug": "economics-paper-ii",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "optional",
+    "description": "Economics optional subject, Paper II.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
+      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
+    ]
+  },
+  "SOC1": {
+    "name": "Sociology Paper I",
+    "slug": "sociology-paper-i",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "optional",
+    "description": "Sociology optional subject, Paper I.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
+      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
+    ]
+  },
+  "SOC2": {
+    "name": "Sociology Paper II",
+    "slug": "sociology-paper-ii",
+    "maxMarks": 250,
+    "durationMinutes": 180,
+    "paperType": "optional",
+    "description": "Sociology optional subject, Paper II.",
+    "instructions": [
+      "Answer all the questions in the order in which they appear.",
+      "Each question carries the marks indicated against it.",
+      "Write your answers by hand on paper, scan them to a single PDF, and submit using the answer upload tool below.",
+      "The paper is worth 250 marks and must be completed in 3 hours.",
+      "The published question selection is fixed and does not change between attempts."
+    ],
+    "sections": [
+      {"id": "A", "title": "Section A", "instruction": "Answer all 10 questions, 10 marks each.", "questionCount": 10, "marksPerQuestion": 10},
+      {"id": "B", "title": "Section B", "instruction": "Answer all 10 questions, 15 marks each.", "questionCount": 10, "marksPerQuestion": 15}
+    ]
+  }
+}
