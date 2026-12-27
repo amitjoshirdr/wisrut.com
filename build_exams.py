@@ -674,14 +674,30 @@ def build(h, drafts):
             b += "</details>"
 
         # Subjective questions section
-        if ex["subjective_bank"]:
+        published_path = os.path.join(ex["_dir"], "published-papers.json")
+        published = {}
+        if os.path.isfile(published_path):
+            try:
+                with open(published_path, encoding="utf-8-sig") as pf:
+                    published = json.load(pf)
+            except ValueError:
+                published = {}
+        by_id = {r["i"]: r for r in ex["subjective_bank"]}
+        ordered = []
+        for paper, ids in published.items():
+            for qid in ids:
+                if qid in by_id:
+                    ordered.append(by_id[qid])
+        if not ordered:
+            ordered = list(ex["subjective_bank"])
+        if ordered:
             b += "<h2>Written Practice Questions</h2>"
             b += '<p class="small">These are subjective (descriptive) questions. Write your answers by hand on paper, scan them to PDF, and upload using the answer upload tool below.</p>'
             cur_paper = None
             open_details = False
             qnum = 0
             paper_marks = {"ESSAY":250,"GS1":250,"GS2":250,"GS3":250,"GS4":250,"PAPERA":300,"PAPERB":300,"HINLIT1":250,"HINLIT2":250,"PSIR1":250,"PSIR2":250,"PUBAD1":250,"PUBAD2":250,"ECON1":250,"ECON2":250,"SOC1":250,"SOC2":250,"OPT1":250,"OPT2":250}
-            for r in ex["subjective_bank"]:
+            for r in ordered:
                 if r["p"] != cur_paper:
                     if cur_paper is not None:
                         b += "</div></details>"
