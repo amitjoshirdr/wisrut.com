@@ -669,18 +669,11 @@ def _build_essay_page(h, ex, cfg, shell_page):
     b = h.crumbs([("Exam notes", "/exam-notes/"), (ex["name"], "/exam-notes/upsc-mains/"), ("Essay Paper", None)])
     b += "<h1>UPSC Civil Services Mains - Essay Paper</h1>"
     b += '<p class="lead">Two essays, one from SECTION A and one from SECTION B. Each essay is worth 125 marks; the paper is worth 250 marks in 3 hours.</p>'
-    b += ('<div class="essay-paper-entry">'
-          '<div><h3>Fixed published paper</h3>'
-          '<p>The topics are fixed by the administrator. This page does not generate a new paper.</p></div>'
-          '<a class="btn" href="/exam-notes/upsc-mains/">Back to UPSC Mains notes</a>'
-          '</div>')
     b += '<div id="essay-root"></div>'
     b += '<noscript><p class="notice">This paper needs JavaScript. Please turn it on in your browser.</p></noscript>'
     b += '<script>window.ESSAY_DATA = %s;</script>' % _json_in_script(data)
     b += '<script src="/essay-paper.js?v=%s" defer></script>' % essay_ver
     b += '<script src="/answer-upload.js?v=%s" defer></script>' % answer_ver
-    b += ('<p class="small">The published topic selection is fixed. You can change your two selections '
-          'before submitting, but this paper does not generate a new set of topics.</p>')
     write("/exam-notes/upsc-mains/essay/", shell_page(
         "UPSC Mains Essay Paper %s Wisrut" % h.MIDDOT,
         "UPSC Civil Services Mains Essay Paper: 250 marks, 3 hours, two 125-mark essays, "
