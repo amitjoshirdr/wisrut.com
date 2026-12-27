@@ -932,6 +932,30 @@ details.paper-card .paper-marks--qualifying { background: #fdecea; color: #b0002
 .exam-question .exam-q-text { display: block; margin-bottom: 0.15rem; }
 .exam-question .exam-q-marks { color: #6b7280; font-weight: normal; font-size: 0.95rem; }
 .exam-question .exam-q-topic { display: block; margin-top: 0.25rem; color: var(--soft); font-size: 0.85rem; }
+.exam-passage {
+  margin: 0.75rem 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fafafa;
+  line-height: 1.75;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.exam-passage p { margin: 0 0 0.75rem; }
+.exam-passage p:last-child { margin-bottom: 0; }
+.exam-passage[lang="hi"] { font-family: "Noto Sans Devanagari", "Mangal", "Karnabati", "Nirmala UI", sans-serif; }
+.exam-passage[lang="en"] { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.exam-subquestions { margin: 0.5rem 0 0 1.25rem; padding: 0; }
+.exam-subquestion { margin: 0.4rem 0; line-height: 1.5; }
+.exam-sub-q-num { font-weight: 700; color: var(--accent); margin-right: 0.3rem; }
+.exam-sub-marks { color: #6b7280; font-size: 0.95rem; }
+.exam-sub-wordlimit { color: var(--soft); font-size: 0.85rem; }
+.exam-sub-rubric { margin-top: 0.25rem; color: var(--soft); font-size: 0.85rem; }
+@media print {
+  .exam-passage { background: #ffffff; }
+  .exam-section, .exam-question, .exam-subquestion { break-inside: avoid; }
+}
 .exam-answer-tile { margin: 1.5rem 0 1rem; }
 .exam-answer-tile h3 { margin-top: 0; margin-bottom: 0.5rem; font-size: 1.25rem; }
 @media (max-width: 600px) {

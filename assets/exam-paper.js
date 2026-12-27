@@ -103,57 +103,106 @@
       '</div>';
   }
 
+  function passageHtml(text) {
+    var normalized = String(text || "").replace(/\r\n/g, "\n");
+    var blocks = normalized.split(/\n{2,}/);
+    if (blocks.length === 1) blocks = normalized.split(/\n/);
+    return blocks.map(function (block) {
+      var trimmed = block.trim();
+      if (!trimmed) return "";
+      return "<p>" + esc(trimmed) + "</p>";
+    }).join("");
+  }
+
+  function renderQuestion(q, displayNum) {
+    var marks = Number(q.marks);
+    if (!isFinite(marks) || marks <= 0) marks = 0;
+    var type = q.type || "essay";
+    var html = '<div class="exam-question" data-question-id="' + esc(q.id) + '">';
+    html += '<span class="exam-q-num">Q' + displayNum + '.</span> ';
+    html += '<strong class="exam-q-text">' + esc(q.question) + '</strong> ';
+    html += '<span class="exam-q-marks">(' + marks + ' marks)</span>';
+    if (q.topic && !(type !== "essay" && /about\s*\d+\s*words/i.test(q.topic))) {
+      html += '<span class="exam-q-topic">· ' + esc(q.topic) + '</span>';
+    }
+    if (q.passage) {
+      html += '<div class="exam-passage" lang="' + esc(q.language || "en") + '">' + passageHtml(q.passage) + '</div>';
+    }
+    if (q.subQuestions && q.subQuestions.length) {
+      html += '<ol class="exam-subquestions">';
+      q.subQuestions.forEach(function (sub, idx) {
+        var subMarks = Number(sub.marks);
+        if (!isFinite(subMarks) || subMarks <= 0) subMarks = 0;
+        html += '<li class="exam-subquestion"><span class="exam-sub-q-num">(' + (idx + 1) + ')</span> ';
+        html += '<span class="exam-sub-prompt">' + esc(sub.prompt) + '</span> ';
+        html += '<span class="exam-sub-marks">(' + subMarks + ' marks)</span>';
+        if (sub.wordLimit) {
+          html += ' <span class="exam-sub-wordlimit">Word limit: ' + esc(sub.wordLimit) + '</span>';
+        }
+        if (sub.rubric) {
+          html += '<div class="exam-sub-rubric"><strong>Rubric:</strong> ' + esc(sub.rubric) + '</div>';
+        }
+      });
+      html += '</ol>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderSection(section, list, startNum) {
+    var html = '<section class="exam-section" data-exam-section="' + esc(section.id) + '">';
+    html += '<div class="exam-section-head"><h3>' + esc(section.title) + '</h3>';
+    html += '<span>' + esc(section.instruction) + '</span></div>';
+    html += '<div class="exam-section-questions">';
+    list.forEach(function (q, idx) {
+      html += renderQuestion(q, startNum + idx);
+    });
+    html += '</div></section>';
+    return html;
+  }
+
   function questionsHTML(data) {
     var config = data.config || {};
     var questions = data.questions || [];
     var sections = config.sections || [];
     var html = "";
-    var qnum = 0;
+    var numbered = 0;
 
-    if (sections.length > 0) {
-      sections.forEach(function (section) {
-        var sectionQuestions = [];
-        if (section.questionCount) {
-          sectionQuestions = questions.slice(qnum, qnum + section.questionCount);
-          qnum += section.questionCount;
-        } else {
-          sectionQuestions = questions.slice(qnum);
-          qnum = questions.length;
-        }
-        if (sectionQuestions.length === 0) return;
-        html += '<section class="exam-section" data-exam-section="' + esc(section.id) + '">';
-        html += '<div class="exam-section-head"><h3>' + esc(section.title) + '</h3>';
-        html += '<span>' + esc(section.instruction) + '</span></div>';
-        html += '<div class="exam-section-questions">';
-        sectionQuestions.forEach(function (q, idx) {
-          var displayNum = qnum - sectionQuestions.length + idx + 1;
-          var marks = Number(q.marks);
-          if (!isFinite(marks) || marks <= 0) marks = 0;
-          html += '<div class="exam-question" data-question-id="' + esc(q.id) + '">';
-          html += '<span class="exam-q-num">Q' + displayNum + '.</span> ';
-          html += '<strong class="exam-q-text">' + esc(q.question) + '</strong> ';
-          html += '<span class="exam-q-marks">(' + marks + ' marks)</span>';
-          if (q.topic) {
-            html += '<span class="exam-q-topic">· ' + esc(q.topic) + '</span>';
-          }
-          html += '</div>';
-        });
-        html += '</div></section>';
-      });
-    } else {
+    if (sections.length === 0) {
       questions.forEach(function (q, idx) {
-        var marks = Number(q.marks);
-        if (!isFinite(marks) || marks <= 0) marks = 0;
-        html += '<div class="exam-question" data-question-id="' + esc(q.id) + '">';
-        html += '<span class="exam-q-num">Q' + (idx + 1) + '.</span> ';
-        html += '<strong class="exam-q-text">' + esc(q.question) + '</strong> ';
-        html += '<span class="exam-q-marks">(' + marks + ' marks)</span>';
-        if (q.topic) {
-          html += '<span class="exam-q-topic">· ' + esc(q.topic) + '</span>';
-        }
-        html += '</div>';
+        html += renderQuestion(q, idx + 1);
       });
+      return html;
     }
+
+    var grouped = questions.some(function (q) { return q && q.section; });
+    if (grouped) {
+      sections.forEach(function (section) {
+        var list = questions.filter(function (q) { return q.section === section.id; });
+        if (!list.length) return;
+        html += renderSection(section, list, numbered + 1);
+        numbered += list.length;
+      });
+      var unsectioned = questions.filter(function (q) { return !q.section; });
+      if (unsectioned.length) {
+        html += renderSection({ id: "extra", title: "Questions", instruction: "" }, unsectioned, numbered + 1);
+        numbered += unsectioned.length;
+      }
+      return html;
+    }
+
+    sections.forEach(function (section) {
+      var sectionQuestions;
+      if (section.questionCount) {
+        sectionQuestions = questions.slice(numbered, numbered + section.questionCount);
+        numbered += section.questionCount;
+      } else {
+        sectionQuestions = questions.slice(numbered);
+        numbered = questions.length;
+      }
+      if (sectionQuestions.length === 0) return;
+      html += renderSection(section, sectionQuestions, numbered - sectionQuestions.length + 1);
+    });
     return html;
   }
 

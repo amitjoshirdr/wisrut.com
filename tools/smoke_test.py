@@ -68,6 +68,13 @@ def main():
     essay = "/exam-notes/upsc-mains/essay/"
     if os.path.exists(os.path.join(SITE, "exam-notes", "upsc-mains", "essay", "index.html")):
         pages.append(essay)
+    # Dedicated language-paper pages, with expected non-essay sections.
+    paper_pages = {}
+    for slug, secs in (("paper-a-hindi", ("B", "C")), ("paper-b-english", ("B", "C"))):
+        ppath = "/exam-notes/upsc-mains/%s/" % slug
+        if os.path.exists(os.path.join(SITE, "exam-notes", "upsc-mains", slug, "index.html")):
+            pages.append(ppath)
+            paper_pages[ppath] = secs
 
     rc = 0
     with sync_playwright() as p:
@@ -103,6 +110,33 @@ def main():
                 errors.append("evaluate: execution context destroyed (page redirected?)")
             real_errors = [e for e in errors if "cloudflareinsights" not in e and "googlesyndication" not in e
                            and "pagead" not in e and "beacon" not in e]
+            # Dedicated paper pages: assert EXAM_DATA has passage-backed sections.
+            if path in paper_pages:
+                try:
+                    edata = page.evaluate("window.EXAM_DATA")
+                except Exception as e:
+                    edata = None
+                    real_errors.append("EXAM_DATA: %s" % str(e)[:160])
+                if edata:
+                    by_sec = {}
+                    for q in edata.get("questions", []):
+                        by_sec.setdefault(q.get("section"), []).append(q)
+                    for sec in paper_pages[path]:
+                        qs = by_sec.get(sec, [])
+                        if len(qs) != 1:
+                            real_errors.append("section %s has %d question(s)" % (sec, len(qs)))
+                        else:
+                            q = qs[0]
+                            if q.get("type") in ("comprehension", "precis") and not q.get("passage"):
+                                real_errors.append("section %s question has no passage" % sec)
+                            sqs = q.get("subQuestions") or []
+                            try:
+                                ssum = sum(int(s.get("marks", 0)) for s in sqs)
+                            except (TypeError, ValueError):
+                                ssum = -1
+                            if ssum != int(q.get("marks", 0)):
+                                real_errors.append("section %s sub-question marks %d != %d"
+                                                   % (sec, ssum, q.get("marks")))
             ok = (status == 200 and not real_errors and scroll_ok)
             is_test_page = (path == test_page) or (path == upsc) or (path == essay)
             if is_test_page and requests_to_worker:

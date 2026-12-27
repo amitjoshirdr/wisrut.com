@@ -685,6 +685,53 @@ def _build_essay_page(h, ex, cfg, shell_page):
     return "/exam-notes/upsc-mains/essay/"
 
 
+def _load_passages(ex):
+    """Load optional passage/comprehension items keyed by question id.
+
+    Missing or malformed files are non-fatal; they simply mean this build has no
+    extra passage metadata. Existing single-question records keep working.
+    """
+    path = os.path.join(ex["_dir"], "passages.json")
+    if not os.path.isfile(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            data = json.load(f)
+    except ValueError as err:
+        print("WARNING: %s/passages.json is not valid JSON (%s); passages ignored" % (ex["id"], err))
+        return {}
+    if not isinstance(data, dict):
+        print("WARNING: %s/passages.json must contain an object keyed by question id; ignored" % ex["id"])
+        return {}
+    return data
+
+
+def _merge_passage_item(r, meta):
+    """Attach passage metadata to a subjective bank record for serialization."""
+    item = {
+        "id": r["i"],
+        "question": r["q"],
+        "marks": r["m"],
+        "topic": r["t"],
+        "unit_code": r["u"],
+    }
+    if not isinstance(meta, dict):
+        return item
+    item["type"] = meta.get("type", "essay")
+    if meta.get("section"):
+        item["section"] = meta["section"]
+    if meta.get("language"):
+        item["language"] = meta["language"]
+    if meta.get("title"):
+        item["title"] = meta["title"]
+    if meta.get("passage"):
+        item["passage"] = meta["passage"]
+        item["totalMarks"] = meta.get("totalMarks", r["m"])
+    if meta.get("subQuestions") is not None:
+        item["subQuestions"] = meta["subQuestions"]
+    return item
+
+
 def _build_paper_page(h, ex, pcode, pslug, pname, data, shell_page):
     """Write a dedicated examination page for a single UPSC Mains paper."""
     write = h.write
@@ -942,6 +989,7 @@ def build(h, drafts):
 
         # Build dedicated pages for each paper
         if ex["id"] == "upsc-mains":
+            passages = _load_passages(ex)
             all_papers = ["ESSAY", "GS1", "GS2", "GS3", "GS4", "PAPERA", "PAPERB",
                           "HINLIT1", "HINLIT2", "PSIR1", "PSIR2", "PUBAD1", "PUBAD2",
                           "ECON1", "ECON2", "SOC1", "SOC2", "GEO1", "GEO2", "ANTH1", "ANTH2"]
@@ -962,13 +1010,7 @@ def build(h, drafts):
                 for qid in pub_ids:
                     if qid in by_id:
                         r = by_id[qid]
-                        pub_questions.append({
-                            "id": r["i"],
-                            "question": r["q"],
-                            "marks": r["m"],
-                            "topic": r["t"],
-                            "unit_code": r["u"]
-                        })
+                        pub_questions.append(_merge_passage_item(r, passages.get(qid)))
                 is_published = len(pub_questions) > 0
                 exam_id = "UPSCM-" + pcode
                 subject = "UPSC Mains " + pname

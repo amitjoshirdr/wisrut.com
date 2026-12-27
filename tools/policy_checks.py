@@ -12,6 +12,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "docs")
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+
+import check_papers  # noqa: E402
 ALLOWED_SCRIPT_HOSTS = (
     "pagead2.googlesyndication.com",
     "static.cloudflareinsights.com",
@@ -149,6 +152,7 @@ def main():
     checks = [
         ("ugc-net negative marking", check_ugc_net_negative),
         ("upsc prelims negative marking", check_upsc_prelims_negative),
+        ("upsc-mains language papers", check_papers.main),
         ("legacy unchanged", check_legacy_unchanged),
         ("legacy scripts in docs", check_legacy_scripts_in_docs),
         ("docs up to date", check_docs_up_to_date),

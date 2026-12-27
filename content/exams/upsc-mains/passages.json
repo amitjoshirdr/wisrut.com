@@ -1,0 +1,143 @@
+{
+  "UPSCM-PAPERA-SUBJ-001": {
+    "type": "essay",
+    "section": "A",
+    "language": "hi"
+  },
+  "UPSCM-PAPERA-SUBJ-101": {
+    "type": "comprehension",
+    "section": "B",
+    "language": "hi",
+    "title": "इलेक्ट्रिक बसों का संकट",
+    "totalMarks": 60,
+    "passage": "शहरों में वायु प्रदूषण अब सिर्फ़ एक स्वास्थ्य मुद्दा नहीं, बल्कि यात्रा और लागत का मुद्दा भी है। रोज़ की यात्रा में पेट्रोल-डीज़ल वाहनों की भागीदारी कम करने के लिए कई नगरपालिकाएँ इलेक्ट्रिक बसों को प्रोत्साहन दे रही हैं। इस पहल का मुख्य तर्क यह है कि वैद्युत बसें प्रदूषण और शोर दोनों को कम करती हैं और दीर्घ अवधि में चलने-दौड़ने की लागत भी धीमी कर सकती हैं। एक बस जब पैसेंजर भरकर चलती है, तो उससे आने वाले वाहनों की संख्या घटती है; इससे सड़क पर जाम भी कम होने की संभावना बनती है। इसके अलावा वैद्युत चलने से सिलेंडर के धुँआ और तेल की उपलब्धता पर निर्भरता कम होती है, जो ऊर्जा सुरक्षा के लिए फायदेमंद है।\n\nफिर भी इस पहल को सहज मानना सही नहीं। इलेक्ट्रिक बसें महँगी होती हैं और उनके बैटरी के जीवन के साथ-साथ सुरक्षा और मरम्मत के मुद्दे भी आते हैं। चार्जिंग स्टेशनों की उपलब्धता ग्रामीण और कस्बी इलाकों में अब तक सीमित है; यदि यात्रा मार्गों के अनुसार चार्जिंग की व्यवस्था न हो, तो बसें समय पर नहीं लौट सकेंगी और यात्रियों का समय बर्बाद होगा। साथ ही बैटरी निर्माण और उसके निस्संदेह Disposal के लिए नए नियमों की ज़रूरत है, क्योंकि बिना समुच्चय के बैटरी का निपटान पर्यावरण के लिए खतरा बन सकता है। इन चुनौतियों को नज़रअंदाज़ करने के बजाय उन्हें योजना में शामिल करना ज़रूरी है।\n\nनीति का काम बसें खरीदना तक सीमित नहीं होना चाहिए; वह रूटिंग, चार्जिंग, पैसेंजर सुरक्षा और सार्वजनिक परिवहन के अन्य विकल्पों के साथ मिलकर काम करना चाहिए। यदि इलेक्ट्रिक बसें सस्ते और विश्वसनीय मार्गों पर चलें और स्टेशनों का समय सीमित रहे, तो यात्री उन्हें अपनी पहली पसंद बना सकते हैं। इस प्रकार प्रदूषण घटाना केवल तकनीक का प्रश्न नहीं, बल्कि योजना, वित्त पोषण और सेवा गुणवत्ता का संयोजन है। इलेक्ट्रिक बस का सच्चा मूल्यांकन तब होगा जब वह हर दिन यात्रियों की ताकत में बदले, न कि केवल सांचे में दिखे।\n\nयात्री के लिए यह भी ज़रूरी है कि समय सीमा और सेवा की गुणवत्ता साफ़ रहे। जब एक ही स्टेशन पर यात्रा का समय पूर्व से साझा हो और कई रूटों की सेवा नियमित हो, तो लोग विकल्पों की तुलना कर सकेंगे। इस स्थिति में नीति-निर्माता का काम केवल वाहन खरीदना नहीं, बल्कि यात्रा का अनुभव सुधारना होता है: स्वच्छ और सुरक्षित बैठक, सस्ता किराया और पर्याप्त जगह। ये छोटे-छोटे विषय मिलकर उस अनुभव को बनाते हैं जिससे कोई बस को विकल्प नहीं, बल्कि स्वाभाविक विकल्प मानता है।",
+    "subQuestions": [
+      {
+        "id": "UPSCM-PAPERA-SUBJ-101-Q1",
+        "prompt": "संपादकीय का मुख्य तर्क क्या है? उसे स्पष्ट कीजिए।",
+        "marks": 20,
+        "wordLimit": 60,
+        "rubric": "मुख्य तर्क की स्पष्ट पहचान; तर्कों का संक्षिप्त विवरण; स्पष्ट हिन्दी।"
+      },
+      {
+        "id": "UPSCM-PAPERA-SUBJ-101-Q2",
+        "prompt": "संपादकीय में दो सहायक तर्कों को सारांशित कीजिए।",
+        "marks": 20,
+        "wordLimit": 60,
+        "rubric": "दो सार्थक सहायक तर्क; गद्यांश से संबंध; संक्षिप्त प्रस्तुति।"
+      },
+      {
+        "id": "UPSCM-PAPERA-SUBJ-101-Q3",
+        "prompt": "इलेक्ट्रिक बसों को स्थापित करने में बताई गई चुनौतियों में से दो चुनौतियाँ लिखिए।",
+        "marks": 20,
+        "wordLimit": 80,
+        "rubric": "दो प्रासंगिक चुनौतियाँ; गद्यांश के आधार पर व्याख्या; स्पष्ट भाषा।"
+      }
+    ]
+  },
+  "UPSCM-PAPERA-SUBJ-032": {
+    "type": "precis",
+    "section": "C",
+    "language": "hi",
+    "title": "शिक्षा का उद्देश्य",
+    "totalMarks": 60,
+    "passage": "एक अच्छी शिक्षा केवल जानकारी देने का काम नहीं करती; वह व्यक्ति को सोचने, तुलना करने और अपने विचारों को स्पष्ट रूप से व्यक्त करने की क्षमता विकसित करती है। शिक्षा का उद्देश्य पेशेवर तैयारी से केवल आगे नहीं, बल्कि देश के नागरिक के रूप में ज़िम्मेदारी उठाने में भी है। ऐसी शिक्षा विद्यार्थी को विविधता को समझने, बहस में तर्क का उपयोग करने और निर्णय लेने में सतर्क होना सिखाती है। जब शिक्षा स्थिर प्रश्नोत्तरी तक सीमित रह जाए, तो नवाचार की गुंजाइश सिकुड़ जाती है। इसलिए शिक्षण प्रक्रिया में प्रश्न उठाना, अनुसंधान करना और वास्तविक समस्याओं के साथ काम करना शामिल होना चाहिए। इस तरह शिक्षा केवल परीक्षा के लिए नहीं, जीवन के लिए भी काम करती है।",
+    "subQuestions": [
+      {
+        "id": "UPSCM-PAPERA-SUBJ-032-Q1",
+        "prompt": "दिए गए अनुच्छेद का संक्षेपण लगभग 50 शब्दों में लिखिए और उसे उचित शीर्षक दीजिए।",
+        "marks": 50,
+        "wordLimit": 60,
+        "rubric": "मूल विचार की सटीक पकड़; संक्षेप की सीमा का पालन; स्वयं के शब्दों में लेखन; उपयुक्त शीर्षक।"
+      },
+      {
+        "id": "UPSCM-PAPERA-SUBJ-032-Q2",
+        "prompt": "अनुच्छेद के दो मुख्य तर्कों को सूचीबद्ध कीजिए।",
+        "marks": 10,
+        "wordLimit": 40,
+        "rubric": "स्पष्ट दो तर्क; अनुच्छेद से संबंध; संक्षिप्त प्रस्तुति।"
+      }
+    ]
+  },
+  "UPSCM-PAPERB-SUBJ-001": {
+    "type": "essay",
+    "section": "A",
+    "language": "en"
+  },
+  "UPSCM-PAPERB-SUBJ-101": {
+    "type": "comprehension",
+    "section": "B",
+    "language": "en",
+    "title": "Ride Sharing and the City",
+    "totalMarks": 60,
+    "passage": "Cities move millions of people every day, and most of that movement depends on vehicles that carry only a handful of passengers at a time. Ride sharing promises to change that math. By letting several people share one trip, it can reduce the number of cars on the road, lower emissions and make better use of the space that streets already occupy. Supporters argue that a shared ride is cheaper than a private one and more efficient than an empty bus seat. For many commuters, the appeal is simple: a predictable cost, a shorter wait and a seat that does not require a separate trip.\n\nThe reality is more complicated. Ride sharing works best when demand is dense and routes overlap; in spread-out suburbs, a shared car may still spend much of its time driving between passengers. Drivers may prefer trips that pay well, which can push service away from late shifts or low-income areas. If platforms compete mainly on price, they may struggle to cover the real cost of vehicles, insurance and maintenance. And if shared rides simply replace trips that would have happened by bus, the environmental gain can be small or even negative. The promise depends on how the service is designed, not on the idea alone.\n\nCities therefore need rules and investment, not just apps. Dedicated lanes, clear pickup zones and fair pricing can make shared rides more reliable. Public transport should remain the backbone of mobility, with ride sharing filling gaps rather than replacing it. Data from shared services can help planners understand where demand is strongest and where service is missing. The goal should be a system in which a shared car, a bus and a bicycle work together, not a race to replace one with another. When ride sharing is treated as part of a broader network, it can make the city cleaner and more affordable; when it is treated as a standalone product, it may only rearrange the traffic.\n\nFinally, the benefits depend on the details. A shared ride should be priced so that it is affordable without making the service unsustainable; a schedule should be reliable enough that people can plan around it; and drivers should be paid enough to keep the service running. Cities can help by making shared vehicles easier to use in crowded areas and by requiring clear data on where service is offered. None of this is glamorous, but it is what turns an idea into a daily choice. The test of ride sharing is not how many people sign up on the first day, but whether a family, a student and a late-shift worker can each find a workable way to get where they need to go.",
+    "subQuestions": [
+      {
+        "id": "UPSCM-PAPERB-SUBJ-101-Q1",
+        "prompt": "What is the central argument of the article? State it in your own words.",
+        "marks": 20,
+        "wordLimit": 80,
+        "rubric": "Clear central argument; accurate paraphrase; coherent wording."
+      },
+      {
+        "id": "UPSCM-PAPERB-SUBJ-101-Q2",
+        "prompt": "Identify two supporting points the article uses to develop its argument.",
+        "marks": 20,
+        "wordLimit": 80,
+        "rubric": "Two relevant supporting points; accurate explanation; textual grounding."
+      },
+      {
+        "id": "UPSCM-PAPERB-SUBJ-101-Q3",
+        "prompt": "Explain one condition under which ride sharing may fail to reduce traffic or emissions.",
+        "marks": 20,
+        "wordLimit": 80,
+        "rubric": "Accurate condition; clear reasoning; connection to the article."
+      }
+    ]
+  },
+  "UPSCM-PAPERB-SUBJ-003": {
+    "type": "grammar",
+    "section": "C",
+    "language": "en",
+    "title": "Grammar Practice",
+    "totalMarks": 60,
+    "subQuestions": [
+      {
+        "id": "UPSCM-PAPERB-SUBJ-003-Q1",
+        "prompt": "Correct the sentence: Neither of the officers were present.",
+        "marks": 10,
+        "rubric": "Subject-verb agreement; correct singular or plural form."
+      },
+      {
+        "id": "UPSCM-PAPERB-SUBJ-003-Q2",
+        "prompt": "Fill in the blank: She has been living here ___ 2015.",
+        "marks": 10,
+        "rubric": "Correct preposition of time."
+      },
+      {
+        "id": "UPSCM-PAPERB-SUBJ-003-Q3",
+        "prompt": "Change into passive voice: The committee approved the proposal.",
+        "marks": 10,
+        "rubric": "Correct passive form; tense preserved."
+      },
+      {
+        "id": "UPSCM-PAPERB-SUBJ-003-Q4",
+        "prompt": "Combine using 'although': He was ill. He attended the meeting.",
+        "marks": 10,
+        "rubric": "Correct subordinate clause; meaning preserved."
+      },
+      {
+        "id": "UPSCM-PAPERB-SUBJ-003-Q5",
+        "prompt": "Correct: 'The furnitures in the office are new.'",
+        "marks": 10,
+        "rubric": "Uncountable noun; correct verb agreement."
+      },
+      {
+        "id": "UPSCM-PAPERB-SUBJ-003-Q6",
+        "prompt": "Rewrite without changing meaning, beginning 'Unless': If you do not apply now, you will miss the deadline.",
+        "marks": 10,
+        "rubric": "Correct conditional; meaning preserved."
+      }
+    ]
+  }
+}
