@@ -77,13 +77,13 @@
       ' data-topic-id="' + esc(topicId) + '"' +
       ' data-exam-id="' + esc(EXAM_ID) + '"' +
       ' data-attempt-id="' + esc(attemptId) + '">' +
-      '<h3>Essay ' + number + ' · Section ' + esc(section) + ' · ' + per + ' marks</h3>' +
+      '<h3>Submit your Answers</h3>' +
       '<section class="answer-upload" data-topic="" data-topic-id="" data-section="' + esc(section) + '"' +
       ' data-essay-number="' + number + '" data-exam-id="' + esc(EXAM_ID) + '"' +
       ' data-attempt-id="" data-subject="UPSC Essay">' +
       '<h2>Submit your handwritten answers</h2>' +
       '<ol class="answer-upload-steps">' +
-      "<li>Write Essay " + number + " by hand on paper.</li>" +
+      "<li>Write your Essays by hand on the paper.</li>" +
       "<li>Scan it to a single PDF using a PDF scanner app.</li>" +
       "<li>Upload the PDF here.</li>" +
       "<li>Share the PDF on WhatsApp to +91 83848 49799 or email it to wisdomroots@outlook.com.</li>" +
