@@ -763,17 +763,40 @@ def build_notes(notes, tree, urls):
 # Home and info pages
 # ---------------------------------------------------------------------------
 def build_home(notes):
-    body = "<h1>Ace your Exams</h1>"
-    body += '<p class="lead">Study, practise, and stay current—all in one place.</p>'
-    body += '<div class="cards">'
-    body += '<a class="card" href="/notes/"><strong>Notes</strong><span>Exam, university and school notes</span></a>'
-    body += '<a class="card" href="/tests/"><strong>Test yourself</strong><span>Timed practice tests with explanations</span></a>'
-    body += '<a class="card" href="/current-affairs/"><strong>Current affairs</strong><span>Daily brief for exam preparation</span></a>'
-    body += '<a class="card" href="/search/"><strong>Search</strong><span>Ask a question, get an AI answer</span></a>'
+    body = "<h1>Welcome to Wisrut</h1>"
+    body += '<p class="lead">Choose who is logging in.</p>'
+    body += '<div class="login-tiles">'
+    body += ('<a class="login-tile tile-student" href="/notes/">'
+             '<span class="login-tile-mark">S</span><h2>Student</h2>'
+             '<p>Open your notes, tests and current affairs.</p></a>')
+    body += ('<a class="login-tile tile-teacher" href="/teacher/">'
+             '<span class="login-tile-mark">T</span><h2>Teacher</h2>'
+             '<p>A blank page &mdash; your content comes here.</p></a>')
+    body += ('<a class="login-tile tile-institution" href="/institution/">'
+             '<span class="login-tile-mark">I</span><h2>Institution</h2>'
+             '<p>A blank page &mdash; your content comes here.</p></a>')
     body += "</div>"
-    write("/", shell("Wisrut %s Ace your Exams" % MIDDOT,
-                     "Free exam notes and guides that follow your syllabus, AI answers for your doubts, and daily current affairs, for college students in India.",
+    write("/", shell("Welcome %s Wisrut" % MIDDOT,
+                     "Choose who is logging in: a student goes straight to notes and tests, while a teacher or an institution gets a blank session page.",
                      body, "/"))
+
+
+def blank_session(path, title, desc, role):
+    """Blank session page for Teacher and Institution (content added later)."""
+    inner = ("<p>Welcome, %s. Your session page is ready.</p>" % e(role))
+    inner += "<p>This page is blank for now. Your content will be added here later.</p>"
+    inner += '<p><a class="btn" href="/">Choose who is logging in</a></p>'
+    doc(path, title, desc, inner)
+
+
+def build_teacher():
+    blank_session("/teacher/", "Teacher session",
+                  "Teacher login session on Wisrut.", "Teacher")
+
+
+def build_institution():
+    blank_session("/institution/", "Institution session",
+                  "Institution login session on Wisrut.", "Institution")
 
 
 def build_school_notes():
@@ -996,7 +1019,7 @@ def write_support_files(urls):
 
     fixed = ["/", "/notes/", "/notes/university/", "/current-affairs/", "/search/", "/support/", "/about/",
              "/contact/", "/report/", "/privacy/", "/terms/", "/for-business/",
-             "/exam-notes/", "/tests/"]
+             "/exam-notes/", "/tests/", "/teacher/", "/institution/"]
     seen = set()
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
     xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -1046,6 +1069,8 @@ def main():
     urls = []
 
     build_home(notes)
+    build_teacher()
+    build_institution()
     build_school_notes()
     convert_app("margo.html", "Current affairs for exams %s Margo on Wisrut" % MIDDOT,
                 "Daily exam-focused current affairs for competitive exams, in one quick scroll.",
