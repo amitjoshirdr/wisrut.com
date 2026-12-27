@@ -821,7 +821,12 @@ def build(h, drafts):
             b += '<p class="mobile-status" role="status" aria-live="polite"></p>'
             b += '</div>'
 
-        b += "<h2>Syllabus</h2>"
+        b += '<div class="syllabus-collapse">'
+        b += '<button type="button" class="syllabus-toggle" aria-expanded="false" aria-controls="syllabus-content">'
+        b += '<span class="syllabus-toggle-label">Syllabus</span>'
+        b += '<span class="syllabus-toggle-btn">+ View Syllabus</span>'
+        b += '</button>'
+        b += '<div id="syllabus-content" class="syllabus-content" hidden>'
         if ex.get("syllabus_note"):
             b += '<p class="small">%s</p>' % e(ex["syllabus_note"])
         cur_paper = cur_unit = None
@@ -854,6 +859,11 @@ def build(h, drafts):
             b += "</ul>"
         if open_details:
             b += "</details>"
+        b += '</div>'
+        b += '</div>'
+        b += '<script>'
+        b += '(function(){var btn=document.querySelector(".syllabus-toggle");var content=document.getElementById("syllabus-content");if(!btn||!content)return;btn.addEventListener("click",function(){var expanded=btn.getAttribute("aria-expanded")==="true";btn.setAttribute("aria-expanded",String(!expanded));content.hidden=expanded;var label=btn.querySelector(".syllabus-toggle-btn");if(label)label.textContent=expanded?"+ View Syllabus":"- Hide Syllabus";});})();'
+        b += '</script>'
 
         # Subjective questions section
         essay_cfg = _essay_config(ex) if ex["id"] == "upsc-mains" else None
