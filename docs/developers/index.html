@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="google-adsense-account" content="ca-pub-8690358052933130">
 <link rel="canonical" href="https://wisrut.com/developers/">
-<link rel="stylesheet" href="/site.css?v=8f9da01e">
+<link rel="stylesheet" href="/site.css?v=5fc5bfd9">
 </head>
 <body>
 <header class="top">
@@ -121,6 +121,32 @@
 </div>
 </div>
 <iframe id="p-frame" class="preview" sandbox="allow-scripts allow-modals" title="Preview of the file so far" hidden></iframe>
+</section>
+
+<section id="dev-panel-essay" class="dev-panel" hidden>
+<h2>UPSC Mains Essay Paper</h2>
+<p class="meta">Fix the 250-mark, 3-hour Essay paper: two 125-mark essays, one topic from SECTION A and one from SECTION B. The published topics stay fixed. There is no option to generate a new paper. The static site cannot write this file, so download the JSON, replace the source file, rebuild and commit.</p>
+<div class="dev-grid">
+<div class="dev-field"><label for="essay-title">Paper title</label><input id="essay-title" type="text"></div>
+<div class="dev-field"><label for="essay-max">Maximum marks</label><input id="essay-max" type="number" min="1"></div>
+<div class="dev-field"><label for="essay-minutes">Duration minutes</label><input id="essay-minutes" type="number" min="1"></div>
+<div class="dev-field"><label for="essay-essays">Essays</label><input id="essay-essays" type="number" min="1"></div>
+<div class="dev-field"><label for="essay-per">Marks per essay</label><input id="essay-per" type="number" min="1"></div>
+</div>
+<div class="dev-grid">
+<div class="dev-field"><label for="essay-a-title">Section A title</label><input id="essay-a-title" type="text"></div>
+<div class="dev-field"><label for="essay-b-title">Section B title</label><input id="essay-b-title" type="text"></div>
+</div>
+<div class="dev-field"><label for="essay-a-topics">Section A topic IDs (one per line)</label><textarea id="essay-a-topics" rows="6" spellcheck="false"></textarea></div>
+<div class="dev-field"><label for="essay-b-topics">Section B topic IDs (one per line)</label><textarea id="essay-b-topics" rows="6" spellcheck="false"></textarea></div>
+<p id="essay-status" class="meta" role="status"></p>
+<div id="essay-preview-wrap" hidden><h3>Preview</h3><iframe id="essay-preview" class="preview" sandbox="allow-scripts allow-modals allow-same-origin" title="Essay paper preview"></iframe></div>
+<div class="dev-actions">
+<button type="button" class="btn" id="essay-load">Load paper</button>
+<button type="button" class="btn" id="essay-preview-btn">Preview</button>
+<button type="button" class="btn" id="essay-download">Download essay-paper.json</button>
+<button type="button" class="btn" id="essay-publish">Copy publish steps</button>
+</div>
 </section>
 
 <section id="dev-panel-stats" class="dev-panel" hidden>
@@ -239,6 +265,7 @@
     { id: "search", title: "Free search", text: "A web answer with sources.", color: "blue" },
     { id: "free", title: "Build anything", text: "A page, code or a handout.", color: "amber" },
     { id: "parts", title: "Build in parts", text: "A big page, one part at a time.", color: "violet" },
+    { id: "essay", title: "Edit Essay Paper", text: "Fix the 250-mark UPSC Essay paper.", color: "rose", owner: true },
     { id: "stats", title: "Web Analytics", text: "Traffic, engagement and reliability.", color: "rose", owner: true }
   ];
   var COLORS = { green: "Green", blue: "Blue", amber: "Amber", rose: "Rose", violet: "Violet", grey: "Grey" };
@@ -324,7 +351,7 @@
 
   function say(t, bad) { var m = $("dev-msg"); m.textContent = t; m.className = bad ? "dev-bad" : "meta"; }
 
-  var names = ["note", "search", "free", "parts", "stats"];
+  var names = ["note", "search", "free", "parts", "essay", "stats"];
   function showHome() {
     $("dev-tool").hidden = true; $("dev-home").hidden = false;
     $("dev-app").classList.remove("parts-mode");
@@ -337,6 +364,7 @@
     for (var i = 0; i < names.length; i++) $("dev-panel-" + names[i]).hidden = names[i] !== name;
     say("", false);
     if (name === "stats") loadStats();
+    if (name === "essay") essayLoad();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
   $("dev-back").addEventListener("click", showHome);
@@ -676,6 +704,144 @@
       setBusy(false); st.className = "dev-bad"; st.textContent = "Could not reach the server. Try again.";
     });
   }
+
+  var essayTopics = {};
+
+  function essayVal(id) { return ($(id).value || "").trim(); }
+  function essayNum(id) { var n = Number(essayVal(id)); return isFinite(n) ? n : 0; }
+  function essayStatus(msg, bad) {
+    var s = $("essay-status");
+    if (!s) return;
+    s.textContent = msg || "";
+    s.className = bad ? "dev-bad" : "meta";
+  }
+  function essayIds(text) {
+    return text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function essaySaveFile(name, text) {
+    var blob = new Blob([text], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+  function essayEnsureScript() {
+    if (window.WisrutEssay) return Promise.resolve();
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = "/essay-paper.js";
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error("Could not load /essay-paper.js.")); };
+      document.head.appendChild(s);
+    });
+  }
+  function essayLoad() {
+    essayStatus("Loading /essay-paper.json and /developers/essay-questions.json...");
+    Promise.all([
+      fetch("/essay-paper.json", { cache: "no-cache" }),
+      fetch("/developers/essay-questions.json", { cache: "no-cache" })
+    ]).then(function (res) {
+      if (!res[0].ok) throw new Error("Could not load /essay-paper.json (" + res[0].status + ").");
+      if (!res[1].ok) throw new Error("Could not load /developers/essay-questions.json (" + res[1].status + ").");
+      return Promise.all([res[0].json(), res[1].json()]);
+    }).then(function (pair) {
+      var cfg = pair[0], data = pair[1];
+      essayTopics = {};
+      (data.questions || []).forEach(function (q) { essayTopics[q.id] = q; });
+      $("essay-title").value = cfg.title || "";
+      $("essay-max").value = cfg.maxMarks == null ? "" : cfg.maxMarks;
+      $("essay-minutes").value = cfg.durationMinutes == null ? "" : cfg.durationMinutes;
+      $("essay-essays").value = cfg.essays == null ? "" : cfg.essays;
+      $("essay-per").value = cfg.marksPerEssay == null ? "" : cfg.marksPerEssay;
+      var a = (cfg.sections || []).filter(function (s) { return s.id === "A"; })[0];
+      var b = (cfg.sections || []).filter(function (s) { return s.id === "B"; })[0];
+      $("essay-a-title").value = a ? a.title : "SECTION A";
+      $("essay-b-title").value = b ? b.title : "SECTION B";
+      $("essay-a-topics").value = a ? (a.topics || []).join("\n") : "";
+      $("essay-b-topics").value = b ? (b.topics || []).join("\n") : "";
+      essayStatus("Loaded. Check the topic IDs, then preview or download the updated paper.");
+    }).catch(function (err) {
+      essayStatus(String((err && err.message) || err), true);
+    });
+  }
+  function essayBuildConfig() {
+    var cfg = {
+      code: "ESSAY",
+      title: essayVal("essay-title"),
+      maxMarks: essayNum("essay-max"),
+      durationMinutes: essayNum("essay-minutes"),
+      essays: essayNum("essay-essays"),
+      marksPerEssay: essayNum("essay-per"),
+      published: true,
+      sections: [
+        { id: "A", title: essayVal("essay-a-title") || "SECTION A", instruction: "Choose ONE topic from SECTION A.", topics: essayIds($("essay-a-topics").value) },
+        { id: "B", title: essayVal("essay-b-title") || "SECTION B", instruction: "Choose ONE topic from SECTION B.", topics: essayIds($("essay-b-topics").value) }
+      ]
+    };
+    var problems = [];
+    if (cfg.maxMarks !== 250) problems.push("maxMarks must be 250");
+    if (cfg.durationMinutes !== 180) problems.push("durationMinutes must be 180");
+    if (cfg.essays !== 2) problems.push("essays must be 2");
+    if (cfg.marksPerEssay !== 125) problems.push("marksPerEssay must be 125");
+    if (!cfg.sections[0].topics.length) problems.push("Section A needs at least one topic");
+    if (!cfg.sections[1].topics.length) problems.push("Section B needs at least one topic");
+    var seen = {};
+    cfg.sections.forEach(function (s) {
+      s.topics.forEach(function (id) {
+        if (seen[id]) problems.push("topic " + id + " appears twice");
+        seen[id] = true;
+        if (!essayTopics[id]) problems.push("unknown topic ID " + id);
+      });
+    });
+    if (problems.length) { essayStatus("Cannot build: " + problems.join("; "), true); return null; }
+    return cfg;
+  }
+  function essayPreview() {
+    var cfg = essayBuildConfig();
+    if (!cfg) return;
+    essayEnsureScript().then(function () {
+      var wrap = $("essay-preview-wrap");
+      if (wrap) wrap.hidden = false;
+      var frame = $("essay-preview");
+      frame.hidden = false;
+      frame.srcdoc = window.WisrutEssay.documentFor({ config: cfg, topics: essayTopics });
+      essayStatus("Preview opened. Check the paper, then download the JSON if it is right.");
+    }).catch(function (err) {
+      essayStatus(String((err && err.message) || err), true);
+    });
+  }
+  function essayDownload() {
+    var cfg = essayBuildConfig();
+    if (!cfg) return;
+    essaySaveFile("essay-paper.json", JSON.stringify(cfg, null, 2) + "\n");
+    essayStatus("Downloaded essay-paper.json. Replace the source file, run `python build.py`, then commit and push the rebuilt docs/ folder.");
+  }
+  function essayCopyPublish() {
+    var cfg = essayBuildConfig();
+    if (!cfg) return;
+    var text = "1. Replace content/exams/upsc-mains/essay-paper.json with the downloaded JSON.\n" +
+      "2. Run: python build.py\n" +
+      "3. Check /exam-notes/upsc-mains/essay/ and the admin JSON files.\n" +
+      "4. Commit and push the source file and the rebuilt docs/ folder.\n" +
+      "Do not add a button that generates a new paper. The published topics stay fixed.";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        essayStatus("Publish steps copied.");
+      }, function () {
+        essayStatus(text, false);
+      });
+    } else {
+      essayStatus(text, false);
+    }
+  }
+  $("essay-load").addEventListener("click", essayLoad);
+  $("essay-preview-btn").addEventListener("click", essayPreview);
+  $("essay-download").addEventListener("click", essayDownload);
+  $("essay-publish").addEventListener("click", essayCopyPublish);
 
   $("dev-run-note").addEventListener("click", function () { run("note", buildNotePrompt(), 8000); });
   $("dev-run-search").addEventListener("click", function () { run("search", val("s-query"), 3000); });

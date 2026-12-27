@@ -65,6 +65,9 @@ def main():
     upsc = "/exam-notes/upsc-mains/"
     if os.path.exists(os.path.join(SITE, "exam-notes", "upsc-mains", "index.html")):
         pages.append(upsc)
+    essay = "/exam-notes/upsc-mains/essay/"
+    if os.path.exists(os.path.join(SITE, "exam-notes", "upsc-mains", "essay", "index.html")):
+        pages.append(essay)
 
     rc = 0
     with sync_playwright() as p:
@@ -101,7 +104,7 @@ def main():
             real_errors = [e for e in errors if "cloudflareinsights" not in e and "googlesyndication" not in e
                            and "pagead" not in e and "beacon" not in e]
             ok = (status == 200 and not real_errors and scroll_ok)
-            is_test_page = (path == test_page) or (path == upsc)
+            is_test_page = (path == test_page) or (path == upsc) or (path == essay)
             if is_test_page and requests_to_worker:
                 ok = False
                 real_errors.append("request to %s" % WORKER_HOST)

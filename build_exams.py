@@ -529,6 +529,169 @@ def _answer_upload_markup(e, topic, require_topic=False, mobile="", subject=""):
     return marker
 
 
+def _essay_marks(text):
+    """A question's marks as a number, falling back to 125."""
+    try:
+        marks = float(text)
+    except (TypeError, ValueError):
+        return 125.0
+    if marks.is_integer():
+        return int(marks)
+    return marks
+
+
+def _essay_int(value, default=None):
+    """An integer config value, or default when it is not a number."""
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def _essay_config(ex):
+    """Load and validate the fixed Essay paper config, or return None."""
+    path = os.path.join(ex["_dir"], "essay-paper.json")
+    if not os.path.isfile(path):
+        print("WARNING: %s/essay-paper.json is missing; the dedicated Essay paper is not built" % ex["id"])
+        return None
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            cfg = json.load(f)
+    except ValueError as err:
+        print("WARNING: %s/essay-paper.json is not valid JSON (%s); skipped" % (ex["id"], err))
+        return None
+    problems = []
+    if cfg.get("code") != "ESSAY":
+        problems.append("code must be ESSAY")
+    if _essay_int(cfg.get("maxMarks")) != 250:
+        problems.append("maxMarks must be 250")
+    if _essay_int(cfg.get("durationMinutes")) != 180:
+        problems.append("durationMinutes must be 180")
+    if _essay_int(cfg.get("essays")) != 2:
+        problems.append("essays must be 2")
+    if _essay_int(cfg.get("marksPerEssay")) != 125:
+        problems.append("marksPerEssay must be 125")
+    if cfg.get("published") is not True:
+        problems.append("published must be true")
+    sections = cfg.get("sections")
+    if not isinstance(sections, list) or len(sections) != 2 or not all(isinstance(s, dict) for s in sections):
+        problems.append("sections must be a list of two objects")
+        sections = []
+    else:
+        if [s.get("id") for s in sections] != ["A", "B"]:
+            problems.append("section ids must be A and B")
+    bank = {r["i"]: r for r in ex["subjective_bank"] if r["p"] == "ESSAY"}
+    seen = set()
+    for section in sections:
+        if not isinstance(section, dict):
+            problems.append("a section is not an object")
+            continue
+        topics = section.get("topics")
+        if not isinstance(topics, list) or not topics:
+            problems.append("section %s needs at least one topic" % section.get("id"))
+            continue
+        for qid in topics:
+            if qid not in bank:
+                problems.append("unknown essay topic %s" % qid)
+            elif qid in seen:
+                problems.append("topic %s appears in more than one section" % qid)
+            seen.add(qid)
+    if problems:
+        print("WARNING: %s/essay-paper.json is invalid: %s; the dedicated Essay paper is not built"
+              % (ex["id"], "; ".join(problems)))
+        return None
+    return cfg
+
+
+def _essay_topics(ex, cfg):
+    """The published topic records, keyed by question id, for the paper page."""
+    bank = {r["i"]: r for r in ex["subjective_bank"] if r["p"] == "ESSAY"}
+    topics = {}
+    for section in cfg["sections"]:
+        for qid in section["topics"]:
+            r = bank[qid]
+            topics[qid] = {
+                "id": qid,
+                "question": r["q"],
+                "theme": r["t"],
+                "marks": _essay_marks(r["m"]),
+                "unit_code": r["u"],
+                "status": r["s"],
+            }
+    return topics
+
+
+def _essay_developer_json(ex, cfg):
+    """All Essay records, with the fixed paper's sections and published flags."""
+    sections = cfg.get("sections", [])
+    published = set()
+    for section in sections:
+        published.update(section.get("topics", []))
+    questions = []
+    for r in sorted((x for x in ex["subjective_bank"] if x["p"] == "ESSAY"), key=lambda x: x["i"]):
+        questions.append({
+            "id": r["i"],
+            "paper": r["p"],
+            "unit_code": r["u"],
+            "topic": r["t"],
+            "question": r["q"],
+            "marks": _essay_marks(r["m"]),
+            "status": r["s"],
+            "difficulty": r["d"],
+            "sections": [s.get("id") for s in sections if r["i"] in s.get("topics", [])],
+            "published": r["i"] in published,
+        })
+    return {
+        "examId": ex["id"],
+        "paperCode": "ESSAY",
+        "title": cfg.get("title"),
+        "maxMarks": cfg.get("maxMarks"),
+        "durationMinutes": cfg.get("durationMinutes"),
+        "essays": cfg.get("essays"),
+        "marksPerEssay": cfg.get("marksPerEssay"),
+        "published": cfg.get("published"),
+        "sections": sections,
+        "questions": questions,
+    }
+
+
+def _build_essay_page(h, ex, cfg, shell_page):
+    """Write the fixed Essay paper page and the developer/admin JSON files."""
+    write = h.write
+    topics = _essay_topics(ex, cfg)
+    data = {"config": cfg, "topics": topics}
+    essay_js = open(os.path.join(h.ROOT, "assets", "essay-paper.js"), encoding="utf-8").read()
+    write("/essay-paper.js", essay_js)
+    essay_ver = hashlib.md5(essay_js.encode("utf-8")).hexdigest()[:8]
+    answer_js = open(os.path.join(h.ROOT, "assets", "answer-upload.js"), encoding="utf-8").read()
+    write("/answer-upload.js", answer_js)
+    answer_ver = hashlib.md5(answer_js.encode("utf-8")).hexdigest()[:8]
+    b = h.crumbs([("Exam notes", "/exam-notes/"), (ex["name"], "/exam-notes/upsc-mains/"), ("Essay Paper", None)])
+    b += "<h1>UPSC Civil Services Mains - Essay Paper</h1>"
+    b += '<p class="lead">Two essays, one from SECTION A and one from SECTION B. Each essay is worth 125 marks; the paper is worth 250 marks in 3 hours.</p>'
+    b += ('<div class="essay-paper-entry">'
+          '<div><h3>Fixed published paper</h3>'
+          '<p>The topics are fixed by the administrator. This page does not generate a new paper.</p></div>'
+          '<a class="btn" href="/exam-notes/upsc-mains/">Back to UPSC Mains notes</a>'
+          '</div>')
+    b += '<div id="essay-root"></div>'
+    b += '<noscript><p class="notice">This paper needs JavaScript. Please turn it on in your browser.</p></noscript>'
+    b += '<script>window.ESSAY_DATA = %s;</script>' % _json_in_script(data)
+    b += '<script src="/essay-paper.js?v=%s" defer></script>' % essay_ver
+    b += '<script src="/answer-upload.js?v=%s" defer></script>' % answer_ver
+    b += ('<p class="small">The published topic selection is fixed. You can change your two selections '
+          'before submitting, but this paper does not generate a new set of topics.</p>')
+    write("/exam-notes/upsc-mains/essay/", shell_page(
+        "UPSC Mains Essay Paper %s Wisrut" % h.MIDDOT,
+        "UPSC Civil Services Mains Essay Paper: 250 marks, 3 hours, two 125-mark essays, "
+        "one from Section A and one from Section B.",
+        b, "/exam-notes/upsc-mains/essay/", "/exam-notes/"))
+    write("/essay-paper.json", json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
+    write("/developers/essay-questions.json",
+          json.dumps(_essay_developer_json(ex, cfg), ensure_ascii=False, indent=2) + "\n")
+    return "/exam-notes/upsc-mains/essay/"
+
+
 def build(h, drafts):
     """Write /exam-notes/, /tests/ and the data files. Returns the list of public paths."""
     e, write, shell, crumbs, slug, mid = h.e, h.write, h.shell, h.crumbs, h.slug, h.MIDDOT
@@ -674,6 +837,7 @@ def build(h, drafts):
             b += "</details>"
 
         # Subjective questions section
+        essay_cfg = _essay_config(ex) if ex["id"] == "upsc-mains" else None
         published_path = os.path.join(ex["_dir"], "published-papers.json")
         published = {}
         if os.path.isfile(published_path):
@@ -686,6 +850,8 @@ def build(h, drafts):
         ordered = []
         for paper, ids in published.items():
             for qid in ids:
+                if essay_cfg and paper == "ESSAY":
+                    continue
                 if qid in by_id:
                     ordered.append(by_id[qid])
         if not ordered:
@@ -693,6 +859,13 @@ def build(h, drafts):
         if ordered:
             b += "<h2>Written Practice Questions</h2>"
             b += '<p class="small">These are subjective (descriptive) questions. Write your answers by hand on paper, scan them to PDF, and upload using the answer upload tool below.</p>'
+            if essay_cfg:
+                b += ('<div class="essay-paper-entry">'
+                      '<div><h3>UPSC Mains Essay Paper</h3>'
+                      '<p>250 marks &middot; 3 hours &middot; two essays of 125 marks. '
+                      'Choose one topic from SECTION A and one from SECTION B.</p></div>'
+                      '<a class="btn" href="/exam-notes/upsc-mains/essay/">Open the fixed Essay paper</a>'
+                      '</div>')
             cur_paper = None
             open_details = False
             qnum = 0
@@ -736,6 +909,8 @@ def build(h, drafts):
               "%s: exam pattern, syllabus and short notes, with practice tests." % ex["name"],
               b + page_scripts, base, "/exam-notes/"))
         urls.append(base)
+        if essay_cfg:
+            urls.append(_build_essay_page(h, ex, essay_cfg, shell_page))
 
         # Topic notes
         for i, r in enumerate(note_rows):

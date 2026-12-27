@@ -104,6 +104,32 @@
 <iframe id="p-frame" class="preview" sandbox="allow-scripts allow-modals" title="Preview of the file so far" hidden></iframe>
 </section>
 
+<section id="dev-panel-essay" class="dev-panel" hidden>
+<h2>UPSC Mains Essay Paper</h2>
+<p class="meta">Fix the 250-mark, 3-hour Essay paper: two 125-mark essays, one topic from SECTION A and one from SECTION B. The published topics stay fixed. There is no option to generate a new paper. The static site cannot write this file, so download the JSON, replace the source file, rebuild and commit.</p>
+<div class="dev-grid">
+<div class="dev-field"><label for="essay-title">Paper title</label><input id="essay-title" type="text"></div>
+<div class="dev-field"><label for="essay-max">Maximum marks</label><input id="essay-max" type="number" min="1"></div>
+<div class="dev-field"><label for="essay-minutes">Duration minutes</label><input id="essay-minutes" type="number" min="1"></div>
+<div class="dev-field"><label for="essay-essays">Essays</label><input id="essay-essays" type="number" min="1"></div>
+<div class="dev-field"><label for="essay-per">Marks per essay</label><input id="essay-per" type="number" min="1"></div>
+</div>
+<div class="dev-grid">
+<div class="dev-field"><label for="essay-a-title">Section A title</label><input id="essay-a-title" type="text"></div>
+<div class="dev-field"><label for="essay-b-title">Section B title</label><input id="essay-b-title" type="text"></div>
+</div>
+<div class="dev-field"><label for="essay-a-topics">Section A topic IDs (one per line)</label><textarea id="essay-a-topics" rows="6" spellcheck="false"></textarea></div>
+<div class="dev-field"><label for="essay-b-topics">Section B topic IDs (one per line)</label><textarea id="essay-b-topics" rows="6" spellcheck="false"></textarea></div>
+<p id="essay-status" class="meta" role="status"></p>
+<div id="essay-preview-wrap" hidden><h3>Preview</h3><iframe id="essay-preview" class="preview" sandbox="allow-scripts allow-modals allow-same-origin" title="Essay paper preview"></iframe></div>
+<div class="dev-actions">
+<button type="button" class="btn" id="essay-load">Load paper</button>
+<button type="button" class="btn" id="essay-preview-btn">Preview</button>
+<button type="button" class="btn" id="essay-download">Download essay-paper.json</button>
+<button type="button" class="btn" id="essay-publish">Copy publish steps</button>
+</div>
+</section>
+
 <section id="dev-panel-stats" class="dev-panel" hidden>
 <h2>Web Analytics</h2>
 <p class="meta">Website visits, page views and engagement from Cloudflare Web Analytics, plus Margo and Search request reliability. Counting started when the analytics script went live. Only the owner sees this tile.</p>

@@ -44,6 +44,24 @@
     let pdfTopic = "";
     let pdfMobile = "";
     let busy = false;
+    const examId = (widget.dataset.examId || "").trim();
+    const attemptId = (widget.dataset.attemptId || "").trim();
+    const topicId = (widget.dataset.topicId || "").trim();
+    const section = (widget.dataset.section || "").trim();
+    const essayNumber = (widget.dataset.essayNumber || "").trim();
+
+    function metadataLines(topic) {
+      return [
+        "Exam: UPSC Civil Services Mains - Essay Paper",
+        examId ? "Exam ID: " + examId : "",
+        attemptId ? "Attempt: " + attemptId : "",
+        "Paper: ESSAY",
+        section ? "Section: " + section : "",
+        essayNumber ? "Essay: " + essayNumber : "",
+        topicId ? "Topic ID: " + topicId : "",
+        topic ? "Topic: " + topic : ""
+      ].filter(Boolean).join("\n");
+    }
 
     function setStatus(message) {
       status.textContent = message;
@@ -68,7 +86,7 @@
     function updateSubmitButton() {
       const submitButton = widget.querySelector(".answer-upload-make");
       if (!submitButton) return;
-      submitButton.disabled = !(pdfMobile && isValidMobile(pdfMobile));
+      submitButton.disabled = !(widget.dataset.hasPdf === "true" && pdfMobile && isValidMobile(pdfMobile));
     }
 
     function canShareFile(file) {
@@ -83,6 +101,7 @@
       pdfFile = null;
       pdfReference = "";
       pdfTopic = "";
+      widget.dataset.hasPdf = "false";
       result.hidden = true;
       largeNotice.hidden = true;
       shareButton.hidden = true;
@@ -94,41 +113,6 @@
     widget.addEventListener("answer-topic-change", () => {
       if (pdfTopic !== currentTopic()) invalidatePdf();
     });
-
-    const mobileInput = document.getElementById("mobile-number");
-    const mobileSaveButton = document.querySelector(".answer-upload-set-mobile");
-    const mobileStatus = document.querySelector(".mobile-status");
-
-    if (mobileInput && mobileSaveButton) {
-      const savedMobile = currentMobile();
-      if (savedMobile) {
-        mobileInput.value = savedMobile;
-        pdfMobile = savedMobile;
-        updateSubmitButton();
-      }
-
-      mobileSaveButton.addEventListener("click", () => {
-        const m = mobileInput.value.trim();
-        if (!isValidMobile(m)) {
-          if (mobileStatus) {
-            mobileStatus.textContent = "Please enter a valid 10-digit mobile number.";
-            mobileStatus.style.color = "red";
-          }
-          pdfMobile = "";
-          widget.dataset.mobile = "";
-          updateSubmitButton();
-          return;
-        }
-        pdfMobile = m;
-        widget.dataset.mobile = m;
-        if (mobileStatus) {
-          mobileStatus.textContent = "Mobile number saved.";
-          mobileStatus.style.color = "green";
-        }
-        updateSubmitButton();
-        setStatus("Mobile number saved. You can now submit your answers.");
-      });
-    }
 
     input.addEventListener("change", () => {
       const selected = Array.from(input.files || []);
@@ -146,18 +130,22 @@
         invalidatePdf();
         return;
       }
-      pdfFile = pdf;
       invalidatePdf();
+      pdfFile = pdf;
       pdfTopic = currentTopic();
       pdfMobile = currentMobile();
+      widget.dataset.hasPdf = "true";
+      updateSubmitButton();
       summary.textContent = "PDF selected: " + pdf.name + " (" + formatSize(pdf.size) + ").";
       setStatus("PDF ready to submit.");
     });
 
     const submitButton = widget.querySelector(".answer-upload-make");
+    const mobileStatus = document.querySelector(".mobile-status");
     submitButton.addEventListener("click", async () => {
       if (!pdfFile || busy) return;
-      if (!pdfMobile || !isValidMobile(pdfMobile)) {
+      const mobile = currentMobile();
+      if (!mobile || !isValidMobile(mobile)) {
         setStatus("Please enter and save a valid 10-digit mobile number before submitting.");
         if (mobileStatus) {
           mobileStatus.textContent = "Please enter a valid 10-digit mobile number.";
@@ -165,17 +153,18 @@
         }
         return;
       }
+      pdfMobile = mobile;
       busy = true;
       submitButton.disabled = true;
       setStatus("Submitting.");
       const date = dateParts(new Date());
-      pdfReference = referenceCode(date, currentSubject(), pdfMobile);
-      summary.textContent = "Submitted. Reference code: " + pdfReference + ". File: " + pdfFile.name + " (" + formatSize(pdfFile.size) + ").";
+      pdfReference = referenceCode(date, currentSubject(), mobile);
+      summary.textContent = "Submitted. Reference code: " + pdfReference + ". File: " + pdfFile.name + " (" + formatSize(pdfFile.size) + ").\n" + metadataLines(pdfTopic);
       const shareable = canShareFile(pdfFile);
       shareButton.hidden = !shareable;
       emailButton.hidden = false;
       fallback.hidden = shareable;
-      const message = "Mains answer for review. Ref " + pdfReference + ". Topic: " + pdfTopic + ". I will attach the PDF.";
+      const message = "Mains answer for review. Ref " + pdfReference + ".\n" + metadataLines(pdfTopic) + "\nI will attach the PDF.";
       chatLink.href = "https://wa.me/918384849799?text=" + encodeURIComponent(message);
       result.hidden = false;
       setStatus("Submitted. You can now share via WhatsApp or Email.");
@@ -194,13 +183,44 @@
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 
+    const detailsButton = widget.querySelector(".answer-upload-details");
+    if (detailsButton) {
+      detailsButton.addEventListener("click", () => {
+        if (!pdfFile) return;
+        const payload = {
+          reference: pdfReference,
+          examId: examId,
+          attemptId: attemptId,
+          paper: "ESSAY",
+          section: section,
+          essayNumber: essayNumber,
+          topicId: topicId,
+          topic: pdfTopic,
+          mobile: pdfMobile,
+          fileName: pdfFile.name,
+          fileSize: pdfFile.size,
+          downloadedAt: new Date().toISOString()
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "answer-details-" + (pdfReference || "upload") + ".json";
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setStatus("Answer details downloaded.");
+      });
+    }
+
     shareButton.addEventListener("click", async () => {
       if (!pdfFile) return;
       if (canShareFile(pdfFile) && navigator.share) {
         try {
           await navigator.share({
             files: [pdfFile],
-            text: "Mains answer for review. Ref " + pdfReference + ". Topic: " + pdfTopic
+            text: "Mains answer for review. Ref " + pdfReference + ".\n" + metadataLines(pdfTopic)
           });
           setStatus("Sharing complete.");
         } catch (error) {
@@ -217,7 +237,7 @@
     emailButton.addEventListener("click", () => {
       if (!pdfFile) return;
       const subject = encodeURIComponent("Mains answer for review - Ref " + pdfReference);
-      const body = encodeURIComponent("Mains answer for review.\nReference: " + pdfReference + "\nTopic: " + pdfTopic + "\n\nThe PDF is attached.");
+      const body = encodeURIComponent("Mains answer for review.\nReference: " + pdfReference + "\n" + metadataLines(pdfTopic) + "\n\nThe PDF is attached.");
       location.href = "mailto:wisdomroots@outlook.com?subject=" + subject + "&body=" + body;
       setStatus("Email client opened. Attach the PDF and send to wisdomroots@outlook.com.");
     });
@@ -226,6 +246,41 @@
   }
 
   document.querySelectorAll(".answer-upload").forEach(initialize);
+
+  (function () {
+    const input = document.getElementById("mobile-number");
+    const button = document.querySelector(".answer-upload-set-mobile");
+    const status = document.querySelector(".mobile-status");
+    if (!input || !button) return;
+    let mobile = "";
+    function apply() {
+      document.querySelectorAll(".answer-upload").forEach(function (widget) {
+        widget.dataset.mobile = mobile;
+        const submit = widget.querySelector(".answer-upload-make");
+        if (submit) submit.disabled = !(widget.dataset.hasPdf === "true" && mobile && /^\d{10}$/.test(mobile));
+      });
+    }
+    button.addEventListener("click", function () {
+      const m = input.value.trim();
+      if (!/^\d{10}$/.test(m)) {
+        if (status) {
+          status.textContent = "Please enter a valid 10-digit mobile number.";
+          status.style.color = "red";
+        }
+        mobile = "";
+        apply();
+        return;
+      }
+      mobile = m;
+      input.value = m;
+      apply();
+      if (status) {
+        status.textContent = "Mobile number saved. You can now submit your answers.";
+        status.style.color = "green";
+      }
+    });
+    apply();
+  })();
 
   function initializeEssayGenerator(panel) {
     const endpoint = panel.dataset.endpoint;

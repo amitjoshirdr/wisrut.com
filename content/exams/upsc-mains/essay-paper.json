@@ -1,0 +1,35 @@
+{
+  "code": "ESSAY",
+  "title": "UPSC Civil Services Mains - Essay Paper",
+  "maxMarks": 250,
+  "durationMinutes": 180,
+  "essays": 2,
+  "marksPerEssay": 125,
+  "published": true,
+  "sections": [
+    {
+      "id": "A",
+      "title": "SECTION A",
+      "instruction": "Choose ONE topic from SECTION A.",
+      "topics": [
+        "UPSCM-ESSAY-SUBJ-001",
+        "UPSCM-ESSAY-SUBJ-044",
+        "UPSCM-ESSAY-SUBJ-075",
+        "UPSCM-ESSAY-SUBJ-099",
+        "UPSCM-ESSAY-SUBJ-123"
+      ]
+    },
+    {
+      "id": "B",
+      "title": "SECTION B",
+      "instruction": "Choose ONE topic from SECTION B.",
+      "topics": [
+        "UPSCM-ESSAY-SUBJ-002",
+        "UPSCM-ESSAY-SUBJ-045",
+        "UPSCM-ESSAY-SUBJ-076",
+        "UPSCM-ESSAY-SUBJ-100",
+        "UPSCM-ESSAY-SUBJ-147"
+      ]
+    }
+  ]
+}

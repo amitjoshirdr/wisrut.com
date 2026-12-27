@@ -673,3 +673,131 @@ h4 { font-size: 0.98rem; margin: 0.9rem 0 0.2rem; color: var(--soft); }
 }
 
 details.paper-card .paper-marks--qualifying { background: #fdecea; color: #b00020; }
+
+/* UPSC Mains Essay paper */
+.essay-paper-entry {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 1rem 0 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--tint);
+}
+.essay-paper-entry h3 { margin: 0 0 0.35rem; }
+.essay-paper-entry p { margin: 0; }
+.essay-paper-entry .btn { flex: 0 0 auto; }
+
+.essay-paper { min-width: 0; max-width: 62rem; margin: 0 auto; }
+.essay-paper-head {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--line);
+}
+.essay-paper-head > div { min-width: 0; }
+.essay-paper-head h2 { margin: 0.2rem 0 0.35rem; font-size: 1.8rem; }
+.essay-paper-meta { margin: 0; color: var(--soft); }
+.essay-paper-score {
+  flex: 0 0 auto;
+  min-width: 6.5rem;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--tint);
+}
+.essay-paper-score span { display: block; font-size: 1.8rem; font-weight: 700; line-height: 1.1; }
+.essay-paper-score small { color: var(--soft); }
+.essay-instructions {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+.essay-instructions h3 { margin-top: 0; }
+.essay-instructions ol { margin: 0.5rem 0 0 1.25rem; }
+.essay-sections { display: grid; gap: 1rem; }
+.essay-section {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+.essay-section-head {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.essay-section-head h3 { margin: 0; }
+.essay-section-head > span { color: var(--soft); font-size: 0.9rem; }
+.essay-section-instruction { margin: 0.35rem 0 0.75rem; color: var(--soft); }
+.essay-topic-list { display: grid; gap: 0.6rem; }
+.essay-topic {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.essay-topic:hover { border-color: var(--accent); }
+.essay-topic input { flex: 0 0 auto; margin: 0.35rem 0 0; }
+.essay-topic-body { display: block; min-width: 0; flex: 1 1 auto; }
+.essay-topic-text { display: block; overflow-wrap: anywhere; }
+.essay-topic-meta { display: block; margin-top: 0.25rem; color: var(--soft); font-size: 0.85rem; }
+.essay-radio { flex: 0 0 auto; color: var(--accent); font-size: 0.8rem; font-weight: 600; }
+.essay-topic:has(input:checked) { border-color: var(--accent); background: var(--tint); }
+.essay-summary {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+.essay-summary-item, .essay-summary-total { display: flex; gap: 1rem; justify-content: space-between; }
+.essay-summary-total { border-top: 1px solid var(--line); padding-top: 0.5rem; }
+.essay-summary-total strong { font-variant-numeric: tabular-nums; }
+.essay-warning, .essay-ok { margin: 0.5rem 0 0; }
+.essay-ok { color: #14532d; }
+.essay-answers { margin-top: 1rem; }
+.essay-answer {
+  min-width: 0;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+.essay-answer h3 { margin-top: 0; }
+.essay-footer { margin-top: 1rem; color: var(--soft); }
+.essay-footer p { margin: 0.35rem 0; }
+@media (max-width: 600px) {
+  .essay-paper-head { flex-direction: column; }
+  .essay-paper-score {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .essay-paper-score span { font-size: 1.4rem; }
+  .essay-section-head { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+  .essay-summary-item, .essay-summary-total { display: block; }
+  .essay-summary-total strong { display: block; }
+  .essay-paper-entry { align-items: flex-start; }
+  .essay-paper-entry .btn { width: 100%; }
+}
