@@ -753,6 +753,7 @@ def build_notes(notes, tree, urls):
     hub += '<a class="card" href="/exam-notes/"><strong>Exam notes</strong><span>UGC NET, UPSC and more</span></a>'
     hub += '<a class="card" href="/notes/university/"><strong>University notes</strong><span>Semester-wise guides for your course</span></a>'
     hub += '<a class="card" href="/school-notes/"><strong>School notes</strong><span>CBSE Class 11 &amp; 12 notes and practice</span></a>'
+    hub += '<a class="card" href="/tests/"><strong>Test yourself</strong><span>Timed practice tests with explanations</span></a>'
     hub += "</div>"
     write("/notes/", shell("Notes %s Wisrut" % MIDDOT,
                            "Exam, university and school notes.",
