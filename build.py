@@ -772,10 +772,10 @@ def build_home(notes):
              '<p>Open your notes, tests and current affairs.</p></a>')
     body += ('<a class="login-tile tile-teacher" href="/teacher/">'
              '<span class="login-tile-mark">T</span><h2>Teacher</h2>'
-             '<p>A blank page &mdash; your content comes here.</p></a>')
+             '<p>Work in Progress</p></a>')
     body += ('<a class="login-tile tile-institution" href="/institution/">'
              '<span class="login-tile-mark">I</span><h2>Institution</h2>'
-             '<p>A blank page &mdash; your content comes here.</p></a>')
+             '<p>Work in Progress</p></a>')
     body += "</div>"
     write("/", shell("Welcome %s Wisrut" % MIDDOT,
                      "Choose who is logging in: a student goes straight to notes and tests, while a teacher or an institution gets a blank session page.",
